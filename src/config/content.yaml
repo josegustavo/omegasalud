@@ -1,0 +1,445 @@
+# Configuración de contenido de páginas
+# Aquí se define todo el texto y contenido específico de cada página
+
+# Página principal (Home)
+home:
+  banners:
+    - subtitle: "Oferta de la Semana"
+      title: "Huevos de Calidad a un Precio Inmejorable"
+      description: "Come uno todos los días"
+      link:
+        href: "/categorias/despensa"
+        text: "Comprar Ahora"
+      image:
+        src: "/banners/banner-01.jpg"
+        alt: "Promoción de huevos"
+    - subtitle: "Snacks Saludables"
+      title: "Snacks que Nutren tu Mente y Cuerpo"
+      description: "Para empezar bien la mañana..."
+      link:
+        href: "/categorias/snacks"
+        text: "Comprar Ahora"
+      image:
+        src: "/banners/banner-02.jpg"
+        alt: "Promoción de snacks"
+    - subtitle: "Solo Esta Semana"
+      title: "Calidad Insuperable, Precios Increíbles"
+      description: "No te lo pierdas esta semana."
+      link:
+        href: "/productos"
+        text: "Comprar Ahora"
+      image:
+        src: "/banners/banner-03.jpg"
+        alt: "Oferta especial"
+
+  hero:
+    badge: "Oferta Especial"
+    title: "Compra con nosotros para mejor calidad y el mejor precio"
+    description: "Hemos preparado descuentos especiales para ti en productos de salud. No pierdas estas oportunidades..."
+    cta_primary: "Comprar Ahora"
+    cta_secondary: "Descargar App"
+    image: "/hero.svg"
+
+  announcement_bar:
+    text: "🎉 Envío GRATIS en pedidos superiores a $50 | 30 días de garantía | Soporte 24/7"
+    link: "/faq"
+
+  # Sección de Nuevos Productos (Automática - se actualiza sola)
+  newArrivals:
+    title: "Nuevos Productos"
+    subtitle: "Los 4 productos más recientes agregados al catálogo"
+    viewAllLink:
+      href: "/productos?orderby=date"
+      text: "Ver Todo"
+
+  # Banner promocional principal
+  promoBanner:
+    title: "En tienda o en línea, tu salud y seguridad son nuestra máxima prioridad"
+    description: "El único mercado de salud que hace tu vida más fácil, te hace disfrutar la vida y la hace mejor"
+    discount: "%50"
+    link:
+      href: "/productos"
+      text: "Comprar Ahora"
+    image:
+      src: "/hero.svg"
+      alt: "Promoción especial de salud"
+
+  # Sección de Más Vendidos
+  bestSellers:
+    title: "Más Vendidos"
+    subtitle: "Productos nuevos con stock actualizado"
+    viewAllLink:
+      href: "/productos?orderby=popularity"
+      text: "Ver Todo"
+    featuredBanners:
+      - subtitle: "Solo Esta Semana"
+        title: "Donde un producto está a precio accesible"
+        description: "Alimenta a tu familia con lo mejor"
+        link:
+          href: "/productos/categoria/naturales"
+          text: "Comprar Ahora"
+        image:
+          src: "/banners/banner-01.jpg"
+          alt: "Productos a precio accesible"
+      - subtitle: "Solo Esta Semana"
+        title: "Donde la prioridad del cliente es nuestra prioridad"
+        description: "Un tipo diferente de tienda de salud"
+        link:
+          href: "/productos/categoria/suplementos"
+          text: "Comprar Ahora"
+        image:
+          src: "/banners/banner-02.jpg"
+          alt: "Prioridad del cliente"
+
+  benefits:
+    - icon: "🌱"
+      title: "100% Orgánico"
+      description: "Certificado libre de pesticidas y químicos"
+    - icon: "🔬"
+      title: "Testeo de Laboratorio"
+      description: "Verificado por terceros para pureza"
+    - icon: "🚚"
+      title: "Envío Gratis"
+      description: "En pedidos superiores a $50"
+
+# Navegación
+navigation:
+  # Navegación del topbar (superior)
+  topbar:
+    - name: "Nosotros"
+      href: "/about"
+    - name: "Contacto"
+      href: "/contact"
+    - name: "FAQ"
+      href: "/faq"
+
+  # Navegación principal
+  main:
+    - name: "Aceites y Vinagres"
+      href: "/category/aceites-vinagres"
+    - name: "Endulzantes y Mieles"
+      href: "/category/endulzantes-mieles"
+    - name: "Sales y Condimentos"
+      href: "/category/sales-condimentos"
+    - name: "Suplementos"
+      href: "/category/suplementos"
+    - name: "Cremas y Untables"
+      href: "/category/cremas-untables"
+    - name: "Postres"
+      href: "/category/postres-panaderia"
+
+# Configuración de categorías
+categories:
+  aceites-vinagres:
+    name_es: "Aceites y Vinagres"
+    description_es: "Aceites premium y vinagres artesanales de la más alta calidad. Aceites de oliva extra virgen, aceites especiales y vinagres naturales para enriquecer tus comidas."
+    benefits:
+      - "Extracción en frío"
+      - "Primera presión"
+      - "Sin químicos añadidos"
+      - "Certificación de origen"
+
+  endulzantes-mieles:
+    name_es: "Endulzantes y Mieles"
+    description_es: "Alternativas naturales al azúcar refinado. Mieles puras, sirope de agave azul y stevia orgánica para endulzar de forma saludable sin sacrificar el sabor."
+    benefits:
+      - "100% natural"
+      - "Bajo índice glucémico"
+      - "Sin procesamiento químico"
+      - "Origen certificado"
+
+  sales-condimentos:
+    name_es: "Sales y Condimentos"
+    description_es: "Sales gourmet de diferentes regiones del mundo. Sal marina, sal rosada de Maras y del Himalaya, ricas en minerales esenciales para tu salud."
+    benefits:
+      - "Sin refinar"
+      - "Rica en minerales"
+      - "Origen geográfico certificado"
+      - "Proceso artesanal"
+
+  suplementos:
+    name_es: "Suplementos Nutricionales"
+    description_es: "Suplementos de alta calidad para complementar tu nutrición. Magnesio, potasio y bicarbonato de sodio en formas de alta absorción para tu bienestar."
+    benefits:
+      - "Alta biodisponibilidad"
+      - "Pureza farmacéutica"
+      - "Sin aditivos artificiales"
+      - "Respaldo científico"
+
+  cremas-untables:
+    name_es: "Cremas y Untables"
+    description_es: "Cremas naturales y mantequillas de frutos secos. Aceite de coco orgánico, cremas de cacao y mantequillas artesanales para tus desayunos y snacks saludables."
+    benefits:
+      - "Ingredientes orgánicos"
+      - "Sin conservadores"
+      - "Proceso artesanal"
+      - "Alto valor nutricional"
+
+  postres-panaderia:
+    name_es: "Postres y Dulces"
+    description_es: "Postres saludables y dulces artesanales. Elaborados con ingredientes naturales y endulzantes alternativos para disfrutar sin culpa."
+    benefits:
+      - "Endulzantes naturales"
+      - "Sin conservadores artificiales"
+      - "Elaboración artesanal"
+      - "Ingredientes premium"
+
+# Página Acerca de Nosotros
+about:
+  hero:
+    title: "Nuestra Misión es tu Bienestar"
+    subtitle: "Desde 2015, hemos estado comprometidos con ofrecer productos de salud natural de la más alta calidad, ayudando a miles de familias a vivir una vida más saludable y plena."
+
+  story:
+    title: "Nuestra Historia"
+    paragraphs:
+      - "OmegaSalud nació de una necesidad personal. Cuando nuestro fundador, Dr. Carlos Mendoza, no pudo encontrar suplementos naturales de calidad farmacéutica para su familia, decidió crear la solución."
+      - "Lo que comenzó como una búsqueda personal se convirtió en una pasión por democratizar el acceso a productos de salud natural auténticos, puros y efectivos. Hoy, trabajamos con más de 50 productores orgánicos certificados en todo el mundo."
+      - "Cada producto en nuestro catálogo pasa por rigurosos controles de calidad y está respaldado por investigación científica. No vendemos productos en los que no confiamos para nuestras propias familias."
+
+  values:
+    title: "Nuestros Valores"
+    subtitle: "Estos principios guían cada decisión que tomamos y cada producto que seleccionamos."
+    items:
+      - icon: "🌱"
+        title: "Pureza Natural"
+        description: "Solo ingredientes puros, sin aditivos artificiales, conservadores químicos o rellenos innecesarios."
+      - icon: "🔬"
+        title: "Ciencia Respaldada"
+        description: "Cada producto está respaldado por investigación científica y pruebas de laboratorio independientes."
+      - icon: "🤝"
+        title: "Transparencia"
+        description: "Compartimos toda la información sobre ingredientes, origen, procesos y certificaciones."
+      - icon: "🌍"
+        title: "Sostenibilidad"
+        description: "Trabajamos con productores que respetan el medio ambiente y practican agricultura regenerativa."
+      - icon: "💚"
+        title: "Cuidado Personal"
+        description: "Tratamos a cada cliente como familia, ofreciendo asesoría personalizada y soporte continuo."
+      - icon: "✅"
+        title: "Garantía Total"
+        description: "Garantía de satisfacción del 100% o devolvemos tu dinero, sin preguntas."
+
+  team:
+    title: "Nuestro Equipo"
+    subtitle: "Profesionales apasionados por la salud natural con décadas de experiencia combinada."
+    members:
+      - name: "Dr. Carlos Mendoza"
+        position: "Fundador & CEO"
+        description: "Médico naturópata con 20+ años de experiencia en medicina funcional y nutrición."
+        image: "/images/team-carlos.jpg"
+      - name: "Dra. María González"
+        position: "Directora Científica"
+        description: "Bioquímica especializada en fitoquímica y control de calidad de suplementos naturales."
+        image: "/images/team-maria.jpg"
+      - name: "Luis Hernández"
+        position: "Director de Calidad"
+        description: "Ingeniero en alimentos con expertise en certificaciones orgánicas y procesos de manufactura."
+        image: "/images/team-luis.jpg"
+
+# Página de Contacto
+contact:
+  hero:
+    title: "Estamos Aquí para Ayudarte"
+    subtitle: "Nuestro equipo de expertos en salud natural está disponible para responder todas tus preguntas y brindarte asesoría personalizada."
+
+  methods:
+    - icon: "📞"
+      title: "Llámanos"
+      description: "Habla directamente con nuestros especialistas"
+      value: "+52 (55) 1234-5678"
+      hours: "Lun - Vie: 9AM - 7PM"
+      action: "tel:+5255123456778"
+    - icon: "✉️"
+      title: "Escríbenos"
+      description: "Respuesta garantizada en menos de 24 horas"
+      value: "soporte@omegasalud.com"
+      hours: "Disponible 24/7"
+      action: "mailto:soporte@omegasalud.com"
+    - icon: "💬"
+      title: "Chat en Vivo"
+      description: "Soporte instantáneo con nuestros expertos"
+      value: "Iniciar Chat"
+      hours: "Lun - Vie: 9AM - 7PM"
+      action: "javascript:openChat()"
+
+  form:
+    title: "Envíanos un Mensaje"
+    consultation_types:
+      - value: "product-info"
+        label: "Información de Productos"
+      - value: "order-support"
+        label: "Soporte de Pedido"
+      - value: "health-consultation"
+        label: "Consulta de Salud"
+      - value: "wholesale"
+        label: "Ventas al Mayoreo"
+      - value: "partnership"
+        label: "Alianzas Comerciales"
+      - value: "other"
+        label: "Otro"
+
+# Mensajes y textos comunes
+messages:
+  search:
+    placeholder: "Buscar productos, categorías..."
+    no_results: "No encontramos productos que coincidan con tu búsqueda"
+    suggestions:
+      title: "Sugerencias:"
+      items:
+        - "Verifica la ortografía de tu búsqueda"
+        - "Usa términos más generales o sinónimos"
+        - "Intenta buscar por categoría o beneficio"
+        - "Explora nuestras colecciones populares"
+
+  newsletter:
+    title: "Mantente Saludable y Actualizado"
+    description: "Recibe los últimos consejos de salud, ofertas exclusivas y actualizaciones de nuevos productos."
+    placeholder: "Ingresa tu correo"
+    button: "Suscribirse"
+    success: "¡Gracias por suscribirte! Revisa tu correo para la confirmación."
+
+  cart:
+    empty: "Tu carrito está vacío"
+    continue_shopping: "Continuar Comprando"
+    checkout: "Proceder al Pago"
+
+  common:
+    read_more: "Leer Más"
+    learn_more: "Conocer Más"
+    contact_us: "Contáctanos"
+    call_now: "Llamar Ahora"
+    view_all: "Ver Todos"
+    coming_soon: "Próximamente"
+    loading: "Cargando..."
+    error: "Ha ocurrido un error"
+  header:
+    top_link_label: "Nosotros"
+    top_bar_text: "Entregamos todos los días de 7:00 a 23:00"
+    deliver_to_label: "Entrega a"
+
+# Página de Preguntas Frecuentes
+faq:
+  hero:
+    title: "Preguntas Frecuentes"
+    subtitle: "Todo lo que necesitas saber sobre nuestros productos y servicios"
+
+  sections:
+    - title: "Pedidos y Pagos"
+      questions:
+        - question: "¿Cómo puedo hacer un pedido?"
+          answer: "Puedes realizar tu pedido directamente en nuestro sitio web. Simplemente navega por nuestros productos, agrégalos al carrito y sigue el proceso de checkout. También puedes llamarnos al teléfono de soporte para realizar tu pedido por teléfono."
+
+        - question: "¿Qué métodos de pago aceptan?"
+          answer: "Aceptamos tarjetas de crédito y débito (Visa, MasterCard, American Express), PayPal, y transferencias bancarias. Todos los pagos son procesados de forma segura con encriptación SSL."
+
+        - question: "¿Puedo cancelar o modificar mi pedido?"
+          answer: "Sí, puedes cancelar o modificar tu pedido siempre que no haya sido procesado para envío. Contáctanos inmediatamente con tu número de pedido. Una vez enviado, ya no es posible realizar cambios."
+
+    - title: "Envíos y Entregas"
+      questions:
+        - question: "¿Cuáles son los tiempos de entrega?"
+          answer: "Ofrecemos envío estándar (3-5 días hábiles), exprés (1-2 días hábiles) y mismo día en áreas metropolitanas seleccionadas (4-8 horas). Los tiempos pueden variar según la ubicación y disponibilidad del producto."
+
+        - question: "¿Cuáles son los costos de envío?"
+          answer: "El envío estándar es GRATIS en pedidos superiores a $50 USD. El envío exprés tiene un costo adicional de $15 USD y el envío el mismo día $25 USD."
+
+        - question: "¿Envían internacionalmente?"
+          answer: "Actualmente solo enviamos dentro del territorio nacional. Si te encuentras fuera del país, contáctanos y te notificaremos cuando estén disponibles envíos a tu país."
+
+    - title: "Productos y Calidad"
+      questions:
+        - question: "¿Sus productos son realmente orgánicos?"
+          answer: "Sí, todos nuestros productos orgánicos cuentan con certificaciones oficiales de organismos reconocidos. Puedes ver los certificados en la descripción de cada producto."
+
+        - question: "¿Tienen productos veganos?"
+          answer: "Sí, tenemos una amplia selección de productos 100% veganos claramente identificados con nuestro sello verde. Filtra por 'vegano' en nuestra búsqueda para verlos todos."
+
+        - question: "¿Cómo garantizan la calidad?"
+          answer: "Todos nuestros productos pasan por rigurosos controles de calidad en laboratorios certificados. Trabajamos solo con proveedores certificados y cada lote es analizado antes de llegar a ti."
+
+    - title: "Devoluciones y Garantías"
+      questions:
+        - question: "¿Cuál es su política de devoluciones?"
+          answer: "Ofrecemos 30 días de garantía de satisfacción. Si no estás completamente satisfecho con tu compra, puedes devolver el producto para un reembolso completo o cambio."
+
+        - question: "¿Cómo proceso una devolución?"
+          answer: "Para procesar una devolución, contáctanos con tu número de pedido y el motivo de la devolución. Te enviaremos una etiqueta de envío prepagada y las instrucciones."
+
+# Página de Política de Privacidad
+privacy:
+  hero:
+    title: "Política de Privacidad"
+    subtitle: "Tu privacidad es nuestra prioridad. Conoce cómo protegemos y manejamos tu información personal"
+
+  intro:
+    text: "respetamos tu privacidad y nos comprometemos a proteger la información personal que compartes con nosotros. Esta Política de Privacidad explica cómo recopilamos, usamos, compartimos y protegemos tu información cuando visitas nuestro sitio web y utilizas nuestros servicios."
+    acceptance: "Al utilizar nuestros servicios, aceptas las prácticas descritas en esta política."
+
+  sections:
+    - title: "Información que Recopilamos"
+      content:
+        - "Información personal que nos proporcionas voluntariamente (nombre, email, teléfono, dirección)"
+        - "Información de navegación y uso del sitio web (cookies, IP, páginas visitadas)"
+        - "Información de transacciones y compras"
+        - "Comunicaciones que tienes con nuestro equipo de soporte"
+
+    - title: "Cómo Usamos tu Información"
+      content:
+        - "Procesar y entregar tus pedidos"
+        - "Comunicarnos contigo sobre tu cuenta y pedidos"
+        - "Mejorar nuestros productos y servicios"
+        - "Enviar newsletters y promociones (solo si das tu consentimiento)"
+        - "Cumplir con requisitos legales y regulatorios"
+
+    - title: "Protección de Datos"
+      content:
+        - "Encriptación SSL en todas las transacciones"
+        - "Servidores seguros con acceso restringido"
+        - "Personal capacitado en protección de datos"
+        - "Auditorías regulares de seguridad"
+        - "Cumplimiento con estándares internacionales"
+        - "Políticas internas estrictas"
+
+    - title: "Tus Derechos"
+      content:
+        - "Acceder a tu información personal"
+        - "Corregir datos incorrectos o incompletos"
+        - "Eliminar tu información (derecho al olvido)"
+        - "Restringir el procesamiento de tus datos"
+        - "Portabilidad de datos"
+        - "Retirar consentimiento en cualquier momento"
+
+  contact_info:
+    text: "Si tienes preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad o el manejo de tu información personal, contáctanos:"
+    email_label: "Email de Privacidad:"
+    phone_label: "Teléfono:"
+    address_label: "Dirección Postal:"
+
+# Página de Términos y Condiciones
+terms:
+  hero:
+    title: "Términos y Condiciones"
+    subtitle: "Conoce los términos que rigen el uso de nuestros servicios y la compra de nuestros productos"
+
+  sections:
+    - title: "Aceptación de Términos"
+      content: "Al acceder y usar este sitio web, aceptas estar sujeto a estos términos y condiciones de uso. Si no estás de acuerdo con alguno de estos términos, no debes usar nuestros servicios."
+
+    - title: "Productos y Precios"
+      content: "Nos esforzamos por mostrar información precisa sobre nuestros productos, incluyendo descripciones, imágenes y precios. Sin embargo, no garantizamos que toda la información sea completamente precisa o actualizada. Los precios pueden cambiar sin previo aviso."
+
+    - title: "Proceso de Compra"
+      content: "Al realizar un pedido, nos autorizas a cargar el monto total a tu método de pago seleccionado. Todos los pedidos están sujetos a disponibilidad y confirmación del precio. Nos reservamos el derecho de rechazar cualquier pedido."
+
+    - title: "Entrega y Riesgo"
+      content: "El riesgo de pérdida y el título de los productos se transfieren a ti en el momento de la entrega al transportista. Los tiempos de envío son estimados y no constituyen una garantía de entrega."
+
+    - title: "Garantías y Limitaciones"
+      content: "Nuestros productos se venden 'como están'. Aunque ofrecemos garantía de satisfacción, no hacemos ninguna garantía específica sobre los resultados del uso de nuestros productos. El uso de suplementos debe consultarse con un profesional de la salud."
+
+    - title: "Limitación de Responsabilidad"
+      content: "En ningún caso seremos responsables por daños indirectos, incidentales, especiales o consecuentes que resulten del uso o la imposibilidad de usar nuestros productos o servicios."
+
+    - title: "Modificaciones"
+      content: "Nos reservamos el derecho de modificar estos términos en cualquier momento. Los cambios entrarán en vigor inmediatamente después de su publicación en el sitio web."

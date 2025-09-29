@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Colors - Configurable per store */
+  --color-primary-50: oklch(0.98 0.02 142);
+  --color-primary-100: oklch(0.95 0.04 142);
+  --color-primary-500: oklch(0.64 0.15 142);
+  --color-primary-600: oklch(0.58 0.15 142);
+  --color-primary-900: oklch(0.25 0.08 142);
+
+  --color-brand-50: var(--color-primary-50);
+  --color-brand-100: var(--color-primary-100);
+  --color-brand-500: var(--color-primary-500);
+  --color-brand-600: var(--color-primary-600);
+  --color-brand-900: var(--color-primary-900);
+
+  --color-accent-50: oklch(0.98 0.02 45);
+  --color-accent-100: oklch(0.95 0.04 45);
+  --color-accent-500: oklch(0.7 0.15 45);
+  --color-accent-600: oklch(0.65 0.15 45);
+  --color-accent-700: oklch(0.6 0.15 45);
+
+  /* Success color - standard green */
+  --color-success-50: oklch(0.97 0.01 120);
+  --color-success-100: oklch(0.94 0.02 120);
+  --color-success-500: oklch(0.62 0.15 120);
+  --color-success-600: oklch(0.56 0.15 120);
+  --color-success-900: oklch(0.23 0.08 120);
+
+  /* Enhanced Grays with OKLCH */
+  --color-gray-50: oklch(0.98 0.01 240);
+  --color-gray-100: oklch(0.96 0.01 240);
+  --color-gray-200: oklch(0.95 0.01 240);
+  --color-gray-300: oklch(0.88 0.01 240);
+  --color-gray-400: oklch(0.7 0.01 240);
+  --color-gray-500: oklch(0.65 0.01 240);
+  --color-gray-600: oklch(0.55 0.01 240);
+  --color-gray-700: oklch(0.4 0.01 240);
+  --color-gray-800: oklch(0.25 0.01 240);
+  --color-gray-900: oklch(0.15 0.01 240);
+
+  /* Typography */
+  --font-brand: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+
+  /* Spacing for header */
+  --header-height: 140px;
+  --header-topbar-height: 40px;
+  --header-main-height: 80px;
+  --header-nav-height: 60px;
+
+  /* Shadows */
+  --shadow-header: 0 4px 6px -1px oklch(0 0 0 / 0.1);
+  --shadow-dropdown: 0 10px 25px -5px oklch(0 0 0 / 0.1);
+  --shadow-card: 0 1px 3px 0 oklch(0 0 0 / 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Header Utilities */
+@utility header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  @media (min-width: 640px) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@utility interactive-element {
+  transition: var(--transition-fast);
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@utility dropdown-animation {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all var(--transition-fast);
+
+  .group:hover & {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+/* Header Behavior Utilities */
+@utility header-behavior {
+  transition: var(--transition-normal);
+
+  &.header-scrolled {
+    backdrop-filter: blur(12px);
+    background: oklch(1 0 0 / 0.95);
+    box-shadow: var(--shadow-header);
+  }
+
+  &.header-hidden {
+    transform: translateY(-100%);
+  }
+}
+
+@utility search-behavior {
+  transition: var(--transition-normal);
+
+  &.search-hidden {
+    transform: translateY(-100%);
+  }
+
+  &.search-focused {
+    box-shadow: 0 0 0 3px var(--color-accent-500) / 0.1;
+    background: white;
+  }
+}
+
+/* Cart Animation */
+@utility cart-animation {
+  &.cart-bounce {
+    animation: cartBounce 0.6s ease-out;
+  }
+}
+
+@keyframes cartBounce {
+  0%,
+  20%,
+  53%,
+  80%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40%,
+  43% {
+    transform: translate3d(0, -8px, 0) scale(1.1);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0) scale(1.05);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0) scale(1.02);
+  }
+}
+
+/* Mobile Menu Behavior */
+@utility mobile-menu-behavior {
+  transition: transform var(--transition-normal);
+
+  &.menu-open {
+    transform: translateX(0);
+  }
+
+  &.menu-closed {
+    transform: translateX(-100%);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles */
+*:focus {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+}
+
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-accent-500);
+}
+
+/* Toast Animations */
+@utility toast-slide {
+  transform: translateX(100%);
+  transition: all var(--transition-normal);
+
+  &.show {
+    transform: translateX(0);
+  }
+}
+
+/* Sticky Header Styles */
+.header-main {
+  transition: all 0.3s ease-in-out;
+}
+
+.header-main.sticky-active {
+  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth scroll behavior for the sticky header */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Adjust based on your header height */
+}

@@ -1,0 +1,55 @@
+---
+import { getHeaderConfig } from "../../lib/config";
+import CartButton from "./header/CartButton.astro";
+import HeaderMain from "./header/HeaderMain.astro";
+import HeaderNav from "./header/HeaderNav.astro";
+import HeaderTopbar from "./header/HeaderTopbar.astro";
+import LocationSelector from "./header/LocationSelector.astro";
+import MobileMenu from "./header/MobileMenu.astro";
+import SearchForm from "./header/SearchForm.astro";
+
+interface Props {
+  cartItemCount?: number;
+}
+
+// Load configuration from YAML files
+const headerConfig = getHeaderConfig();
+
+const { cartItemCount = 0 } = Astro.props;
+---
+
+<header id="masthead" class="relative z-40">
+  <!-- Top bar with delivery info and secondary navigation -->
+  <HeaderTopbar deliveryHours={headerConfig.deliveryHours} />
+
+  <!-- Main header with logo, search, and cart -->
+  <HeaderMain siteName={headerConfig.siteName}>
+    <!-- Location selector for desktop -->
+    <LocationSelector
+      slot="location-selector"
+      currentLocation={headerConfig.deliveryTo}
+    />
+
+    <!-- Search form for desktop -->
+    <SearchForm
+      slot="search-form"
+      placeholder={headerConfig.searchPlaceholder}
+    />
+
+    <!-- Cart button (used in both desktop and mobile) -->
+    <CartButton slot="cart-button" itemCount={cartItemCount} />
+  </HeaderMain>
+
+  <!-- Desktop navigation menu -->
+  <HeaderNav />
+
+  <!-- Mobile menu drawer -->
+  <MobileMenu />
+</header>
+
+<script>
+  import { initHeader } from "../../lib/header";
+
+  // Initialize header functionality
+  initHeader();
+</script>

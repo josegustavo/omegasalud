@@ -1,0 +1,79 @@
+# Configuración de textos de la interfaz de usuario
+# Todo el contenido aquí debe estar en español para los elementos de la interfaz
+
+# Textos de los componentes del header
+header:
+  topbar:
+    delivery_message: "Te entregamos todos los días de"
+
+  cart:
+    button_label: "Carrito de compras ({count} artículos)"
+    cart_text: "Carrito"
+    items_singular: "artículo"
+    items_plural: "artículos"
+    empty_message: "Tu carrito está vacío"
+    explore_products: "Explorar productos"
+    cart_items_loading: "Artículos del carrito..."
+    subtotal: "Subtotal:"
+    view_cart: "Ver carrito"
+    checkout: "Checkout"
+
+  search:
+    placeholder: "Buscar productos, categorías o marcas..."
+    search_label: "Buscar productos"
+    search_button: "Buscar"
+    popular_suggestions: "Sugerencias populares"
+    search_suggestions:
+      - text: "Vitamina C"
+        url: "/search?q=vitamina+c"
+      - text: "Omega 3"
+        url: "/search?q=omega+3"
+      - text: "Proteína"
+        url: "/search?q=proteina"
+
+  location:
+    delivery_to: "Entrega en"
+
+  navigation:
+    menu_label: "Abrir menú de navegación"
+    menu_title: "Menú"
+    close_menu: "Cerrar menú"
+    guest: "Invitado"
+    login: "Iniciar sesión"
+
+  mobile_menu:
+    home: "Inicio"
+    products: "Productos"
+    categories: "Categorías"
+    wishlist: "Lista de deseos"
+    my_account: "Mi cuenta"
+    contact: "Contacto"
+    business_hours: "Horario de atención:"
+    call_now: "Llamar ahora"
+    help: "Ayuda"
+
+# Elementos comunes de la UI
+common:
+  currency_symbol: "S/"
+  loading: "Cargando..."
+  error: "Error"
+  success: "Éxito"
+  close: "Cerrar"
+  save: "Guardar"
+  cancel: "Cancelar"
+  continue: "Continuar"
+  back: "Volver"
+  next: "Siguiente"
+
+# Elementos de formularios
+forms:
+  required: "Requerido"
+  optional: "Opcional"
+  submit: "Enviar"
+  reset: "Restablecer"
+
+# Mensajes de validación
+validation:
+  required_field: "Este campo es requerido"
+  invalid_email: "Por favor ingresa un email válido"
+  invalid_phone: "Por favor ingresa un número de teléfono válido"

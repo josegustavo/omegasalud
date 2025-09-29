@@ -1,0 +1,59 @@
+---
+import { Menu } from "lucide-astro";
+import { getHeaderUITexts, getSiteInfo } from "../../../lib/config";
+import Logo from "../../ui/Logo.astro";
+
+interface Props {
+  siteName?: string;
+}
+
+const siteInfo = getSiteInfo();
+const headerTexts = getHeaderUITexts();
+const { siteName = siteInfo.name } = Astro.props;
+---
+
+<div
+  class="header-main bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm"
+>
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between gap-3 sm:gap-4 py-4">
+      <!-- Mobile menu button -->
+      <div class="flex xl:hidden items-center flex-auto">
+        <button
+          type="button"
+          class="p-2 text-gray-600 hover:text-brand-600 hover:bg-gray-50 rounded-lg transition-colors"
+          data-drawer="mobile-menu"
+          aria-label={headerTexts.navigation?.menu_label ||
+            "Open navigation menu"}
+        >
+          <Menu size={24} />
+        </button>
+      </div>
+
+      <!-- Logo/Brand -->
+      <div class="flex items-center flex-shrink-0">
+        <div class="site-brand">
+          <a href="/" class="flex items-center" title={siteName}>
+            <Logo class="h-8 sm:h-10 max-w-[160px]" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Desktop: Location selector, search, and cart -->
+      <div class="hidden xl:flex items-center flex-1 gap-4 mx-auto">
+        <slot name="location-selector" />
+        <slot name="search-form" />
+      </div>
+
+      <!-- Desktop cart button -->
+      <div class="hidden xl:flex items-center flex-shrink-0 gap-2">
+        <slot name="cart-button" />
+      </div>
+
+      <!-- Mobile cart button -->
+      <div class="flex xl:hidden items-center flex-shrink-0 justify-end">
+        <slot name="cart-button" />
+      </div>
+    </div>
+  </div>
+</div>

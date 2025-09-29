@@ -1,0 +1,18 @@
+---
+import BannersSection from "../components/sections/BannersSection.astro";
+import BestSellersSection from "../components/sections/BestSellersSection.astro";
+import HeroSection from "../components/sections/HeroSection.astro";
+import NewArrivalsSection from "../components/sections/NewArrivalsSection.astro";
+import PromoBannerSection from "../components/sections/PromoBannerSection.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Omega Salud - Salud y Bienestar">
+  <BannersSection />
+  <main class="min-h-screen">
+    <HeroSection />
+    <NewArrivalsSection />
+    <PromoBannerSection />
+    <BestSellersSection />
+  </main>
+</BaseLayout>

@@ -1,0 +1,108 @@
+# Configuración principal del sitio
+# Este archivo controla todo el contenido, branding y configuraciones específicas del sitio
+
+# Información básica del sitio
+site:
+  name: "Omega Salud"
+  domain: "omega-salud.com"
+  url: "https://omega-salud.com"
+  logo_symbol: "Ω"
+  tagline: "Tu Bienestar es Nuestra Prioridad"
+  description: "Productos de salud natural, suplementos orgánicos y bienestar integral"
+  # Ubicación por defecto para mostrar en el header
+  delivery_to: "Huaycan"
+
+# Información de la empresa
+company:
+  legal_name: "Omega Salud S.A. de C.V."
+  rfc: "OSA240915XY8"
+  founded_year: 2015
+  country: "México"
+
+  # Direcciones
+  addresses:
+    main:
+      street: "Av. Andres Avelino Cáceres"
+      neighborhood: "Mercado La Arenera"
+      city: "Huaycán"
+      state: "Lima"
+      postal_code: "15412"
+      country: "Perú"
+
+  # Información de contacto
+  contact:
+    phone_main: "+51 949 200 418"
+    email_support: "soporte@omegasalud.com"
+    email_legal: "legal@omegasalud.com"
+    email_privacy: "privacidad@omegasalud.com"
+
+  # Horarios
+  business_hours:
+    weekdays: "Lun - Vie: 9:00 AM - 7:00 PM"
+    saturday: "Sáb: 10:00 AM - 4:00 PM"
+    guadalajara_saturday: "Sáb: 10:00 AM - 3:00 PM"
+    monterrey_saturday: "Sáb: 10:00 AM - 3:00 PM"
+
+# Configuración de idioma y localización
+localization:
+  language: "es"
+  currency: "PEN"
+  currency_symbol: "S/"
+  locale: "es-PE"
+  timezone: "America/Lima"
+
+# Configuración de productos
+products:
+  # Política de envío gratuito
+  free_shipping_threshold: 50
+
+  # Política de devoluciones
+  return_period_days: 30
+
+  # Tiempos de envío (en días hábiles)
+  shipping:
+    standard: "3-5"
+    express: "1-2"
+    same_day: "4-8 horas"
+    rural: "5-7"
+
+  # Costos de envío
+  shipping_costs:
+    express: 15
+    same_day: 25
+
+# Redes sociales
+social_media:
+  facebook: "https://facebook.com/omegasalud"
+  instagram: "https://instagram.com/omegasalud"
+  twitter: "https://twitter.com/omegasalud"
+  youtube: "https://youtube.com/omegasalud"
+
+# Configuración SEO por defecto
+seo:
+  default_title_suffix: "OmegaSalud"
+  meta_description: "Productos de salud natural, suplementos orgánicos y bienestar integral. Envío gratuito en pedidos superiores a $50."
+  keywords: "salud natural, suplementos orgánicos, vitaminas, bienestar, productos naturales"
+
+# Políticas legales
+legal:
+  privacy_policy_updated: "15 de Septiembre, 2025"
+  terms_updated: "15 de Septiembre, 2025"
+
+# Configuración de características
+features:
+  newsletter: true
+  reviews: true
+  live_chat: false # Próximamente
+  subscriptions: true # Planes futuros
+
+# Configuración del tema visual
+theme:
+  colors:
+    # Colores semánticos - configurables por store
+    primary: "brand" # Color principal de la marca
+    accent: "orange" # Color de acento/resaltado
+    success: "green" # Color de éxito/confirmaciones
+    warning: "yellow" # Color de advertencias
+    error: "red" # Color de errores
+    info: "blue" # Color de información

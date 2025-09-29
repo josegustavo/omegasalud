@@ -1,0 +1,91 @@
+---
+import { ChevronDown } from "lucide-astro";
+import { getHeaderUITexts, getMainNavigation } from "../../../lib/config";
+
+interface MenuItem {
+  name: string;
+  href: string;
+  children?: MenuItem[];
+}
+
+interface Props {
+  menuItems?: MenuItem[];
+}
+
+const { menuItems = [] } = Astro.props;
+
+// Load navigation from config
+const mainNavigation = getMainNavigation();
+const headerTexts = getHeaderUITexts();
+
+// Convert simple navigation to menu structure
+const navigationMenuItems: MenuItem[] = [
+  {
+    name: headerTexts.mobile_menu?.home || "Home",
+    href: "/",
+  },
+  ...mainNavigation.map((item) => ({
+    name: item.name,
+    href: item.href,
+  })),
+];
+
+const finalMenuItems = menuItems.length > 0 ? menuItems : navigationMenuItems;
+---
+
+<div
+  class="header-nav bg-white border-b border-gray-100 hidden xl:block relative z-10"
+>
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between py-4">
+      <!-- Main navigation -->
+      <div class="flex items-center">
+        <nav class="main-navigation">
+          <ul class="flex items-center space-x-8">
+            {
+              finalMenuItems.map((item) => (
+                <li class="relative group">
+                  <a
+                    href={item.href}
+                    class={`flex items-center gap-1 py-2 text-gray-700 font-medium hover:text-brand-600 transition-colors ${
+                      item.children ? "group-hover:text-brand-600" : ""
+                    }`}
+                  >
+                    {item.name}
+                    {item.children && (
+                      <ChevronDown
+                        size={16}
+                        class="transition-transform group-hover:rotate-180"
+                      />
+                    )}
+                  </a>
+
+                  {item.children && (
+                    <div class="absolute top-full left-0 mt-1 w-64 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                      <div class="py-2">
+                        {item.children.map((child) => (
+                          <a
+                            href={child.href}
+                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-brand-600 transition-colors"
+                          >
+                            {child.name}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Right side - could be used for additional navigation items -->
+      <div class="flex items-center space-x-4">
+        <!-- Placeholder for additional items like account menu -->
+        <slot name="additional-nav" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+{
+  "name": "omegasalud",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:unsafe": "biome check --write --unsafe .",
+    "format": "biome format --write .",
+    "check": "biome check --write ."
+  },
+  "dependencies": {
+    "@nanostores/persistent": "^1.1.0",
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/js-yaml": "^4.0.9",
+    "astro": "^5.14.1",
+    "clsx": "^2.1.1",
+    "lucide-astro": "^0.544.0",
+    "nanostores": "^1.0.1",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss": "^4.1.13",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.4",
+    "@rollup/plugin-yaml": "^4.1.2"
+  }
+}

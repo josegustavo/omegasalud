@@ -1,0 +1,19 @@
+---
+import LogoSvg from "../../assets/logo.svg";
+
+interface Props {
+  width?: number;
+  height?: number;
+  class?: string;
+  fill?: string;
+}
+
+const {
+  width = 120,
+  height = 40,
+  class: className = "",
+  fill = "currentColor",
+} = Astro.props;
+---
+
+<LogoSvg width={width} height={height} fill={fill} class={className} />

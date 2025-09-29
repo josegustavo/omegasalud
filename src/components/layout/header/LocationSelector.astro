@@ -1,0 +1,30 @@
+---
+import { MapPin } from "lucide-astro";
+import { getHeaderUITexts, getSiteInfo } from "../../../lib/config";
+
+interface Props {
+  currentLocation?: string;
+}
+
+const siteInfo = getSiteInfo();
+const headerTexts = getHeaderUITexts();
+const { currentLocation = siteInfo.delivery_to } = Astro.props;
+---
+
+<div class="location-indicator flex-shrink-0">
+  <div class="flex items-center gap-2 p-2 min-w-[140px]">
+    <div
+      class="flex items-center justify-center w-7 h-7 bg-brand-100 text-brand-600 rounded-lg"
+    >
+      <MapPin size={16} />
+    </div>
+    <div class="text-left flex-1">
+      <span class="block text-xs text-gray-500"
+        >{headerTexts.location?.delivery_to || "Deliver to"}</span
+      >
+      <p class="font-medium text-sm capitalize leading-tight truncate">
+        {currentLocation}
+      </p>
+    </div>
+  </div>
+</div>

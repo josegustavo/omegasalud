@@ -1,0 +1,75 @@
+---
+import { ArrowRight, Download } from "lucide-astro";
+import { contentConfig } from "../../lib/config";
+
+const hero = contentConfig.home.hero;
+---
+
+<section
+  class="bg-gradient-to-br from-brand-50 to-accent-50 dark:from-gray-900 dark:to-gray-800 pt-12 sm:pt-16 md:pt-20 pb-16"
+>
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+      <!-- Text Content -->
+      <div class="flex-1 lg:max-w-lg xl:max-w-xl">
+        <div class="text-center lg:text-left">
+          <!-- Badge -->
+          <div class="mb-4">
+            <span
+              class="inline-block bg-accent-100 dark:bg-accent-900 text-accent-800 dark:text-accent-200 px-3 py-1 rounded-full text-sm font-medium"
+            >
+              {hero.badge}
+            </span>
+          </div>
+
+          <!-- Title -->
+          <h1
+            class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-gray-900 dark:text-white mb-4 lg:mb-6"
+          >
+            {hero.title}
+          </h1>
+
+          <!-- Description -->
+          <p
+            class="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-6 lg:mb-8 lg:pr-8"
+          >
+            {hero.description}
+          </p>
+
+          <!-- Buttons -->
+          <div
+            class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
+          >
+            <a
+              href="/products"
+              class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+            >
+              {hero.cta_primary}
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="#"
+              class="inline-flex items-center justify-center gap-2 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 px-6 py-3 rounded-lg font-medium transition-colors hover:bg-gray-800 dark:hover:bg-gray-200"
+            >
+              <Download size={18} />
+              {hero.cta_secondary}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="flex-1 lg:flex-none lg:w-1/2">
+        <div class="relative">
+          <img
+            src={hero.image}
+            alt="Hero"
+            class="w-full h-auto rounded-lg shadow-lg"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

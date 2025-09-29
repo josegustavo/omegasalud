@@ -1,0 +1,70 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  viewAllLink?: {
+    href: string;
+    text: string;
+  };
+}
+
+const { title, subtitle, viewAllLink } = Astro.props;
+---
+
+<div
+  class="site-module-header flex flex-wrap items-center justify-between gap-3 mb-6"
+>
+  <!-- Title and Subtitle Column -->
+  <div class="col inline-flex flex-wrap items-center gap-2 md:gap-3">
+    <h3
+      class="entry-title text-lg font-bold text-gray-900 dark:text-white md:text-xl"
+    >
+      {title}
+    </h3>
+    {
+      subtitle && (
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">{subtitle}</p>
+      )
+    }
+  </div>
+
+  <!-- View All Button Column -->
+  {
+    viewAllLink && (
+      <div class="col flex-auto">
+        <a
+          href={viewAllLink.href}
+          class="btn group inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:shadow-md dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        >
+          <span>{viewAllLink.text}</span>
+          <svg
+            class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+          <svg
+            class="h-4 w-4 opacity-50"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 12h.01M12 12h.01M19 12h.01"
+            />
+          </svg>
+        </a>
+      </div>
+    )
+  }
+</div>

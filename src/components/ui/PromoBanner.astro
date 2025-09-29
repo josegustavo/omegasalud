@@ -1,0 +1,71 @@
+---
+import type { PromoBanner } from "../../types/index";
+
+interface Props {
+  promoBanner: PromoBanner;
+}
+
+const { promoBanner } = Astro.props;
+const { title, description, discount, image, link } = promoBanner;
+---
+
+<div
+  class="site-promo group relative overflow-hidden rounded-lg border border-accent-100 bg-accent-50 dark:border-accent-700 dark:bg-accent-900/20"
+>
+  <div
+    class="site-promo-inner relative flex flex-wrap items-center justify-between gap-3 px-5 py-5 text-center sm:px-8 sm:text-start md:px-10 lg:py-8"
+  >
+    <!-- Text Content Column -->
+    <div class="column z-10 flex-1 min-w-0 pr-4">
+      <h3
+        class="entry-title mb-3 text-xl font-bold leading-tight text-accent-600 dark:text-accent-400 md:text-2xl lg:mb-4"
+      >
+        {title}
+      </h3>
+      <p
+        class="text-sm leading-relaxed text-gray-600 dark:text-gray-300 md:text-sm lg:text-base"
+      >
+        {description}
+      </p>
+    </div>
+
+    <!-- Discount Badge - positioned behind content -->
+    {
+      discount && (
+        <span class="sale-count absolute right-16 top-1/2 z-0 -translate-y-1/2 select-none text-7xl font-bold leading-none text-accent-200/40 dark:text-accent-400/20 sm:right-20 sm:text-8xl md:right-28 md:text-9xl lg:right-32 lg:text-[10rem]">
+          {discount}
+        </span>
+      )
+    }
+
+    <!-- Image Column -->
+    {
+      image && (
+        <div class="column relative z-10 flex-shrink-0">
+          <div class="relative">
+            <img
+              src={image.src}
+              alt={image.alt}
+              class="promo-image h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-24 sm:w-24 md:h-28 md:w-28 lg:h-32 lg:w-32"
+              style="transform: translateY(-8px);"
+              decoding="async"
+              width="128"
+              height="128"
+            />
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <!-- Overlay Link -->
+  {
+    link && (
+      <a
+        href={link.href}
+        class="overlay-link absolute inset-0 z-20 transition-all duration-200 hover:bg-black/5 dark:hover:bg-white/5"
+        aria-label={`${title} - ${link.text}`}
+      ></a>
+    )
+  }
+</div>

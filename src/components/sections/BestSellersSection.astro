@@ -1,0 +1,58 @@
+---
+import { contentConfig, productsConfig } from "../../lib/config";
+import FeaturedBanner from "../ui/FeaturedBanner.astro";
+import ProductCard from "../ui/ProductCard.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+const { bestSellers } = contentConfig.home;
+const { products } = productsConfig;
+
+// Get best selling products (first 6 for the grid)
+const bestSellingProducts = products
+  .filter(product => product.featured || product.bestseller)
+  .slice(0, 6);
+---
+
+<section class="py-8 sm:py-12">
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <SectionHeader
+      title={bestSellers.title}
+      subtitle={bestSellers.subtitle}
+      viewAllLink={bestSellers.viewAllLink}
+    />
+
+    <!-- Main Content Grid -->
+    <div class="site-module overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+      <div class="site-module-body">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          
+          <!-- Left Column: Featured Banners -->
+          <div class="flex flex-col gap-4 p-4 lg:p-6">
+            {bestSellers.featuredBanners.map((banner, index) => (
+              <FeaturedBanner 
+                banner={banner} 
+                className="min-h-[180px] md:min-h-[220px]"
+              />
+            ))}
+          </div>
+
+          <!-- Right Column: Product Grid -->
+          <div class="border-t border-gray-200 dark:border-gray-700 lg:border-l lg:border-t-0">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
+              {bestSellingProducts.map((product, index) => (
+                <div class={`border-b border-r border-gray-200 dark:border-gray-700 p-2 sm:p-3 ${
+                  index % 3 === 2 ? 'border-r-0' : ''
+                } ${
+                  index >= bestSellingProducts.length - 3 ? 'border-b-0' : ''
+                }`}>
+                  <ProductCard product={product} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

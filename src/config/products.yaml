@@ -1,0 +1,380 @@
+# Catálogo de Productos - OmegaSalud
+# Este archivo contiene todos los productos disponibles en la tienda
+
+products:
+  # ACEITES Y VINAGRES
+  - id: "aceite-oliva-extra-virgen-olivos-del-sur"
+    name: "Aceite de Oliva Extra Virgen"
+    brand: "Olivos del Sur"
+    category: "aceites-vinagres"
+    price: 24.99
+    originalPrice: 29.99
+    description: "Aceite de oliva extra virgen de primera presión en frío. Extraído de aceitunas seleccionadas para ofrecer un sabor intenso y todas las propiedades nutricionales del aceite de oliva."
+    benefits:
+      - "Primera presión en frío"
+      - "Rico en antioxidantes"
+      - "Ideal para cocinar y aliñar"
+      - "Sin aditivos ni conservadores"
+    ingredients: "Aceite de oliva extra virgen 100%"
+    images:
+      - src: "/images/products/aceite-oliva-extra-virgen.jpg"
+    tags: ["organico", "premium", "primera-presion"]
+    inStock: true
+    featured: true
+    bestseller: true
+    nutritionFacts:
+      servingSize: "1 cucharada (15ml)"
+      calories: 120
+      totalFat: "14g"
+      saturatedFat: "2g"
+      vitaminE: "1.9mg"
+    variants:
+      - name: "500ml"
+        price: 24.99
+        sku: "AOL-500"
+      - name: "1L"
+        price: 45.99
+        sku: "AOL-1000"
+
+  - id: "aceite-palta-chia-olivos-del-sur"
+    name: "Aceite de Palta y Chía"
+    brand: "Olivos del Sur"
+    category: "aceites-vinagres"
+    price: 32.99
+    description: "Mezcla única de aceite de palta (aguacate) y chía. Rico en omega-3, omega-6 y omega-9. Ideal para ensaladas y preparaciones en frío."
+    benefits:
+      - "Rico en omega-3 y omega-6"
+      - "Aceite de palta premium"
+      - "Semillas de chía incluidas"
+      - "Perfecto para ensaladas"
+    ingredients: "Aceite de palta 80%, aceite de chía 20%"
+    images:
+      - src: "/images/products/aceite-palta-chia.jpg"
+    tags: ["omega-3", "super-food", "premium"]
+    inStock: true
+    featured: true
+    bestseller: true
+    nutritionFacts:
+      servingSize: "1 cucharada (15ml)"
+      calories: 120
+      omega3: "2.1g"
+      omega6: "1.8g"
+      omega9: "7.2g"
+
+  - id: "aceite-tres-granos"
+    name: "Aceite Tres Granos"
+    category: "aceites-vinagres"
+    price: 18.99
+    description: "Mezcla balanceada de tres aceites vegetales premium. Combinación perfecta para cocinar y freír a altas temperaturas."
+    benefits:
+      - "Mezcla de tres aceites"
+      - "Alto punto de humo"
+      - "Ideal para cocinar"
+      - "Sabor neutro"
+    ingredients: "Aceites vegetales (girasol, canola, soja)"
+    images:
+      - src: "/images/products/aceite-tres-granos.jpg"
+    tags: ["cocinar", "neutro"]
+    inStock: true
+
+  - id: "vinagre-manzana-organico"
+    name: "Vinagre de Manzana Orgánico"
+    category: "aceites-vinagres"
+    price: 15.99
+    description: "Vinagre de manzana orgánico con madre, sin filtrar. Rico en enzimas y probióticos naturales para tu salud digestiva."
+    benefits:
+      - "Con madre sin filtrar"
+      - "Orgánico certificado"
+      - "Rico en enzimas"
+      - "Apoya la digestión"
+    ingredients: "Vinagre de manzana orgánico 100%"
+    images:
+      - src: "/images/products/vinagre-manzana.jpg"
+    tags: ["organico", "probioticos", "digestivo"]
+    inStock: true
+    featured: true
+
+  # ENDULZANTES Y MIELES
+  - id: "miel-abeja-pura"
+    name: "Miel de Abeja Pura"
+    category: "endulzantes-mieles"
+    price: 19.99
+    description: "Miel pura de abeja, sin procesar y directa del panal. Dulzor natural con propiedades antibacterianas y antioxidantes."
+    benefits:
+      - "100% pura y natural"
+      - "Sin procesar"
+      - "Propiedades antibacterianas"
+      - "Rica en antioxidantes"
+    ingredients: "Miel de abeja 100%"
+    images:
+      - src: "/images/products/miel-abeja-pura.jpg"
+    tags: ["natural", "antibacterial", "antioxidante"]
+    inStock: true
+    featured: true
+    variants:
+      - name: "250g"
+        price: 19.99
+        sku: "MAP-250"
+      - name: "500g"
+        price: 35.99
+        sku: "MAP-500"
+
+  - id: "miel-abeja-cerezas"
+    name: "Miel de Abeja con Cerezas"
+    category: "endulzantes-mieles"
+    price: 24.99
+    description: "Miel pura de abeja infusionada con cerezas naturales. Sabor único y propiedades antioxidantes potenciadas."
+    benefits:
+      - "Miel pura con cerezas"
+      - "Antioxidantes potenciados"
+      - "Sabor único y delicioso"
+      - "Sin aditivos artificiales"
+    ingredients: "Miel de abeja 95%, cerezas deshidratadas 5%"
+    images:
+      - src: "/images/products/miel-cerezas.jpg"
+    tags: ["natural", "cerezas", "antioxidante", "gourmet"]
+    inStock: true
+
+  - id: "sirope-agave-azul"
+    name: "Sirope de Agave Azul"
+    category: "endulzantes-mieles"
+    price: 16.99
+    description: "Sirope natural extraído del agave azul mexicano. Endulzante de bajo índice glucémico, ideal para diabéticos."
+    benefits:
+      - "Bajo índice glucémico"
+      - "Agave azul mexicano"
+      - "100% natural"
+      - "Apto para diabéticos"
+    ingredients: "Sirope de agave azul 100%"
+    images:
+      - src: "/images/products/sirope-agave.jpg"
+    tags: ["bajo-glucemico", "diabeticos", "mexicano"]
+    inStock: true
+    featured: true
+
+  - id: "stevia-organica"
+    name: "Stevia Orgánica"
+    category: "endulzantes-mieles"
+    price: 22.99
+    description: "Stevia orgánica en polvo, 300 veces más dulce que el azúcar. Cero calorías y apta para diabéticos."
+    benefits:
+      - "Cero calorías"
+      - "Orgánica certificada"
+      - "300x más dulce que el azúcar"
+      - "Apta para diabéticos"
+    ingredients: "Stevia rebaudiana orgánica 100%"
+    images:
+      - src: "/images/products/stevia-organica.jpg"
+    tags: ["cero-calorias", "organica", "diabeticos"]
+    inStock: true
+
+  # SALES Y CONDIMENTOS
+  - id: "sal-marina-atlantica"
+    name: "Sal Marina Atlántica"
+    category: "sales-condimentos"
+    price: 8.99
+    description: "Sal marina cosechada de las aguas puras del Atlántico. Rica en minerales esenciales y sin refinar."
+    benefits:
+      - "Cosechada del Atlántico"
+      - "Rica en minerales"
+      - "Sin refinar"
+      - "Proceso artesanal"
+    ingredients: "Sal marina 100%"
+    images:
+      - src: "/images/products/sal-marina.jpg"
+    tags: ["marina", "minerales", "atlantico"]
+    inStock: true
+
+  - id: "sal-rosada-maras"
+    name: "Sal Rosada de Maras"
+    category: "sales-condimentos"
+    price: 14.99
+    description: "Sal rosada de las milenarias salineras de Maras, Cusco. Rica en minerales y con un sabor único de los Andes peruanos."
+    benefits:
+      - "De las salineras de Maras, Cusco"
+      - "Rica en minerales andinos"
+      - "Proceso milenario"
+      - "Sabor único"
+    ingredients: "Sal rosada de Maras 100%"
+    images:
+      - src: "/images/products/sal-maras.jpg"
+    tags: ["maras", "cusco", "andina", "milenaria"]
+    inStock: true
+    featured: true
+
+  - id: "sal-rosada-himalaya"
+    name: "Sal Rosada del Himalaya"
+    category: "sales-condimentos"
+    price: 12.99
+    description: "Sal rosada extraída de las montañas del Himalaya. 84 minerales y oligoelementos esenciales para tu salud."
+    benefits:
+      - "84 minerales esenciales"
+      - "Del Himalaya"
+      - "Sin contaminantes"
+      - "Equilibrio electrolítico"
+    ingredients: "Sal rosada del Himalaya 100%"
+    images:
+      - src: "/images/products/sal-himalaya.jpg"
+    tags: ["himalaya", "84-minerales", "rosada"]
+    inStock: true
+
+  # SUPLEMENTOS NUTRICIONALES
+  - id: "citrato-magnesio"
+    name: "Citrato de Magnesio"
+    category: "suplementos"
+    price: 28.99
+    description: "Citrato de magnesio de alta absorción. Esencial para la función muscular, nerviosa y la salud ósea."
+    benefits:
+      - "Alta biodisponibilidad"
+      - "Salud muscular y nerviosa"
+      - "Fortalece los huesos"
+      - "Mejora el sueño"
+    ingredients: "Citrato de magnesio, cápsula vegetal"
+    images:
+      - src: "/images/products/citrato-magnesio.jpg"
+    tags: ["magnesio", "muscular", "sueno", "huesos"]
+    inStock: true
+    featured: true
+    nutritionFacts:
+      servingSize: "2 cápsulas"
+      magnesium: "400mg"
+      dailyValue: "95%"
+
+  - id: "citrato-potasio"
+    name: "Citrato de Potasio"
+    category: "suplementos"
+    price: 32.99
+    description: "Citrato de potasio farmacéutico. Esencial para la función cardiovascular y el equilibrio de electrolitos."
+    benefits:
+      - "Salud cardiovascular"
+      - "Equilibrio de electrolitos"
+      - "Función muscular"
+      - "Presión arterial saludable"
+    ingredients: "Citrato de potasio, cápsula vegetal"
+    images:
+      - src: "/images/products/citrato-potasio.jpg"
+    tags: ["potasio", "cardiovascular", "electrolitos"]
+    inStock: true
+
+  - id: "bicarbonato-sodio-farmaceutico"
+    name: "Bicarbonato de Sodio Farmacéutico"
+    category: "suplementos"
+    price: 12.99
+    description: "Bicarbonato de sodio grado farmacéutico. Múltiples usos para la salud digestiva y el equilibrio del pH."
+    benefits:
+      - "Grado farmacéutico"
+      - "Salud digestiva"
+      - "Equilibra el pH"
+      - "Antiácido natural"
+    ingredients: "Bicarbonato de sodio 100%"
+    images:
+      - src: "/images/products/bicarbonato-sodio.jpg"
+    tags: ["bicarbonato", "digestivo", "ph", "farmaceutico"]
+    inStock: true
+
+  # CREMAS Y UNTABLES
+  - id: "aceite-coco-organico"
+    name: "Aceite de Coco Orgánico"
+    category: "cremas-untables"
+    price: 26.99
+    description: "Aceite de coco orgánico virgen extra. Ideal para cocinar, para la piel y como suplemento nutricional."
+    benefits:
+      - "Orgánico certificado"
+      - "Virgen extra"
+      - "Múltiples usos"
+      - "Rico en ácido láurico"
+    ingredients: "Aceite de coco orgánico 100%"
+    images:
+      - src: "/images/products/aceite-coco.jpg"
+    tags: ["organico", "coco", "multiples-usos"]
+    inStock: true
+    featured: true
+    variants:
+      - name: "500ml"
+        price: 26.99
+        sku: "ACO-500"
+      - name: "1L"
+        price: 48.99
+        sku: "ACO-1000"
+
+  - id: "crema-coco-co-co"
+    name: "Crema de Coco"
+    brand: "Co&Co"
+    category: "cremas-untables"
+    price: 18.99
+    description: "Crema de coco natural y cremosa. Perfecta para postres, batidos y como base para salsas tropicales."
+    benefits:
+      - "Textura cremosa"
+      - "Sabor tropical auténtico"
+      - "Sin conservadores"
+      - "Ideal para postres"
+    ingredients: "Pulpa de coco, agua de coco"
+    images:
+      - src: "/images/products/crema-coco.jpg"
+    tags: ["coco", "cremosa", "tropical", "postres"]
+    inStock: true
+
+  - id: "mantequilla-mani-artesanal"
+    name: "Mantequilla de Maní Artesanal"
+    category: "cremas-untables"
+    price: 21.99
+    description: "Mantequilla de maní 100% natural, elaborada artesanalmente. Sin azúcar añadido, solo maní tostado."
+    benefits:
+      - "100% maní natural"
+      - "Sin azúcar añadido"
+      - "Elaboración artesanal"
+      - "Rica en proteínas"
+    ingredients: "Maní tostado 100%"
+    images:
+      - src: "/images/products/mantequilla-mani.jpg"
+    tags: ["mani", "artesanal", "proteinas", "sin-azucar"]
+    inStock: true
+
+  - id: "crema-cacao-premium"
+    name: "Crema de Cacao Premium"
+    category: "cremas-untables"
+    price: 24.99
+    description: "Crema de cacao elaborada con cacao ecuatoriano premium. Endulzada con panela y sin aceite de palma."
+    benefits:
+      - "Cacao ecuatoriano premium"
+      - "Endulzada con panela"
+      - "Sin aceite de palma"
+      - "Antioxidantes naturales"
+    ingredients: "Cacao ecuatoriano, panela, aceite de coco"
+    images:
+      - src: "/images/products/crema-cacao.jpg"
+    tags: ["cacao", "ecuatoriano", "premium", "antioxidantes"]
+    inStock: true
+
+  # POSTRES Y DULCES
+  - id: "bloque-chocolate-nueces"
+    name: "Bloque de Chocolate con Nueces"
+    category: "postres-panaderia"
+    price: 16.99
+    description: "Bloque de chocolate artesanal con nueces. Elaborado con cacao orgánico y endulzado con panela."
+    benefits:
+      - "Cacao orgánico"
+      - "Nueces frescas"
+      - "Endulzado con panela"
+      - "Sin conservadores"
+    ingredients: "Cacao orgánico, nueces, panela, manteca de cacao"
+    images:
+      - src: "/images/products/chocolate-nueces.jpg"
+    tags: ["chocolate", "nueces", "artesanal", "organico"]
+    inStock: true
+
+  - id: "dulce-prensado-frutas"
+    name: "Dulce Prensado de Frutas"
+    category: "postres-panaderia"
+    price: 13.99
+    description: "Dulce prensado elaborado con frutas deshidratadas y miel. Sin azúcar refinado ni conservadores artificiales."
+    benefits:
+      - "Frutas deshidratadas"
+      - "Endulzado con miel"
+      - "Sin azúcar refinado"
+      - "Sin conservadores"
+    ingredients: "Frutas deshidratadas, miel, frutos secos"
+    images:
+      - src: "/images/products/dulce-frutas.jpg"
+    tags: ["frutas", "miel", "sin-azucar-refinado", "natural"]
+    inStock: true
