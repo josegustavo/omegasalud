@@ -21,3 +21,6 @@ npm-debug.log*
 # sistema
 .DS_Store
 .idea/
+
+# respaldos locales de la base (datos de clientes)
+backups/

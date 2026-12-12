@@ -325,7 +325,7 @@ export async function setOrderStatus(db: DB, code: string, status: OrderStatus, 
 export async function expirePendingOrders(db: DB, hours: number, now = new Date()): Promise<string[]> {
   const limit = new Date(now.getTime() - hours * 3_600_000).toISOString();
   const { results } = await db
-    .prepare("SELECT id, order_code FROM orders WHERE status = 'pending' AND created_at < ? LIMIT 100")
+    .prepare("SELECT id, order_code FROM orders WHERE status = 'pending' AND auto_cancel = 1 AND created_at < ? LIMIT 100")
     .bind(limit)
     .all<{ id: string; order_code: string }>();
   for (const o of results) {

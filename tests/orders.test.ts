@@ -138,6 +138,13 @@ describe('stock', () => {
     expect(await stock('miel')).toBe(2);
   });
 
+  it('no cancela solos los pedidos anteriores al sistema de estados', async () => {
+    const o = await order([{ id: 'sal', quantity: 1 }]);
+    db.raw.prepare('UPDATE orders SET created_at = ?, auto_cancel = 0').run(new Date(Date.now() - 900 * 3600_000).toISOString());
+    expect(await expirePendingOrders(db, 72)).toEqual([]);
+    expect((await getOrderByCode(db, o.code)).status).toBe('pending');
+  });
+
   it('movimientos manuales: ajuste, merma y dejar de controlar', async () => {
     await expect(recordMovement(db, { productId: 'miel', type: 'merma', qty: 1 })).rejects.toThrow();
     await recordMovement(db, { productId: 'miel', type: 'ajuste', qty: 10 });
