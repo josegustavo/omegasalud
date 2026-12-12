@@ -1,0 +1,70 @@
+---
+name: tienda
+description: Administra las tiendas de este repo (stores/<tienda>). Usar para agregar o editar productos, precios, categorías, banners, packs y textos; para registrar stock (entradas, mermas, conteos), ver y cambiar el estado de pedidos, ver ventas, o crear una tienda nueva. Frases típicas: «agrega este producto», «cambia el precio de…», «entraron 24 aceites», «qué pedidos hay pendientes», «confirma el pedido ORD-…», «cuánto vendimos esta semana», «crea otra tienda».
+---
+
+# Administrar una tienda
+
+Cada tienda vive en `stores/<tienda>/` y comparte el código de `src/`. La tienda activa la elige la
+variable `STORE` (por defecto `omegasalud`). Nunca edites `src/` para cambiar contenido de una tienda.
+
+## Contenido (va a git; se publica al integrar el PR)
+
+| Qué | Dónde |
+|---|---|
+| Productos | `stores/<t>/content/products/<id>.yml` (el nombre del archivo es el id y la URL) |
+| Categorías | `stores/<t>/content/categories/<id>.yml` |
+| Banners | `stores/<t>/content/hero/*.yml` · Promos: `content/promotions/*.yml` |
+| Nosotros / Términos | `stores/<t>/pages/*.yml` |
+| Datos de la tienda, contacto, moneda, mensajes, avisos | `stores/<t>/store.yml` |
+| Imágenes | `stores/<t>/public/images/uploads/` y se referencian como `/images/uploads/<archivo>` |
+
+Campos de producto: ver `src/lib/schemas.ts` (`productSchema`). Lo esencial:
+`name, brand, presentation, price, productImages.main {src, alt}, categories [ids existentes], description`.
+Opcionales: `originalPrice` (tachado, mayor que price), `tags`, `properties`, `benefits` y `usage` (markdown),
+`productImages.gallery/social/mainDecorated`, `active: false` (oculta sin borrar), `pack` (ver abajo).
+
+Para redactar productos nuevos sigue `docs/GUIA-CONTENIDO-PRODUCTOS.md`.
+
+**Packs:** un producto con `pack: [{product: miel, qty: 1}, {product: stevia, qty: 2}]`. Tiene precio propio
+y no tiene stock: vender un pack descuenta el stock de cada componente.
+
+**Flujo obligatorio para cambios de contenido:**
+1. Rama nueva, edita los YAML.
+2. `npm run build` — valida esquemas y referencias (categorías y componentes de pack que existan). Si falla, corrige.
+3. Commit y PR. No publiques directo a `main` salvo que el usuario lo pida.
+
+Borrar un producto con ventas: mejor `active: false` (los pedidos antiguos conservan nombre y precio igual).
+
+## Stock y pedidos (en vivo, NO van a git)
+
+Usa siempre `npm run admin -- …` (habla con la API de la tienda; nunca SQL directo).
+Necesita `stores/<t>/.admin.env` con `ADMIN_URL` y `ADMIN_TOKEN`; si falta, pídeselo al usuario.
+
+```
+npm run admin -- stock                                   # tabla de stock
+npm run admin -- stock entrada <producto> <n> [motivo]   # reposición (activa el control de stock)
+npm run admin -- stock merma <producto> <n> [motivo]     # rotos, vencidos, perdidos
+npm run admin -- stock ajuste <producto> <n> [motivo]    # conteo físico: fija el valor exacto
+npm run admin -- stock umbral <producto> <n|ninguno>
+npm run admin -- stock movimientos <producto>
+npm run admin -- stock dejar <producto>                  # vuelve a «siempre disponible»
+npm run admin -- pedidos [pendiente|confirmado|entregado|cancelado]
+npm run admin -- pedido <código>
+npm run admin -- estado <código> <confirmado|entregado|cancelado> [nota]
+npm run admin -- resumen [días]
+```
+
+Reglas que aplica el servidor (no las rodees):
+- Un producto sin entradas registradas **no controla stock** (siempre disponible).
+- Un pedido nuevo queda `pendiente` y reserva stock. Si nadie lo confirma en `orders.autoCancelHours`
+  (store.yml), se cancela solo y el stock vuelve.
+- Cancelar devuelve exactamente lo que se descontó. Entregado y cancelado son finales.
+- Ejemplo: «entraron 24 aceites de palta y 2 llegaron rotos» →
+  `stock entrada aceite-palta 24 "compra proveedor"` y luego `stock merma aceite-palta 2 "llegaron rotos"`.
+
+Antes de cambiar el estado de varios pedidos o hacer ajustes grandes, muestra lo que vas a hacer y confirma.
+
+## Tienda nueva
+
+`npm run nueva-tienda -- <id> "Nombre"` y sigue los pasos que imprime (base D1, secretos, deploy).

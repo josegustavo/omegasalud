@@ -25,7 +25,7 @@ const handler: APIRoute = async ({ request, params, url }) => {
   const db = storeEnv.STORE_DB;
   const parts = (params.path ?? '').split('/').filter(Boolean);
   const method = request.method;
-  const body = method === 'POST' ? await request.json().catch(() => ({})) : {};
+  const body: any = method === "POST" ? await request.json().catch(() => ({})) : {};
   const actor = (request.headers.get('X-Actor') ?? 'admin').slice(0, 60);
   const { products, byId } = await productMap();
 

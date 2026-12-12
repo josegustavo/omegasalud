@@ -1,0 +1,26 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        store: [omegasalud]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build ${{ matrix.store }}
+        run: npm run build
+        env:
+          STORE: ${{ matrix.store }}
+          EVOLUTION_API_TOKEN: ci
+          ADMIN_TOKEN: ci-token-not-used-0123456789

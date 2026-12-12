@@ -1,0 +1,8 @@
+{
+  "workerName": "mi-tienda",
+  "d1": { "id": "", "name": "mi-tienda" },
+  "vars": {
+    "EVOLUTION_API_URL": "https://evolution.example.com",
+    "EVOLUTION_INSTANCE_NAME": "mi-tienda"
+  }
+}

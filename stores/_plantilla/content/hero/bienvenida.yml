@@ -1,0 +1,5 @@
+title: Bienvenido a Mi Tienda
+description: Cambia este banner en content/hero/.
+buttonText: Ver productos
+link: "#products"
+image: /images/uploads/producto-ejemplo.svg

@@ -1,0 +1,73 @@
+# Configuración de la tienda. Validada al compilar (src/lib/store-schema.ts).
+name: Mi Tienda
+shortName: MiTienda
+tagline: Tu tienda en línea
+description: Describe tu tienda en una o dos frases.
+url: https://mitienda.example
+logo: /images/uploads/logo.svg
+lang: es
+theme: emerald
+darkTheme: dracula
+
+seo:
+  defaultTitle: Mi Tienda
+  defaultDescription: Describe tu tienda en una o dos frases.
+  socialImage: /images/uploads/producto-ejemplo.svg
+
+address:
+  street: tu ciudad
+  city: Ate
+  region: Lima
+  postalCode: "15479"
+  country: PE
+
+# Números sin código de país; el código sale de `commerce.dialCode`.
+contact:
+  phone: "900000000"
+  whatsapp: "900000000"
+  email: contacto@mitienda.example
+
+social:
+  facebook: ""
+  instagram: ""
+  twitter: ""
+
+commerce:
+  currency: PEN
+  currencySymbol: "S/"
+  locale: es-PE
+  dialCode: "51"
+  # Celular válido (sin código de país). Perú: 9 dígitos que empiezan con 9.
+  mobilePattern: "^9\\d{8}$"
+  mobilePlaceholder: "999 999 999"
+
+orders:
+  # Pedidos pendientes sin confirmar se cancelan solos y devuelven el stock.
+  autoCancelHours: 72
+  maxItemsPerOrder: 30
+  maxQuantityPerItem: 50
+
+inventory:
+  # Umbral por defecto para «Últimas unidades» y alerta de stock bajo.
+  lowStockThreshold: 3
+
+notifications:
+  # WhatsApp del dueño para nuevos pedidos, stock bajo y resumen diario. Vacío = desactivado.
+  ownerWhatsapp: "900000000"
+  newOrder: true
+  lowStock: true
+  dailySummary: true
+  dailySummaryHourUtc: 13   # 8:00 en Lima
+
+messages:
+  # Variables: {name} {code} {total} {items}
+  orderConfirmation: |-
+    Hola {name}! 👋
+
+    Hemos recibido tu pedido *#{code}* en Mi Tienda.
+
+    Total: {total}
+    Items:
+    {items}
+
+    Pronto nos pondremos en contacto contigo para coordinar la entrega y el pago.

@@ -1,0 +1,53 @@
+title: "Nosotros"
+subtitle: "Conoce nuestra historia y compromiso con tu bienestar"
+heroImage: "/images/uploads/nosotros-banner.png"
+
+intro: "En **Mi Tienda**, nos dedicamos a llevar bienestar a tu hogar a través de productos naturales de la más alta calidad. Creemos que la salud comienza con lo que consumimos, por eso seleccionamos cuidadosamente cada producto que ofrecemos."
+
+mission:
+  title: "Nuestra Misión"
+  content: "Fomentar un estilo de vida saludable ofreciendo alternativas naturales, libres de químicos y procesados. Trabajamos de la mano con productores locales comprometidos con la calidad y el respeto al medio ambiente, llevando lo mejor de la naturaleza directamente a tu mesa."
+
+vision:
+  title: "Nuestra Visión"
+  content: "Ser el referente principal en productos naturales y saludables en tu zona, reconocidos por nuestra calidad, servicio personalizado y compromiso genuino con el bienestar de nuestros clientes y sus familias."
+
+whyUs:
+  title: "¿Por qué elegirnos?"
+  items:
+    - title: "Calidad Garantizada"
+      description: "Seleccionamos rigurosamente cada producto, trabajando solo con proveedores certificados que comparten nuestros estándares de calidad."
+      icon: "✓"
+    - title: "Atención Personalizada"
+      description: "Te asesoramos en tu compra vía WhatsApp. Resolvemos tus dudas y te ayudamos a elegir los productos ideales para ti y tu familia."
+      icon: "💬"
+    - title: "Entrega Rápida"
+      description: "Llevamos tu pedido lo más cerca a tu casa en tu ciudad, Ate y zonas aledañas. ¡Incluso el mismo día en zonas seleccionadas!"
+      icon: "🚚"
+    - title: "Precios Justos"
+      description: "Ofrecemos productos de calidad premium a precios accesibles, porque creemos que cuidar tu salud no debería ser un lujo."
+      icon: "💰"
+
+history:
+  title: "Nuestra Historia"
+  image: "/images/uploads/nosotros-mercado.png"
+  content: |
+    Todo comenzó cuando Simón y Prudencia, por experiencias personales de salud, se dieron cuenta de la importancia de cuidar lo que consumían. Al buscar productos naturales de calidad en tu ciudad, descubrieron que las opciones eran muy limitadas y conseguir algo tan simple como aceite de coco orgánico o miel pura requería viajar hasta el centro de Lima.
+
+    Lo que empezó como compras para consumo propio, pronto se convirtió en pedidos para familiares y vecinos. "¿Me puedes traer stevia?", "¿Tienes más de ese vinagre de manzana?", eran preguntas cada vez más frecuentes. Así nació **Mi Tienda**, un nombre que representa lo esencial para una vida plena y equilibrada.
+
+    Hoy seguimos siendo ese emprendimiento familiar que prioriza la calidad sobre la cantidad. Conocemos personalmente a nuestros proveedores, probamos cada producto antes de ofrecerlo, y tratamos a cada cliente como parte de nuestra familia.
+
+    **Gracias por confiar en nosotros. Gracias por ser parte de esta historia.**
+
+values:
+  title: "Nuestros Valores"
+  items:
+    - name: "Honestidad"
+      description: "Transparencia total en lo que vendemos y cómo lo vendemos."
+    - name: "Calidad"
+      description: "Solo ofrecemos productos que consumiríamos nosotros mismos."
+    - name: "Compromiso"
+      description: "Tu satisfacción es nuestra prioridad número uno."
+    - name: "Comunidad"
+      description: "Apoyamos a productores locales y el comercio justo."

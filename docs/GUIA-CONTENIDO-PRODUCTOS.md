@@ -1,4 +1,4 @@
-# Guía para Crear Contenido de Productos - OmegaSalud
+# Guía para Crear Contenido de Productos (todas las tiendas)
 
 ## Instrucciones para IA (System Prompt)
 
@@ -114,7 +114,7 @@ productImages:
   # IMAGEN SOCIAL (opcional) - Promocional para redes sociales
   social:
     src: /images/uploads/[producto]-social.png
-    alt: "[Producto] [Marca] - [Beneficio principal] - OmegaSalud"
+    alt: "[Producto] [Marca] - [Beneficio principal] (todas las tiendas)"
     title: "[Producto] - Comprar en OmegaSalud"
 ```
 
@@ -259,7 +259,7 @@ productImages:
       title: Vinagre de Sidra - Uso en Ensaladas
   social:
     src: /images/uploads/vinagre-sidra-social.png
-    alt: Vinagre de Sidra Orgánico - Con madre activa, sin gluten, con fibra - OmegaSalud
+    alt: Vinagre de Sidra Orgánico - Con madre activa, sin gluten, con fibra (todas las tiendas)
     title: Vinagre de Sidra Orgánico - Comprar Online
 categories:
   - vinagres
@@ -392,11 +392,11 @@ La IA debería:
 ### Cómo usar el resultado:
 
 1. Copia todo el YAML generado
-2. Crea un archivo nuevo en `src/data/products/` con el nombre sugerido (ej: `vinagre-sidra-manzana-organico.yml`)
+2. Crea un archivo nuevo en `stores/<tienda>/content/products/` con el nombre sugerido (ej: `vinagre-sidra-manzana-organico.yml`)
 3. Pega el contenido
 4. Genera las imágenes con Nanobanana usando los prompts
-5. Sube las imágenes a `public/images/uploads/`
-6. Listo, el producto aparecerá en la tienda
+5. Sube las imágenes a `stores/<tienda>/public/images/uploads/`
+6. Ejecuta `npm run build` para validar y abre un PR; al integrarlo se publica
 
 ### Sobre las URLs (importante para SEO):
 

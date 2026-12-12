@@ -11,7 +11,7 @@ type Avail = { status: 'available' | 'low' | 'out'; qty?: number };
 let cache: Promise<Record<string, Avail>> | null = null;
 
 export function fetchAvailability(): Promise<Record<string, Avail>> {
-  cache ??= fetch('/api/stock')
+  cache ??= fetch('/api/stock', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : { products: {} }))
     .then((d: any) => d.products ?? {})
     .catch(() => ({}));

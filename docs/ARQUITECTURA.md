@@ -1,119 +1,82 @@
-# Propuesta de arquitectura v2 — OmegaSalud en AWS Amplify + CMS headless con MCP
+# Arquitectura — tiendas (OmegaSalud y siguientes)
 
-Fecha: 2026-12-12. Reemplaza la v1 (Cloudflare + Decap). Cifras verificadas en las páginas de AWS y npm
-en esa fecha; ver «Fuentes» y «Qué falta verificar».
+Actualizado: 2026-12-12. Reemplaza las propuestas v1 (Cloudflare + Decap) y v2 (Amplify + VPS + CMS).
 
-## Veredicto
+## Decisión
 
-- **Hosting y backend: el nuevo Amplify, plan Basic ($0/mes).** Trae Astro con SSR, **PostgreSQL serverless**,
-  **Better Auth** gestionado y una API de datos compatible con PostgREST. Al llegar al límite se pausa, no cobra.
-- **Contenido: Sanity** (SaaS, plan gratuito) en lugar de Decap. Tiene **servidor MCP oficial alojado**
-  (`mcp.sanity.io`), editor web sin git, y CDN de imágenes (elimina `sync-images`).
-- **Pedidos manejables por MCP**: la app expone su propio endpoint MCP (`/api/mcp`, con token) con
-  herramientas de pedidos. Contenido por el MCP de Sanity + operación por el MCP de la tienda.
-- **Todo actualizado**: Astro 5.16 → 7.5, Tailwind 4.3, daisyUI 5.8, marked 18, motion 15, Drizzle 0.45.
+Se mantiene **Cloudflare** (gratis, sin pausas por límite) y se descartan Amplify, CMS headless y MCP:
+para hasta ~200 productos editados por personas que usan Claude, **YAML en git + Claude** es el CMS
+más simple, versionado y revisable. Lo que cambia es la organización del código y la seguridad de pedidos.
 
-## Arquitectura
-
-```
-                  ┌──────────── Claude / agentes (MCP) ────────────┐
-                  │                                                 │
-          mcp.sanity.io (oficial)                     /api/mcp (propio, token)
-                  │                                                 │
-┌─────────────────▼───────┐   webhook «publicado»   ┌───────────────▼─────────────────────┐
-│ Sanity (plan Free)      │ ──────────────────────▶ │ Amplify app (Astro 7, adaptador SSR) │
-│ productos, categorías,  │   (rebuild en Amplify)  │  · catálogo pre-renderizado          │
-│ hero, promos, páginas   │                         │  · Astro Actions: crear pedido       │
-│ + CDN de imágenes       │ ◀── GROQ en build ───── │  · /admin/pedidos (Better Auth)      │
-└─────────────────────────┘                         │  · /api/mcp                          │
-                                                    └───────────────┬─────────────────────┘
-                                                                    │ Drizzle
-                                                    ┌───────────────▼─────────────────────┐
-                                                    │ Amplify backend: PostgreSQL + Auth   │
-                                                    │ customers · orders · order_items     │
-                                                    └───────────────┬─────────────────────┘
-                                                                    │ (en segundo plano)
-                                                              Evolution API → WhatsApp
-```
-
-```
-src/
-├─ content/sanity.ts         # cliente + consultas GROQ tipadas (sanity typegen)
-├─ pages/                    # catálogo estático; admin y API en SSR
-├─ actions/orders.ts         # createOrder: zod, total calculado en servidor
-├─ server/
-│  ├─ orders/                # dominio: precios, código, estados
-│  ├─ db/                    # Drizzle: schema + migraciones (Postgres)
-│  ├─ notify/                # Notifier → adaptador Evolution
-│  └─ mcp/                   # herramientas MCP de la tienda
-studio/                      # Sanity Studio (esquemas); se despliega gratis en *.sanity.studio
-```
-
-## Por qué estas piezas
-
-### Amplify (nuevo) — plan Basic
-
-| Recurso (por mes) | Basic $0 | Pro $20 |
+| Pieza | Elección | Por qué |
 |---|---|---|
-| Cómputo de hosting (builds + SSR comparten) | 5 vCPU-h, 400 GB-h memoria | 100 vCPU-h, 1.000 GB-h |
-| Transferencia | 100 GB | 1 TB |
-| Backend (Postgres + data API + auth) | 100 BCU-h por backend | 300 BCU-h compartidas |
-| Almacenamiento de base de datos | 1 GB por backend | 10 GB |
-| Apps / backends | 25 / 2 | — |
+| Hosting | Cloudflare **Workers** + assets estáticos | El adaptador de Astro 7 ya no soporta Pages. CLI `cf` (reemplaza wrangler). |
+| Web | Astro 7, catálogo 100 % pre-renderizado | Rápido y casi sin cómputo; solo `/api/*` corre en el Worker. |
+| Contenido | YAML en `stores/<t>/` validado con esquemas zod | Un error de contenido rompe el build, no la web. |
+| Base de datos | D1 (SQLite) | Pedidos, clientes, stock, historial. |
+| WhatsApp | Evolution API en el **VPS** | Necesita un servidor encendido; es lo único fuera de Cloudflare. |
+| Edición | Claude + skill `tienda` + `npm run admin` | Contenido por PR; stock/pedidos por API con token. |
+| Tareas | Cron del Worker (cada hora) | Cancela pendientes vencidos; resumen diario. Sin depender del VPS. |
 
-- Basic «pauses until next month» al agotar un recurso: **nunca cobra, pero la tienda se cae** si se pasa.
-- Builds y SSR comparten las 5 vCPU-h: por eso el catálogo va **pre-renderizado** y solo pedidos/admin
-  usan SSR. Cada rebuild por publicación en Sanity gasta cómputo: agrupar publicaciones o limitar rebuilds.
-- Astro tiene «adaptador dedicado» para SSR según AWS.
-- Agentes: AWS ofrece una *agent skill* de Amplify (Agent Toolkit for AWS) para Claude Code; **no** un MCP.
+## Estructura
 
-### CMS: comparación
+```
+stores/<tienda>/        store.yml · content/{products,categories,hero,promotions} · pages/ · public/ · cloudflare.json
+stores/_plantilla/      base para `npm run nueva-tienda`
+src/lib/                esquemas, catálogo, config de tienda, dinero, teléfono
+src/server/             pedidos, stock, notificaciones, WhatsApp (sin dependencias de Astro → con pruebas)
+src/pages/api/          order (público), stock (público), admin/* (token)
+src/worker.ts           fetch (Astro) + scheduled (cron)
+migrations/             D1
+scripts/                admin.mjs · db-migrate.mjs · nueva-tienda.mjs
+tests/                  pedidos y stock sobre SQLite real
+```
 
-| | MCP | Encaja con Amplify Basic | Coste | Nota |
-|---|---|---|---|---|
-| **Sanity** ✅ | Oficial, alojado, OAuth | Sí (es SaaS, no gasta cómputo de Amplify) | Free (10.000 documentos/dataset) | Editor más simple que Decap; imágenes con CDN |
-| Payload 3 | Plugin oficial `/api/mcp` | Regular: es una app Next.js aparte que gasta las 5 vCPU-h | Gratis (self-host) | Opción si se quiere todo en Postgres propio |
-| Strapi 5 | Integrado (`/mcp`) | No: necesita servidor Node permanente | Self-host | Descartado para Amplify |
-| Directus | MCP de producto | No: servidor permanente | Self-host / cloud de pago | Descartado |
+La tienda activa la elige `STORE` (por defecto `omegasalud`): alias `@store`, `publicDir`, colecciones
+y `cloudflare.config.ts` leen de `stores/$STORE`. Cada tienda = su Worker, su D1, su dominio.
 
-### Datos y pedidos (corrige fallos actuales)
+## Pedidos
 
-- El navegador envía solo `{id, qty}`; **el servidor calcula precios y total** desde Sanity (hoy confía en el cliente).
-- Validar teléfono antes de guardar; transacción cliente + pedido; WhatsApp después y sin tumbar el pedido.
-- Tablas: `customers`, `orders`, `order_items` (precio congelado), montos en céntimos, estado acotado.
-- Antispam: límite por IP/teléfono en Postgres + Cloudflare Turnstile (gratuito) en el checkout.
-- Panel `/admin/pedidos` con Better Auth (gestionado por Amplify).
-- MCP de la tienda: `listar_pedidos`, `ver_pedido`, `cambiar_estado`, `buscar_cliente`, `ventas_por_producto`.
+1. Validar celular (patrón de la tienda) y límite (3 por IP cada 5 min; 1 por celular por minuto).
+2. Precios y total desde el catálogo; el navegador solo envía `{id, quantity}`.
+3. En **un solo `batch`** (todo o nada): cliente, pedido, líneas (`order_items`, precio congelado), stock.
+4. WhatsApp al cliente. Si el número no tiene WhatsApp → se anula el pedido y vuelve el stock.
+   Si falla el servicio → el pedido queda guardado y el cliente ve el botón de WhatsApp manual.
+5. En segundo plano: aviso al dueño y alerta de stock bajo.
 
-## Plan por fases
+Reintento con número corregido: el carrito manda el mismo `checkoutId`; dentro de 30 min el pedido
+pendiente anterior se cancela en la misma transacción (sin duplicar pedidos ni reservar stock dos veces).
 
-| Fase | Contenido |
+Estados: `pending → confirmed → delivered`; `pending|confirmed → cancelled`. Pendientes sin confirmar
+en `orders.autoCancelHours` (72 h) se cancelan solos.
+
+## Stock
+
+- Solo controlan stock los productos con fila en `inventory` (la primera entrada o ajuste la crea).
+  Los demás están siempre disponibles: así el cambio no dejó la tienda «agotada».
+- `CHECK (stock >= 0)` en la tabla: si dos clientes compran la última unidad, el segundo lote falla entero.
+- Packs (`pack:` en el YAML): sin stock propio; venderlos descuenta cada componente; disponibilidad = componente más escaso.
+- Todo cambio en `inventory_movements` (entrada, venta, cancelación, ajuste, merma, devolución) con quién y por qué.
+  Cancelar devuelve exactamente lo descontado por ese pedido.
+- La web muestra «Agotado» / «¡Últimas N unidades!» consultando `/api/stock` al cargar (sin caché).
+
+No incluido (a propósito): lotes y vencimientos, varios almacenes, venta sin stock por producto.
+Si hacen falta, se agregan como nueva migración sin romper lo actual.
+
+## Operación automática
+
+| Riesgo | Qué lo cubre |
 |---|---|
-| 0 | Rama `refactor/amplify`; quitar Supabase, `.wrangler/` y `debugLogs`; README |
-| 1 | Actualizar a Astro 7 y dependencias en el stack actual (aislar roturas antes de migrar) |
-| 2 | Sanity: esquemas, script que importa los 27 YAML e imágenes, Studio desplegado, MCP conectado |
-| 3 | Amplify: app + backend, Postgres con Drizzle, migrar pedidos de D1 |
-| 4 | Pedidos seguros (Actions, total en servidor, WhatsApp en segundo plano, Turnstile) |
-| 5 | Panel de pedidos + MCP de la tienda |
-| 6 | Cambio de dominio, apagar Cloudflare, pruebas (Vitest + Playwright) y CI |
+| Dependencias viejas | Renovate: menores se integran solas si pasa CI; mayores por PR revisado |
+| Errores de contenido o código | GitHub Actions: tests + build por tienda en cada PR |
+| Pedidos olvidados | Cancelación automática y resumen diario por WhatsApp al dueño |
+| Stock bajo | Aviso por WhatsApp al bajar del umbral |
 
-## Riesgos
+Pendiente fuera del repo: monitor externo de disponibilidad del Worker y de Evolution (p. ej. UptimeRobot)
+y copias de seguridad de D1 (Time Travel de D1 cubre 30 días en el plan gratuito; verificar).
 
-- **Pausa al pasar límites en Basic** = tienda caída hasta el mes siguiente. Vigilar consumo; Pro cuesta $20.
-- El nuevo Amplify es reciente: no encontré fecha de lanzamiento ni detalles del adaptador de Astro.
-- Cloudflare Pages + D1 sigue siendo más generoso gratis; el cambio se justifica por Postgres + auth + agent skill, no por coste.
-- Sanity Free: límites de usuarios/API a confirmar si crece el equipo.
+## Riesgos conocidos
 
-## Qué falta verificar
-
-- Usuarios incluidos en Better Auth de Basic y si Postgres escala a cero (afecta las 100 BCU-h).
-- Nombre del adaptador oficial de Astro para Amplify y compatibilidad con Astro 7.
-- Límites actuales del plan Free de Sanity (usuarios, peticiones API) y del MCP.
-
-## Fuentes (consultadas 2026-12-12)
-
-- AWS Amplify, precios: https://aws.amazon.com/amplify/pricing/ — funciones: https://aws.amazon.com/amplify/features/
-- AWS Free Tier: https://aws.amazon.com/free/
-- Sanity MCP: https://www.sanity.io/docs/ai/mcp-server — límites: https://www.sanity.io/docs/content-lake/technical-limits
-- Payload MCP: https://payloadcms.com/docs/plugins/mcp — Strapi MCP: https://docs.strapi.io/cms/features/strapi-mcp-server — Directus MCP: https://directus.com/docs/guides/ai/mcp
-- Versiones: registro de npm.
+- Evolution API depende del VPS: si cae, los pedidos entran igual pero el cliente ve el WhatsApp manual.
+- El adaptador de Astro crea automáticamente un KV `SESSION` al desplegar aunque no se usa (gratis).
+- El cron no se puede probar en local con esta versión de `cf`; se verificó que el build incluye el trigger.

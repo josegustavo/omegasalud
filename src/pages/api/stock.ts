@@ -14,5 +14,5 @@ export const GET: APIRoute = async () => {
   const pub = Object.fromEntries(
     Object.entries(avail).map(([id, a]) => [id, a.status === 'low' ? a : { status: a.status }]),
   );
-  return json({ products: pub }, 200, { 'Cache-Control': 'public, max-age=30' });
+  return json({ products: pub }); // sin caché: el stock cambia con cada venta
 };

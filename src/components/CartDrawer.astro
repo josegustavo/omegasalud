@@ -3,7 +3,6 @@ import { store } from "../lib/store";
 import { whatsappUrl } from "../lib/phone";
 
 const { dialCode, mobilePattern, mobilePlaceholder, currencySymbol } = store.commerce;
-const htmlPattern = mobilePattern.replace(/^\^/, "").replace(/\$$/, "");
 const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
 ---
 
@@ -62,7 +61,8 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
                             placeholder={mobilePlaceholder}
                             class="grow bg-transparent border-none focus:outline-none"
                             required
-                            pattern={htmlPattern}
+                            inputmode="tel"
+                            autocomplete="tel-national"
                             aria-describedby="phone-prefix"
                         />
                     </div>

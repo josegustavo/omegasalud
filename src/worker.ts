@@ -4,7 +4,7 @@
  */
 import { handle } from '@astrojs/cloudflare/handler';
 
-export default {
+const worker: ExportedHandler<Env> = {
   fetch: handle,
   async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
     const token = (env as unknown as { ADMIN_TOKEN?: string }).ADMIN_TOKEN;
@@ -20,4 +20,6 @@ export default {
     const res = await handle(req, env, ctx);
     console.log('[cron]', res.status, await res.text());
   },
-} satisfies ExportedHandler<Env>;
+};
+
+export default worker;

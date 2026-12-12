@@ -1,0 +1,13 @@
+name: Producto de ejemplo
+brand: Mi Marca
+presentation: Unidad
+price: 10
+productImages:
+  main:
+    src: /images/uploads/producto-ejemplo.svg
+    alt: Producto de ejemplo
+categories:
+  - general
+description: Reemplaza este producto con los tuyos.
+properties:
+  - característica 1
