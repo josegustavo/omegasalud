@@ -28,7 +28,7 @@ src/server/             pedidos, stock, notificaciones, WhatsApp (sin dependenci
 src/pages/api/          order (público), stock (público), admin/* (token)
 src/worker.ts           fetch (Astro) + scheduled (cron)
 migrations/             D1
-scripts/                admin.mjs · db-migrate.mjs · nueva-tienda.mjs
+scripts/                admin.mjs · precios.mjs · db-migrate.mjs · nueva-tienda.mjs
 tests/                  pedidos y stock sobre SQLite real
 ```
 
@@ -49,6 +49,15 @@ pendiente anterior se cancela en la misma transacción (sin duplicar pedidos ni 
 
 Estados: `pending → confirmed → delivered`; `pending|confirmed → cancelled`. Pendientes sin confirmar
 en `orders.autoCancelHours` (72 h) se cancelan solos.
+
+## Catálogo: presentaciones y precios
+
+- Cada tamaño es un producto propio (precio, stock, EAN y URL); `variantId` los une. Los listados muestran una
+  tarjeta por grupo y el pedido guarda el nombre con su tamaño: «Aceite de Coco Orgánico (350 ml)».
+- El envase (`container`) distingue productos: 1 L en vidrio y 1 L en plástico tienen precios distintos. El build falla
+  si dos variantes de un grupo se muestran con el mismo texto.
+- `reference` guarda de dónde salió cada precio. No se muestra en la web. `npm run precios` compara y sugiere
+  (solo informa, no cambia nada).
 
 ## Stock
 

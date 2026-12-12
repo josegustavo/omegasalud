@@ -47,6 +47,10 @@ orders:
   maxItemsPerOrder: 30
   maxQuantityPerItem: 50
 
+pricing:
+  # Recargo sobre el precio web del fabricante (ganancia + envío gratis). Ver: npm run precios
+  markup: 0.15
+
 inventory:
   # Umbral por defecto para «Últimas unidades» y alerta de stock bajo.
   lowStockThreshold: 3

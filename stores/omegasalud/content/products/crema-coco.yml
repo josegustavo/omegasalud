@@ -1,0 +1,42 @@
+name: Crema de Coco
+brand: Olivos del Sur
+presentation: Frasco de vidrio 285 g
+ean: "7750262002641"
+price: 12.9
+order: 30
+productImages:
+  main:
+    src: /images/uploads/crema-coco-principal.png
+    alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g - Vista frontal
+    title: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
+  social:
+    src: /images/uploads/crema-coco-social.jpg
+    alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
+categories:
+  - untables
+tags:
+  - Repostería
+description: Crema de coco Olivos del Sur de 285 g, hecha con pulpa de coco. Ideal para repostería, postres y piña colada.
+properties:
+  - elaborada con pulpa de coco
+  - textura suave
+  - para repostería y coctelería
+  - frasco de vidrio
+  - contenido neto 285 g
+usage: |
+  ## Postres
+
+  - **Rellenos y coberturas:** úsala entre capas de queque o sobre panqueques.
+  - **Mousse y helados:** mézclala con crema de leche bien fría y refrigera.
+
+  ## Bebidas
+
+  - **Piña colada:** licúa 2 cucharadas con piña y hielo. Con o sin ron.
+  - Una vez abierta, guárdala tapada en la refrigeradora.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/crema-de-coco-320-g/
+  price: 10.93
+  checked: 2026-12-12
+container: vidrio

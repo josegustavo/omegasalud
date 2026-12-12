@@ -1,0 +1,45 @@
+name: Miel de Abeja Multifloral de Oxapampa
+brand: Vivandina
+presentation: Frasco de vidrio 1 kg
+price: 39
+order: 18
+productImages:
+  main:
+    src: /images/uploads/miel-oxapampa-1kg-principal.png
+    alt: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg - Vista frontal
+    title: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg
+  social:
+    src: /images/uploads/miel-oxapampa-1kg-social.jpg
+    alt: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg
+categories:
+  - miel
+  - endulzantes
+tags: []
+description: Miel de abeja multifloral Vivandina de Oxapampa, Perú. Frasco de vidrio de 1 kg para endulzar bebidas y postres.
+properties:
+  - miel multifloral
+  - origen Oxapampa, Perú
+  - frasco de vidrio
+  - contenido neto 1 kg
+benefits: |
+  Miel peruana **para todos los días**:
+
+  - **Multifloral:** las abejas visitan muchas flores distintas, y eso le da un sabor equilibrado.
+  - **Frasco familiar:** 1 kg que rinde en desayunos, loncheras y postres.
+usage: |
+  ## En tu mesa
+
+  - **Bebidas:** 1 cucharadita en té, emoliente o limonada.
+  - **Desayuno:** sobre pan, fruta, avena o yogurt.
+
+  ## Buen uso
+
+  - **Si se cristaliza:** es normal. Coloca el frasco en agua tibia hasta que vuelva a ser líquida.
+  - **No dar miel a niños menores de 1 año.**
+reference:
+  source: Frutos Secos del Sur
+  type: tienda
+  url: https://frutossecosdelsur.com/producto/miel-de-abeja-de-oxapampa-vivandina-1-kg/
+  price: 39
+  checked: 2026-12-12
+container: vidrio

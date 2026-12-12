@@ -1,6 +1,8 @@
 ---
 const currentYear = new Date().getFullYear();
 import { store, storeWhatsappUrl } from "../lib/store";
+import { getCategories } from "../lib/catalog";
+const categories = await getCategories();
 const siteConfig = store;
 
 const whatsappNumber = store.contact.whatsapp;
@@ -34,10 +36,9 @@ const email = store.contact.email;
             <div>
                 <h4 class="font-semibold mb-4 text-base-content/80">Categorías</h4>
                 <nav class="flex flex-col gap-2">
-                    <a href="/categoria/aceites" class="link link-hover text-sm">Aceites</a>
-                    <a href="/categoria/miel" class="link link-hover text-sm">Miel</a>
-                    <a href="/categoria/endulzantes" class="link link-hover text-sm">Endulzantes</a>
-                    <a href="/categoria/vinagres" class="link link-hover text-sm">Vinagres</a>
+                    {categories.map((c) => (
+                        <a href={`/categoria/${c.id}`} class="link link-hover text-sm">{c.name}</a>
+                    ))}
                 </nav>
             </div>
 

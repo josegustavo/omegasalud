@@ -2,6 +2,7 @@
  * API de administración (stock, pedidos, resumen, tareas programadas).
  * Requiere `Authorization: Bearer <ADMIN_TOKEN>`. La usa scripts/admin.mjs.
  */
+import { fullName } from '../../../lib/product';
 import type { APIRoute } from 'astro';
 export const prerender = false;
 
@@ -37,7 +38,7 @@ const handler: APIRoute = async ({ request, params, url }) => {
       return json({
         products: products.map((p) => ({
           id: p.id,
-          name: p.name,
+          name: fullName(p),
           active: p.active,
           pack: p.pack ?? null,
           tracked: p.pack ? p.pack.some((c) => rows.has(c.product)) : rows.has(p.id),

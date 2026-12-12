@@ -1,0 +1,39 @@
+name: Crema de Maní
+brand: Fundelina
+presentation: Frasco de vidrio 410 g
+price: 16.5
+order: 32
+productImages:
+  main:
+    src: /images/uploads/crema-mani-410g-principal.png
+    alt: Crema de Maní Fundelina Frasco de vidrio 410 g - Vista frontal
+    title: Crema de Maní Fundelina Frasco de vidrio 410 g
+  social:
+    src: /images/uploads/crema-mani-410g-social.jpg
+    alt: Crema de Maní Fundelina Frasco de vidrio 410 g
+categories:
+  - untables
+tags: []
+description: Crema de maní Fundelina de 410 g en frasco de vidrio. Para untar en pan, tostadas y fruta, o para tus batidos.
+properties:
+  - pasta a base de maní
+  - textura para untar
+  - frasco de vidrio
+  - contenido neto 410 g
+  - contiene maní (alérgeno)
+  - alto en grasas saturadas (octógono)
+usage: |
+  ## Ideas para usarla
+
+  - **Desayuno:** sobre pan integral con rodajas de plátano.
+  - **Batidos:** 1 cucharada con leche, plátano y avena.
+  - **Galletas:** mezcla 1 taza con 1 huevo y endulzante a tu gusto, y hornea 10 minutos.
+
+  Si el aceite se separa, remueve con una cuchara seca: es normal.
+reference:
+  source: Olivos del Sur (distribuidor)
+  type: fabricante
+  url: https://olivosdelsur.com/producto/crema-de-mani-410-g-fundelina/
+  price: 14
+  checked: 2026-12-12
+container: vidrio

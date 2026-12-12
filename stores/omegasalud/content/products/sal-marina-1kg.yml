@@ -1,0 +1,37 @@
+name: Sal Marina de Granos Finos
+brand: Nutrimix
+presentation: Bolsa 1 kg
+price: 5.9
+order: 53
+productImages:
+  main:
+    src: /images/uploads/sal-marina-1kg-principal.png
+    alt: Sal Marina de Granos Finos Nutrimix Bolsa 1 kg - Vista frontal
+    title: Sal Marina de Granos Finos Nutrimix Bolsa 1 kg
+  social:
+    src: /images/uploads/sal-marina-1kg-social.jpg
+    alt: Sal Marina de Granos Finos Nutrimix Bolsa 1 kg
+categories:
+  - condimentos
+tags: []
+description: Sal marina de cocina Nutrimix de granos finos, bolsa de 1 kg. Para el uso diario en tu cocina.
+properties:
+  - sal marina
+  - granos finos
+  - bolsa de 1 kg
+usage: |
+  ## En tu cocina
+
+  - **Para sazonar:** agrega de a pocos y prueba; puedes usarla igual que la sal de mesa.
+  - **En ensaladas:** una pizca al final, justo antes de servir.
+
+  ## Conservación
+
+  - Guárdala en un frasco cerrado y seco para que no forme grumos.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/sal-marina-de-cocina-fina-bolsa-1kg/
+  price: 4.8
+  checked: 2026-12-12
+container: bolsa

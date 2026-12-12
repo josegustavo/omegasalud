@@ -1,0 +1,38 @@
+name: Aceite de Rosa Mosqueta
+brand: NIAM
+presentation: Frasco 30 ml
+price: 38
+order: 61
+productImages:
+  main:
+    src: /images/uploads/aceite-rosa-mosqueta-30ml-principal.png
+    alt: Aceite de Rosa Mosqueta NIAM 30 ml - Vista frontal
+    title: Aceite de Rosa Mosqueta NIAM 30 ml
+  social:
+    src: /images/uploads/aceite-rosa-mosqueta-30ml-social.jpg
+    alt: Aceite de Rosa Mosqueta NIAM 30 ml
+categories:
+  - cuidado-personal
+tags:
+  - Cosmético
+description: Aceite de rosa mosqueta NIAM de 30 ml para hidratar la piel del rostro y el cuerpo. Uso externo.
+properties:
+  - aceite de semilla de rosa mosqueta
+  - solo para uso externo
+  - contenido neto 30 ml
+usage: |
+  ## Modo de uso
+
+  - **Rostro y cuerpo:** aplica 2 o 3 gotas sobre la piel limpia y masajea hasta que se absorba.
+  - Úsalo de noche, o ponte protector solar si sales de día.
+
+  ## Precauciones
+
+  - No lo ingieras. Evita el contacto con los ojos y las heridas abiertas.
+  - Prueba antes en una zona pequeña de la piel. Si hay irritación, deja de usarlo.
+reference:
+  source: Nutriperuvian
+  type: tienda
+  url: https://nutriperuvian.com/producto/rosa-mosqueta-30-ml-niam/
+  price: 38
+  checked: 2026-12-12

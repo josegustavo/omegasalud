@@ -1,0 +1,41 @@
+name: Algarrobina de Piura
+brand: Autóctono del Perú
+presentation: Frasco de vidrio 280 g
+price: 10
+order: 22
+productImages:
+  main:
+    src: /images/uploads/algarrobina-280g-principal.png
+    alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g - Vista frontal
+    title: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
+  social:
+    src: /images/uploads/algarrobina-280g-social.jpg
+    alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
+categories:
+  - endulzantes
+tags:
+  - Vegano
+description: Algarrobina Autóctono del Perú de 280 g, de Piura. Para jugos, desayunos, postres y el clásico cóctel de algarrobina.
+properties:
+  - origen Piura, Perú
+  - extracto del fruto del algarrobo
+  - frasco de vidrio
+  - peso neto 280 g
+usage: |
+  ## En bebidas
+
+  - **Batido energético:** 1 cucharada con leche, plátano y avena.
+  - **Cóctel de algarrobina:** con pisco, leche evaporada y una yema.
+
+  ## En postres
+
+  - **Sobre helado, yogurt o panqueques:** un chorrito al servir.
+  - Guárdala tapada en un lugar fresco.
+reference:
+  source: Mystika
+  type: tienda
+  url: https://tiendamystika.shop/producto/algarrobina-pura-autoctono-del-peru-kg/
+  price: 10
+  checked: 2026-12-12
+  confirm: true
+container: vidrio

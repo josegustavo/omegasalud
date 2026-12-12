@@ -1,0 +1,40 @@
+name: Aceite de Oliva
+brand: Olivos del Sur
+presentation: Botella de plástico 1 L
+price: 60.9
+order: 15
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-1l-principal.png
+    alt: Aceite de Oliva Olivos del Sur Botella 1 L - Vista frontal
+    title: Aceite de Oliva Olivos del Sur Botella 1 L
+  social:
+    src: /images/uploads/aceite-oliva-1l-social.jpg
+    alt: Aceite de Oliva Olivos del Sur Botella 1 L
+categories:
+  - aceites
+tags:
+  - Vegano
+description: Aceite de oliva Olivos del Sur en botella de 1 litro. Recomendado por el fabricante para cocinar todo tipo de platos.
+properties:
+  - para cocinar y freír
+  - producto peruano
+  - origen 100% vegetal
+  - contenido neto 1 L
+usage: |
+  ## En tu cocina
+
+  - **Guisos y aderezos:** úsalo como base para tus sofritos de ajo y cebolla.
+  - **Al horno:** una cucharada para dorar papas, verduras o pollo.
+
+  ## Conservación
+
+  - Mantén la botella cerrada, lejos del sol y de la cocina caliente.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-puro-de-oliva-x-1-lt/
+  price: 52.87
+  checked: 2026-12-12
+container: plástico
+variantName: 1 L plástico

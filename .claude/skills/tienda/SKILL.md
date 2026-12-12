@@ -24,6 +24,16 @@ Campos de producto: ver `src/lib/schemas.ts` (`productSchema`). Lo esencial:
 Opcionales: `originalPrice` (tachado, mayor que price), `tags`, `properties`, `benefits` y `usage` (markdown),
 `productImages.gallery/social/mainDecorated`, `active: false` (oculta sin borrar), `pack` (ver abajo).
 
+**Presentaciones:** cada tamaño es un producto con el mismo `variantId` y su `variantName` («350 ml»). En los
+listados sale una sola tarjeta con los tamaños; el pedido y el stock van por producto.
+
+**Precios:** guarda siempre `reference` (fuente, url, precio, fecha `checked`, y `market` si lo vende un supermercado).
+`npm run precios` sugiere el precio (fabricante + `pricing.markup` de store.yml, con tope del supermercado) y
+`npm run precios -- --consultar` avisa si cambió en origen. No pongas `originalPrice` si nunca se vendió a ese precio.
+No inventes precio ni datos: si no hay fuente, déjalo fuera y avisa al usuario.
+
+**Productos desde fotos** (del puesto, de un proveedor): sigue `PRODUCTOS-DESDE-FOTOS.md`, en esta misma carpeta, paso a paso.
+
 Para redactar productos nuevos sigue `docs/GUIA-CONTENIDO-PRODUCTOS.md`.
 
 **Packs:** un producto con `pack: [{product: miel, qty: 1}, {product: stevia, qty: 2}]`. Tiene precio propio

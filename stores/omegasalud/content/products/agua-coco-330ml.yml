@@ -1,0 +1,41 @@
+name: Agua de Coco 100%
+brand: Thai Coco
+presentation: Caja de cartón con tapa 330 ml
+ean: "8850227034133"
+price: 6.5
+order: 35
+productImages:
+  main:
+    src: /images/uploads/agua-coco-330ml-principal.png
+    alt: Agua de Coco 100% Thai Coco Envase 330 ml - Vista frontal
+    title: Agua de Coco 100% Thai Coco Envase 330 ml
+  social:
+    src: /images/uploads/agua-coco-330ml-social.jpg
+    alt: Agua de Coco 100% Thai Coco Envase 330 ml
+categories:
+  - bebidas
+tags:
+  - Sin Azúcar Añadida
+description: Agua de coco 100% pura Thai Coco de 330 ml. Sin azúcar añadida y no proviene de concentrado. Coco de Tailandia.
+properties:
+  - 100% agua de coco
+  - sin azúcar añadida
+  - no proviene de concentrado
+  - coco de Tailandia
+  - tapa rosca
+  - contenido neto 330 ml
+usage: |
+  ## Cómo disfrutarla
+
+  - **Bien fría:** agita el envase y sírvela sola o con hielo y limón.
+  - **En batidos:** reemplaza el agua o la leche en tus jugos de fruta.
+  - Una vez abierta, refrigérala y tómala en el menor tiempo posible.
+reference:
+  source: Olivos del Sur (distribuidor)
+  type: fabricante
+  url: https://olivosdelsur.com/producto/agua-de-coco-100-puro-thai-coco-330-ml/
+  price: 5.5
+  checked: 2026-12-12
+  market: 7.9
+  marketUrl: https://www.metro.pe/agua-de-coco-pura-thai-coco-caja-330ml-1066896/p
+container: cartón

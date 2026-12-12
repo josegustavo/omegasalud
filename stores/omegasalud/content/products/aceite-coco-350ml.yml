@@ -1,0 +1,52 @@
+name: Aceite de Coco Orgánico
+brand: Olivos del Sur
+presentation: Frasco de vidrio 350 ml
+variantId: aceite-coco-organico
+variantName: 350 ml
+price: 32.5
+order: 10
+productImages:
+  main:
+    src: /images/uploads/aceite-coco-350ml-principal.png
+    alt: Aceite de Coco Orgánico Olivos del Sur 350 ml - Vista frontal
+    title: Aceite de Coco Orgánico Olivos del Sur 350 ml
+  social:
+    src: /images/uploads/aceite-coco-350ml-social.jpg
+    alt: Aceite de Coco Orgánico Olivos del Sur 350 ml
+categories:
+  - aceites
+tags:
+  - Orgánico
+  - Vegano
+description: Aceite de coco orgánico Olivos del Sur de 350 ml en frasco de vidrio. Para cocinar, hornear y preparar postres.
+properties:
+  - orgánico certificado (USDA y Unión Europea)
+  - origen 100% vegetal
+  - frasco de vidrio
+  - contenido neto 350 ml
+benefits: |
+  Un solo frasco para **muchos usos en casa**:
+
+  - **Cocina dulce y salada:** da un toque suave a coco en arroces, salteados, postres y panqueques.
+  - **Origen vegetal:** una alternativa a la mantequilla si evitas los lácteos.
+  - **Orgánico certificado:** la etiqueta lleva los sellos orgánicos de Estados Unidos (USDA) y de la Unión Europea.
+usage: |
+  ## En tu cocina
+
+  - **Saltear y hornear:** úsalo en lugar de mantequilla o aceite, en la misma cantidad.
+  - **Repostería:** derrítelo a baño maría antes de mezclarlo con queques, galletas o granola.
+  - **Bebidas:** agrega una cucharadita a tu café o batido y licúa bien.
+
+  ## Conservación
+
+  - **Es normal que cambie:** por debajo de unos 24 °C se pone blanco y sólido; con calor vuelve a ser líquido. No pierde calidad.
+  - **Guárdalo** tapado, en un lugar fresco y sin sol. Usa siempre una cuchara seca.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-coco-350-ml/
+  price: 28.22
+  checked: 2026-12-12
+  market: 33.9
+  marketUrl: https://www.metro.pe/aceite-de-coco-x-350-olivos-del-sur/p
+container: vidrio

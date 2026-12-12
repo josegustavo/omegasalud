@@ -1,0 +1,48 @@
+name: Filete de Atún en Aceite de Oliva
+brand: Olivos del Sur
+presentation: Lata 140 g (escurrido 100 g)
+variantName: 140 g
+ean: "7750262003723"
+price: 7.9
+order: 40
+productImages:
+  main:
+    src: /images/uploads/filete-atun-aceite-oliva-principal.png
+    alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g - Vista frontal
+    title: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
+  social:
+    src: /images/uploads/filete-atun-aceite-oliva-social.jpg
+    alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
+categories:
+  - conservas
+tags: []
+description: Filete de atún en aceite de oliva Olivos del Sur. Lata abre fácil de 140 g, producto peruano hecho en Paita, Piura.
+properties:
+  - filete de atún
+  - en aceite de oliva
+  - lata abre fácil
+  - producto peruano (Paita, Piura)
+  - peso neto 140 g, escurrido 100 g
+benefits: |
+  Una comida lista **en cinco minutos**:
+
+  - **Filete, no trozos:** piezas enteras que lucen bien en el plato.
+  - **Aprovecha el aceite:** úsalo para aderezar la misma ensalada.
+  - **Siempre a la mano:** no necesita refrigeración hasta que la abras.
+usage: |
+  ## Ideas rápidas
+
+  - **Causa o palta rellena:** mezcla con mayonesa, limón y cebolla picada.
+  - **Pasta:** saltea ajo en el aceite de la lata y agrega el atún al final.
+  - **Ensalada:** con tomate, huevo y aceitunas.
+
+  Una vez abierta, pasa lo que sobre a un recipiente de vidrio, refrigera y consúmelo en 2 días.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/filete-de-atun-en-ac-de-oliva-140-g-enlatado-peso-escurrido-100-g/
+  price: 6.65
+  checked: 2026-12-12
+  market: 9.5
+  marketUrl: https://www.metro.pe/filete-de-at-n-en-aceite-de-oliva-olivos-del-sur-140g-1076504/p
+container: lata

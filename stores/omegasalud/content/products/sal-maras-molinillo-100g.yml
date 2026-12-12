@@ -1,0 +1,37 @@
+name: Sal Rosada de Maras Parrillera
+brand: Nutrimix
+presentation: Molinillo 100 g
+variantName: molinillo 100 g
+price: 13.5
+order: 51
+productImages:
+  main:
+    src: /images/uploads/sal-maras-molinillo-100g-principal.png
+    alt: Sal Rosada de Maras Parrillera Nutrimix molinillo 100 g - Vista frontal
+    title: Sal Rosada de Maras Parrillera Nutrimix molinillo 100 g
+  social:
+    src: /images/uploads/sal-maras-molinillo-100g-social.jpg
+    alt: Sal Rosada de Maras Parrillera Nutrimix molinillo 100 g
+categories:
+  - condimentos
+tags:
+  - Gourmet
+  - Parrilla
+description: Sal rosada de Maras parrillera Nutrimix en molinillo de 100 g. Muele la sal al momento sobre carnes, pollo y verduras.
+properties:
+  - sal de Maras, Cusco
+  - grano para parrilla
+  - molinillo incorporado en la tapa
+  - contenido neto 100 g
+usage: |
+  ## Cómo usarla
+
+  - **Parrilla:** gira el molinillo sobre la carne justo antes o al terminar la cocción.
+  - **En la mesa:** muele al momento sobre ensaladas, huevos o papas.
+  - Evita usarla sobre el vapor de la olla: la humedad tapa el molinillo.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/sal-rosada-de-maras-parrillera-molinillo-100/
+  price: 11.5
+  checked: 2026-12-12

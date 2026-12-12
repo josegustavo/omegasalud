@@ -134,7 +134,7 @@ productImages:
 
 **7. CATEGORIES (categories):**
 - Lista de categorías donde aparecerá el producto
-- Opciones válidas: aceites, miel, vinagres, condimentos, endulzantes
+- Opciones válidas: las de `stores/<tienda>/content/categories/` (hoy: aceites, miel, endulzantes, untables, condimentos, vinagres, conservas, bebidas, cuidado-personal)
 - Puede tener múltiples categorías si aplica
 
 **8. TAGS (tags):**

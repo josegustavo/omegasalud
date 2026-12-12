@@ -1,0 +1,55 @@
+name: Jarabe de Agave Azul Orgánico
+brand: Olivos del Sur
+presentation: Botella dosificadora de plástico 360 g
+variantId: agave-azul-organico
+variantName: 360 g
+ean: "7750262002818"
+price: 19.5
+order: 20
+productImages:
+  main:
+    src: /images/uploads/agave-azul-360g-principal.png
+    alt: Jarabe de Agave Azul Orgánico Olivos del Sur 360 g - Vista frontal
+    title: Jarabe de Agave Azul Orgánico Olivos del Sur 360 g
+  social:
+    src: /images/uploads/agave-azul-360g-social.jpg
+    alt: Jarabe de Agave Azul Orgánico Olivos del Sur 360 g
+categories:
+  - endulzantes
+tags:
+  - Orgánico
+  - Vegano
+description: Jarabe de agave azul orgánico Olivos del Sur de 360 g. Endulza bebidas frías y calientes, postres y desayunos.
+properties:
+  - orgánico certificado (USDA y Unión Europea)
+  - endulzante de origen vegetal
+  - vegano y sin gluten, según la etiqueta
+  - botella dosificadora
+  - contenido neto 360 g
+benefits: |
+  Dulzor líquido que **se mezcla sin esfuerzo**:
+
+  - **Se disuelve en frío:** ideal para refrescos, limonadas y café helado.
+  - **Sabor suave:** endulza sin tapar el sabor de la fruta o del té.
+  - **Práctico:** la botella sirve justo lo que necesitas, sin cucharas pegajosas.
+
+  Contiene azúcares naturales del agave. Si tienes diabetes, consulta a tu médico antes de usarlo.
+usage: |
+  ## En bebidas
+
+  - **Limonada o jugo:** empieza con 1 cucharada por litro y ajusta a tu gusto.
+  - **Té y café:** 1 cucharadita por taza.
+
+  ## En la mesa
+
+  - **Panqueques, avena y yogurt:** un chorrito encima, justo antes de servir.
+  - **Vinagretas:** media cucharadita equilibra la acidez del limón o el vinagre.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/agave-azul-organico-360g/
+  price: 16.94
+  checked: 2026-12-12
+  market: 27.5
+  marketUrl: https://www.metro.pe/jarabe-de-agave-organico-olivos-del-sur-frasco-360-g/p
+container: plástico

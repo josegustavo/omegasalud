@@ -6,9 +6,10 @@ import {
 } from '../src/server/orders';
 import { computeAvailability, getStockRows, recordMovement, stopTracking } from '../src/server/inventory';
 import { normalizeMobile } from '../src/lib/phone';
+import { groupVariants } from '../src/lib/product';
 
 const base = {
-  brand: '', presentation: '', description: 'x', properties: [], tags: [], categories: ['c'], active: true,
+  brand: '', presentation: '', description: 'x', properties: [], tags: [], categories: ['c'], active: true, order: 0,
   productImages: { main: { src: '/a.png', alt: 'a' }, gallery: [] },
 };
 const products: Product[] = [
@@ -30,6 +31,19 @@ const order = (items: { id: string; quantity: number }[], extra: Partial<{ phone
   createOrder(db, { name: 'Ana Pérez', phone: extra.phone ?? '987654321', items, checkoutId: extra.checkoutId }, byId, limits);
 
 const stock = async (id: string) => (await getStockRows(db)).get(id)?.stock;
+
+describe('presentaciones', () => {
+  it('el pedido dice qué tamaño se compró', () => {
+    const p = { ...base, id: 'coco-350', name: 'Aceite de Coco', price: 32.5, variantName: '350 ml' } as unknown as Product;
+    expect(priceOrder([{ id: p.id, quantity: 1 }], new Map([[p.id, p]]), limits).lines[0].name).toBe('Aceite de Coco (350 ml)');
+  });
+
+  it('los listados agrupan variantes en una tarjeta, la más barata primero', () => {
+    const v = (id: string, price: number) => ({ ...base, id, name: 'Coco', price, variantId: 'coco' }) as unknown as Product;
+    const g = groupVariants([v('grande', 60), products[0], v('chico', 13)]);
+    expect(g.map((x) => [x.product.id, x.variants.length])).toEqual([['chico', 2], ['miel', 1]]);
+  });
+});
 
 describe('precios', () => {
   it('usa el precio del catálogo e ignora el del cliente', () => {

@@ -1,0 +1,41 @@
+name: Sal de Maras con Finas Hierbas
+brand: Nutrimix
+presentation: Bolsa con cierre 250 g
+price: 7.9
+order: 51
+productImages:
+  main:
+    src: /images/uploads/sal-maras-finas-hierbas-250g-principal.png
+    alt: Sal de Maras con Finas Hierbas Nutrimix Bolsa 250 g - Vista frontal
+    title: Sal de Maras con Finas Hierbas Nutrimix Bolsa 250 g
+  social:
+    src: /images/uploads/sal-maras-finas-hierbas-250g-social.jpg
+    alt: Sal de Maras con Finas Hierbas Nutrimix Bolsa 250 g
+categories:
+  - condimentos
+tags:
+  - Gourmet
+  - Parrilla
+description: Sal de Maras Nutrimix con finas hierbas y especias parrilleras, 250 g. Ideal para carnes, parrillas y guisos.
+properties:
+  - sal de Maras
+  - con finas hierbas y especias parrilleras
+  - bolsa con cierre
+  - contenido neto 250 g
+usage: |
+  ## En la parrilla
+
+  - **Carnes y pollo:** frota la sal sobre la pieza antes de llevarla al fuego.
+  - **Verduras asadas:** mezcla con aceite de oliva y pincela.
+
+  ## En la cocina
+
+  - **Papas al horno:** espolvorea antes de hornear.
+  - Ya lleva sal: no agregues más sin probar.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/sal-de-maras-con-finas-hierbas-y-especies-parrilleras-bolsa-250-gr-2/
+  price: 6.8
+  checked: 2026-12-12
+container: bolsa

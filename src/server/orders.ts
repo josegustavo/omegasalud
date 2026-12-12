@@ -8,6 +8,7 @@ import type { DB, Stmt } from './db';
 import { isConstraintError, nowIso } from './db';
 import type { Product } from '../lib/schemas';
 import { toCents } from '../lib/money';
+import { fullName } from '../lib/product';
 import { findShortages, getStockRows, movementStatements, stockNeeds } from './inventory';
 
 export type OrderStatus = 'pending' | 'confirmed' | 'delivered' | 'cancelled';
@@ -82,7 +83,7 @@ export function priceOrder(
       throw new OrderError('INVALID_INPUT', `Máximo ${limits.maxQuantityPerItem} unidades por producto`);
     }
     const unitCents = toCents(product.price);
-    lines.push({ productId: id, name: product.name, unitCents, quantity, subtotalCents: unitCents * quantity });
+    lines.push({ productId: id, name: fullName(product), unitCents, quantity, subtotalCents: unitCents * quantity });
   }
   return { lines, totalCents: lines.reduce((s, l) => s + l.subtotalCents, 0) };
 }
@@ -242,7 +243,11 @@ export async function createOrder(
 }
 
 function outOfStock(shortages: { productId: string; requested: number; available: number }[], products: Map<string, Product>) {
-  const names = shortages.map((s) => `${products.get(s.productId)?.name ?? s.productId} (quedan ${Math.max(0, s.available)})`);
+  const label = (id: string) => {
+    const p = products.get(id);
+    return p ? fullName(p) : id;
+  };
+  const names = shortages.map((s) => `${label(s.productId)} (quedan ${Math.max(0, s.available)})`);
   return new OrderError('OUT_OF_STOCK', `Sin stock suficiente: ${names.join(', ')}`, shortages);
 }
 

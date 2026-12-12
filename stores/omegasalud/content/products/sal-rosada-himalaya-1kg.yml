@@ -1,0 +1,39 @@
+name: Sal Rosada del Himalaya Gourmet
+brand: Nutrimix
+presentation: Bolsa con cierre 1 kg
+price: 20.5
+order: 52
+productImages:
+  main:
+    src: /images/uploads/sal-rosada-himalaya-1kg-principal.png
+    alt: Sal Rosada del Himalaya Gourmet Nutrimix Bolsa 1 kg - Vista frontal
+    title: Sal Rosada del Himalaya Gourmet Nutrimix Bolsa 1 kg
+  social:
+    src: /images/uploads/sal-rosada-himalaya-1kg-social.jpg
+    alt: Sal Rosada del Himalaya Gourmet Nutrimix Bolsa 1 kg
+categories:
+  - condimentos
+tags:
+  - Gourmet
+description: Sal rosada del Himalaya fina Nutrimix, bolsa de 1 kg. Para sazonar carnes, parrillas y todo tipo de recetas.
+properties:
+  - sal fina
+  - color rosado natural
+  - bolsa con cierre
+  - contenido neto 1 kg
+usage: |
+  ## En tu cocina
+
+  - **Para sazonar:** agrega de a pocos y prueba; puedes usarla igual que la sal de mesa.
+  - **En ensaladas:** una pizca al final, justo antes de servir.
+
+  ## Conservación
+
+  - Guárdala en un frasco cerrado y seco para que no forme grumos.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/sal-rosada-de-himalaya-fina-entera-bolsa-1kg/
+  price: 17.6
+  checked: 2026-12-12
+container: bolsa

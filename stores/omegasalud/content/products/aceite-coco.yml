@@ -1,67 +1,51 @@
-name: Aceite de Coco Virgen
+name: Aceite de Coco Orgánico
 brand: Olivos del Sur
-presentation: Pote de Vidrio 850ml
-price: 49.9
-originalPrice: 62
+presentation: Frasco de vidrio 850 ml
+variantId: aceite-coco-organico
+variantName: 850 ml
+price: 71.5
+order: 10
 productImages:
   main:
-    src: /images/uploads/aceite-coco2.png
-    alt: Aceite de coco virgen en pote de vidrio 850ml - Vista frontal del producto
-    title: Aceite de Coco Virgen Olivos del Sur 850ml
+    src: /images/uploads/aceite-coco.png
+    alt: Aceite de Coco Orgánico Olivos del Sur 850 ml - Vista frontal
+    title: Aceite de Coco Orgánico Olivos del Sur 850 ml
   gallery:
-    - src: /images/uploads/aceite-coco.png
-      alt: Aceite de coco virgen - Detalle de la textura cremosa y consistencia
-      title: Textura del Aceite de Coco Virgen
-  og:
-    src: /images/uploads/aceite-coco-og.png
-    alt: Aceite de Coco Virgen Olivos del Sur - Producto natural para cocina y belleza
-    title: Aceite de Coco Virgen - OmegaSalud
+    - src: /images/uploads/aceite-coco2.png
+      alt: Aceite de Coco Orgánico Olivos del Sur 850 ml junto a cocos frescos
+      title: Aceite de Coco Orgánico Olivos del Sur 850 ml
 categories:
   - aceites
 tags:
-  - Cosmético
+  - Orgánico
   - Vegano
-  - Sin Refinar
-description: >-
-  Aceite de coco virgen 100% puro, prensado en frío y envasado en vidrio. Ideal para cocinar, hidratar piel y cabello. Sin químicos ni conservantes. Presentación familiar de 850ml perfecta para toda la familia. Delivery en Lima y envíos a todo el Perú.
+description: Aceite de coco orgánico Olivos del Sur de 850 ml en frasco de vidrio. Para cocinar, hornear y preparar postres.
 properties:
-  - 100% puro y natural
-  - prensado en frío (sin refinar)
-  - alto contenido de ácido láurico
-  - libre de químicos y conservantes
-  - apto para veganos
-  - resistente a altas temperaturas
-  - envasado en vidrio libre de BPA
-  - sin aroma artificial
+  - orgánico certificado (USDA y Unión Europea)
+  - origen 100% vegetal
+  - frasco de vidrio
+  - contenido neto 850 ml
 benefits: |
-  Más que un aceite, es tu **aliado natural para verte y sentirte bien**:
+  Un solo frasco para **muchos usos en casa**:
 
-  - **Cocina sin culpa:** Resiste altas temperaturas sin quemarse ni generar toxinas. Perfecto para freír, saltear o hacer postres más saludables.
-
-  - **Más energía:** Sus grasas saludables se convierten rápidamente en energía. Añádelo a tu café o batido de la mañana.
-
-  - **Defensa natural:** El ácido láurico fortalece tu sistema inmune y combate bacterias y hongos de forma natural.
-
-  - **Piel suave e hidratada:** Penetra profundamente dejando tu piel nutrida, sin sensación grasosa. Ideal para codos, rodillas y manos secas.
-
-  - **Cabello brillante:** Repara puntas dañadas y aporta brillo natural. Tu mejor tratamiento capilar sin químicos.
+  - **Cocina dulce y salada:** da un toque suave a coco en arroces, salteados, postres y panqueques.
+  - **Origen vegetal:** una alternativa a la mantequilla si evitas los lácteos.
+  - **Orgánico certificado:** la etiqueta lleva los sellos orgánicos de Estados Unidos (USDA) y de la Unión Europea.
 usage: |
   ## En tu cocina
 
-  - **Para freír y saltear:** No se oxida a altas temperaturas como otros aceites. Tus frituras quedan crujientes y más saludables.
+  - **Saltear y hornear:** úsalo en lugar de mantequilla o aceite, en la misma cantidad.
+  - **Repostería:** derrítelo a baño maría antes de mezclarlo con queques, galletas o granola.
+  - **Bebidas:** agrega una cucharadita a tu café o batido y licúa bien.
 
-  - **En repostería:** Reemplaza la mantequilla en queques, galletas y brownies. Mismo sabor, menos culpa.
+  ## Conservación
 
-  - **Café bulletproof:** 1 cucharadita en tu café de la mañana = energía sostenida sin el bajón de media mañana.
-
-  - **Batidos y smoothies:** Añade cremosidad y nutrientes a tus licuados de frutas.
-
-  ## Para tu belleza
-
-  - **Hidratante corporal:** Aplica después de la ducha sobre piel húmeda. Se absorbe rápido y no mancha la ropa.
-
-  - **Mascarilla capilar:** De medios a puntas, deja 20 min y lava normal. Resultados desde la primera aplicación.
-
-  - **Desmaquillante:** Retira hasta el maquillaje waterproof sin irritar. Deja la piel nutrida.
-
-  - **Bálsamo labial:** Una gotita en los labios antes de dormir y amaneces sin resequedad.
+  - **Es normal que cambie:** por debajo de unos 24 °C se pone blanco y sólido; con calor vuelve a ser líquido. No pierde calidad.
+  - **Guárdalo** tapado, en un lugar fresco y sin sol. Usa siempre una cuchara seca.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-coco-1lt/
+  price: 62.07
+  checked: 2026-12-12
+container: vidrio

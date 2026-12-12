@@ -32,8 +32,34 @@ export const productSchema = z
     benefits: z.string().optional(),
     usage: z.string().optional(),
     video: z.string().optional(),
+    /** Mismo variantId = mismo producto en otra presentación; en los listados sale una sola tarjeta. */
     variantId: z.string().optional(),
+    /** Texto corto de la presentación: «350 ml», «1 kg». */
     variantName: z.string().optional(),
+    /** Material del envase. El mismo tamaño en otro envase es otro producto, con otro precio. */
+    container: z.enum(['vidrio', 'plástico', 'lata', 'bolsa', 'caja', 'cartón']).optional(),
+    /** Código de barras (EAN) del envase. */
+    ean: z.string().regex(/^\d{8,14}$/).optional(),
+    /** Orden en los listados (menor primero). */
+    order: z.number().default(100),
+    /**
+     * De dónde salió el precio. Uso interno: no se muestra en la web.
+     * `npm run precios` compara estos datos con el precio de venta.
+     */
+    reference: z
+      .object({
+        source: z.string().min(1),
+        type: z.enum(['fabricante', 'tienda']),
+        url: z.url(),
+        price: z.number().positive(),
+        checked: z.coerce.date(),
+        /** Precio del mismo producto en un supermercado: tope para no quedar más caros. */
+        market: z.number().positive().optional(),
+        marketUrl: z.url().optional(),
+        /** true = precio indirecto o antiguo: hay que confirmarlo antes de vender. */
+        confirm: z.boolean().optional(),
+      })
+      .optional(),
     /** false = oculto en la web y no se puede pedir. */
     active: z.boolean().default(true),
     /**
@@ -123,6 +149,12 @@ export const storeSchema = z.object({
       autoCancelHours: z.number().int().positive().nullable().default(72),
       maxItemsPerOrder: z.number().int().positive().default(30),
       maxQuantityPerItem: z.number().int().positive().default(50),
+    })
+    .prefault({}),
+  pricing: z
+    .object({
+      /** Recargo sobre el precio web del fabricante (ganancia + envío gratis). 0.15 = 15 %. */
+      markup: z.number().nonnegative().default(0.15),
     })
     .prefault({}),
   inventory: z

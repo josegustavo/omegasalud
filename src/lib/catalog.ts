@@ -2,13 +2,17 @@
 import { getCollection } from 'astro:content';
 import type { Category, Product, ProductImage } from './schemas';
 
+export { fullName, groupVariants, variantsOf } from './product';
+
 const PLACEHOLDER: ProductImage = { src: '/favicon.svg', alt: '' };
 
 let cache: { products: Product[]; categories: Category[] } | undefined;
 
 async function load() {
   if (cache) return cache;
-  const products = (await getCollection('products')).map((e) => ({ ...e.data, id: e.id }));
+  const products = (await getCollection('products'))
+    .map((e) => ({ ...e.data, id: e.id }))
+    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name) || a.price - b.price);
   const categories = (await getCollection('categories'))
     .map((e) => ({ ...e.data, id: e.id }))
     .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
@@ -23,6 +27,13 @@ async function load() {
       if (!ids.has(item.product)) errors.push(`${p.id}: componente "${item.product}" no existe`);
       else if (products.find((x) => x.id === item.product)?.pack) errors.push(`${p.id}: un pack no puede contener otro pack`);
     }
+  }
+  // Dos variantes con el mismo texto no se distinguen en la web ni en el pedido (p. ej. 1 L vidrio y 1 L plástico).
+  const labels = new Map<string, string>();
+  for (const p of products.filter((x) => x.active && x.variantId)) {
+    const key = `${p.variantId}|${p.variantName || p.presentation}`;
+    if (labels.has(key)) errors.push(`${p.id}: misma variantName que "${labels.get(key)}"; agrega el envase o el tipo`);
+    labels.set(key, p.id);
   }
   if (errors.length) throw new Error(`Catálogo inválido:\n- ${errors.join('\n- ')}`);
 

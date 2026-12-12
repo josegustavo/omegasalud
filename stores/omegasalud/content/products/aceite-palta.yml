@@ -1,7 +1,7 @@
 name: Aceite de Palta Virgen Premium
 brand: Olivos del Sur
 presentation: Botella de Vidrio 250ml
-price: 32.9
+price: 42.9
 productImages:
   main:
     src: /images/uploads/aceite-palta-principal.png
@@ -22,39 +22,38 @@ categories:
   - aceites
   - condimentos
 tags:
-  - Prensado en Frío
-  - Keto Friendly
-  - Alto Oleico
-  - Omegas 3-6-9
+  - Vegano
 description: >-
-  Aceite de palta virgen prensado en frío con el poder de 30 paltas por botella. Resiste altas temperaturas, ideal para freír y aderezar. Envíos a todo el Perú.
+  Aceite de palta virgen Olivos del Sur en botella de vidrio de 250 ml. Para saltear, asar y aderezar tus ensaladas.
 properties:
-  - prensado en frío
-  - contiene 30 paltas por botella
-  - rico en omegas 3, 6 y 9
-  - alto punto de humo
-  - envase de vidrio oscuro
-  - libre de colesterol
+  - aceite de palta virgen
+  - equivale a unas 30 paltas por botella, según el fabricante
+  - botella de vidrio oscuro
   - origen 100% vegetal
+  - contenido neto 250 ml
 benefits: |
-  Descubre el secreto para **cocinar rico y saludable** todos los días:
+  Para **cocinar y aderezar** con un sabor distinto:
 
-  - **Resistencia al calor:** A diferencia de otros aceites vírgenes, este soporta altas temperaturas sin quemarse ni oxidarse. Perfecto para saltear, freír o asar tus carnes sin humo.
-
-  - **Nutrición concentrada:** Cada botella contiene el equivalente a 30 paltas. Obtienes toda la potencia de los antioxidantes y grasas buenas en cada cucharada.
-
-  - **Corazón contento:** Su alto contenido de Omegas 3, 6 y 9 y beta-carotenos ayuda a mantener tus niveles de colesterol en equilibrio de forma natural.
-
-  - **Sabor que realza:** Tiene un sabor suave y delicado a palta fresca que mejora tus comidas sin opacar los demás ingredientes.
+  - **Va al fuego y en crudo:** úsalo para saltear, asar o terminar un plato.
+  - **Sabor suave:** recuerda a la palta fresca y no tapa los demás ingredientes.
+  - **Hecho con paltas:** según el fabricante, cada botella equivale a unas 30 paltas.
 usage: |
-  ## En tu cocina diaria
+  ## En tu cocina
 
-  - **Salteados perfectos:** Úsalo para sofreír verduras o sellar carnes. Su resistencia al calor logra un dorado perfecto sin liberar sustancias nocivas.
+  - **Salteados:** 1 cucharada para verduras o para sellar carnes.
+  - **Aderezo:** mezcla con limón, sal y pimienta para tus ensaladas.
+  - **Toque final:** un hilo sobre sopas, cremas o menestras antes de servir.
 
-  - **Aderezo gourmet:** Mezcla con limón, sal y pimienta para una vinagreta cremosa y nutritiva en tus ensaladas verdes.
+  ## Conservación
 
-  - **Sustituto de mantequilla:** Úsalo en repostería para dar humedad a queques o brownies, reemplazando la mantequilla o aceites refinados.
-
-  ## Para tu bienestar
-
-  - **Toque final:** Añade un hilo de aceite crudo sobre sopas, cremas o menestras justo antes de servir para potenciar su valor nutricional.
+  - Guárdala cerrada, en un lugar fresco y sin sol.
+order: 12
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-palta-virgen-x250-ml/
+  price: 40.64
+  checked: 2026-12-12
+  market: 37.9
+  marketUrl: https://www.plazavea.com.pe/aceite-de-palta-virgen-olivos-del-sur-botella-250ml-20357689/p
+container: vidrio

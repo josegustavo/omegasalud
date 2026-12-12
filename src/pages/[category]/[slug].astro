@@ -7,7 +7,7 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import { getCategories, getMainImage, getProductGallery, getProducts, getSocialImage, productUrl } from "../../lib/catalog";
+import { fullName, getCategories, groupVariants, getMainImage, getProductGallery, getProducts, getSocialImage, productUrl } from "../../lib/catalog";
 import { store } from "../../lib/store";
 
 // Una ruta por cada categoría del producto; la canónica es la de su primera categoría.
@@ -27,11 +27,11 @@ const currency = store.commerce.currencySymbol;
 const galleryImages = getProductGallery(product);
 const mainImage = getMainImage(product);
 const ogImage = getSocialImage(product);
-const packItems = (product.pack ?? []).map((c) => ({ ...c, name: products.find((p) => p.id === c.product)?.name ?? c.product }));
+const packItems = (product.pack ?? []).map((c) => ({ ...c, name: ((x) => (x ? fullName(x) : c.product))(products.find((p) => p.id === c.product)) }));
 
 // Relacionados: comparten categoría, sin el actual.
-const relatedProducts = products
-    .filter((p) => p.id !== product.id && p.categories.some((c) => product.categories.includes(c)))
+const relatedProducts = groupVariants(products)
+    .filter(({ product: p }) => p.id !== product.id && (!p.variantId || p.variantId !== product.variantId) && p.categories.some((c) => product.categories.includes(c)))
     .slice(0, 4);
 
 const benefitsHtml = product.benefits ? await marked.parse(product.benefits) : '';
@@ -40,8 +40,9 @@ const usageHtml = product.usage ? await marked.parse(product.usage) : '';
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
-    image: mainImage.src,
+    name: fullName(product),
+    image: new URL(mainImage.src, Astro.site).href,
+    ...(product.ean ? { gtin: product.ean } : {}),
     description: product.description,
     brand: {
         "@type": "Brand",
@@ -58,7 +59,7 @@ const jsonLd = {
 ---
 
 <Layout
-    title={`${product.name} | ${store.name}`}
+    title={`${fullName(product)} | ${store.name}`}
     canonical={productUrl(product)}
     description={product.description}
     image={ogImage.src}
@@ -257,10 +258,10 @@ const jsonLd = {
                     <button
                         class="btn btn-primary btn-lg flex-1 shadow-xl add-to-cart-detail"
                         data-id={product.id}
-                        data-name={product.name}
+                        data-name={fullName(product)}
                         data-price={product.price}
                         data-image={mainImage.src}
-                        aria-label={`Agregar ${product.name} al pedido`}
+                        aria-label={`Agregar ${fullName(product)} al pedido`}
                     >
                         Agregar al Pedido
                         <svg
@@ -309,9 +310,9 @@ const jsonLd = {
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {
-                    relatedProducts.map((related) => (
+                    relatedProducts.map(({ product: related, variants }) => (
                         <div class="transform hover:-translate-y-1 transition-transform duration-300">
-                            <ProductCard {...related} />
+                            <ProductCard {...related} variants={variants} />
                         </div>
                     ))
                 }

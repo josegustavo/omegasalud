@@ -1,0 +1,38 @@
+name: Aceite de Ricino
+brand: NIAM
+presentation: Frasco 30 ml
+price: 38
+order: 60
+productImages:
+  main:
+    src: /images/uploads/aceite-ricino-30ml-principal.png
+    alt: Aceite de Ricino NIAM Frasco 30 ml - Vista frontal
+    title: Aceite de Ricino NIAM Frasco 30 ml
+  social:
+    src: /images/uploads/aceite-ricino-30ml-social.jpg
+    alt: Aceite de Ricino NIAM Frasco 30 ml
+categories:
+  - cuidado-personal
+tags:
+  - Cosmético
+description: Aceite de ricino NIAM de 30 ml para el cuidado de la piel, el cabello, las uñas y las pestañas. Uso externo.
+properties:
+  - aceite natural
+  - solo para uso externo
+  - contenido neto 30 ml
+usage: |
+  ## Modo de uso
+
+  - **Piel y uñas:** aplica unas gotitas y masajea suavemente hasta que se absorba.
+  - **Cabello:** reparte unas gotas de medios a puntas y lava como siempre.
+
+  ## Precauciones
+
+  - No lo ingieras. Evita el contacto con los ojos.
+  - Prueba antes en una zona pequeña de la piel. Si hay irritación, deja de usarlo.
+reference:
+  source: Nutriperuvian
+  type: tienda
+  url: https://nutriperuvian.com/producto/ricino-aceite-natural-30-ml-niam/
+  price: 38
+  checked: 2026-12-12

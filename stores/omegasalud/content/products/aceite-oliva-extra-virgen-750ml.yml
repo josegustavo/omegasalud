@@ -1,0 +1,38 @@
+# POR CONFIRMAR: se ve borroso en la repisa baja de la foto 3 (etiqueta negra y blanca). Puede ser 250 ml. Activar al confirmar.
+active: false
+name: Aceite de Oliva Extra Virgen Premium
+brand: Olivos del Sur
+presentation: Botella de vidrio 750 ml
+variantName: 750 ml vidrio
+container: vidrio
+price: 51.5
+order: 14
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-extra-virgen-750ml-principal.png
+    alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 750 ml - Vista frontal
+    title: Aceite de Oliva Extra Virgen Premium Olivos del Sur 750 ml
+  social:
+    src: /images/uploads/aceite-oliva-extra-virgen-750ml-social.jpg
+    alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 750 ml
+categories:
+  - aceites
+tags:
+  - Premium
+description: Aceite de oliva extra virgen Premium Olivos del Sur en botella de vidrio de 750 ml. Ideal para ensaladas y platos fríos.
+properties:
+  - aceite de oliva extra virgen
+  - botella de vidrio
+  - producto peruano
+  - contenido neto 750 ml
+usage: |
+  ## En tu mesa
+
+  - **En crudo:** sobre ensaladas, pan, quesos y platos fríos.
+  - **Toque final:** un chorrito sobre sopas, pastas o pescados ya servidos.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-oliva-extra-virgen-750-ml-premium/
+  price: 44.49
+  checked: 2026-12-12

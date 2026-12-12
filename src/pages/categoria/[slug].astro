@@ -6,7 +6,8 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import { getCategories, getProducts } from "../../lib/catalog";
+import { getCategories, getProducts, groupVariants } from "../../lib/catalog";
+import { store } from "../../lib/store";
 
 // Generar rutas estáticas para todas las categorías
 export async function getStaticPaths() {
@@ -24,12 +25,10 @@ const category = categories.find((c) => c.id === slug);
 if (!category) {
     return Astro.redirect("/404");
 }
-const categoryProducts = products.filter(
-    (p) => p.categories && p.categories.includes(category.id),
-);
+const categoryProducts = groupVariants(products.filter((p) => p.categories.includes(category.id)));
 ---
 
-<Layout>
+<Layout title={`${category.name} | ${store.name}`}>
     <Navbar />
 
     <main class="container mx-auto px-4 py-12 min-h-[80vh]">
@@ -46,15 +45,14 @@ const categoryProducts = products.filter(
             </h1>
             <p class="text-base-content/70 max-w-2xl mx-auto">
                 Explora nuestra selección de {category.name.toLowerCase()}.
-                Productos 100% naturales y saludables para ti.
             </p>
         </div>
 
         {
             categoryProducts.length > 0 ? (
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {categoryProducts.map((product) => (
-                        <ProductCard {...product} />
+                    {categoryProducts.map(({ product, variants }) => (
+                        <ProductCard {...product} variants={variants} />
                     ))}
                 </div>
             ) : (

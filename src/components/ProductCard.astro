@@ -1,12 +1,13 @@
 ---
 import OptimizedImage from './OptimizedImage.astro';
 import type { Product } from '../lib/schemas';
-import { getMainImage, productUrl as urlOf } from '../lib/catalog';
+import { fullName, getMainImage, productUrl as urlOf } from '../lib/catalog';
 import { store } from '../lib/store';
 
-type Props = Product;
+type Props = Product & { variants?: Product[] };
 
-const product = Astro.props;
+const { variants = [], ...product } = Astro.props;
+const hasVariants = variants.length > 1;
 const { id, name, price, originalPrice, brand, presentation, tags = [] } = product;
 const main = getMainImage(product);
 const image = main.src;
@@ -125,6 +126,21 @@ const getTagStyle = (tag: string) => {
         >
             {presentation}
         </div>
+        {hasVariants && (
+            <div class="flex flex-wrap gap-1.5 mb-3" aria-label="Presentaciones">
+                {variants.map((v) => (
+                    <a
+                        href={urlOf(v)}
+                        class:list={[
+                            "text-xs font-bold px-2 py-1 rounded-md border transition-colors hover:border-primary hover:text-primary",
+                            v.id === id ? "border-primary text-primary" : "border-base-300 text-base-content/70",
+                        ]}
+                    >
+                        {v.variantName || v.presentation}
+                    </a>
+                ))}
+            </div>
+        )}
         <span data-stock-label={id} class="badge badge-sm hidden self-start mb-2"></span>
 
         <div class="mt-auto w-full pt-2 border-t border-base-100">
@@ -144,10 +160,10 @@ const getTagStyle = (tag: string) => {
             <button
                 class="btn btn-primary btn-block rounded-xl font-bold text-lg hover:scale-[1.02] active:scale-95 transition-all add-to-cart shadow-lg shadow-primary/20"
                 data-id={id}
-                data-name={name}
+                data-name={fullName(product)}
                 data-price={price}
                 data-image={image}
-                aria-label={`Agregar ${name} al carrito`}
+                aria-label={`Agregar ${fullName(product)} al carrito`}
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"

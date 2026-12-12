@@ -1,6 +1,7 @@
 /** Mensajes de WhatsApp de la tienda: cliente, dueño, stock bajo y resumen diario. */
 import type { StoreConfig, Product } from '../lib/schemas';
 import { formatMoney } from '../lib/money';
+import { fullName } from '../lib/product';
 import type { DB } from './db';
 import type { CreatedOrder } from './orders';
 import { salesSummary, listOrders } from './orders';
@@ -44,7 +45,7 @@ export async function notifyOwnerNewOrder(
 export async function notifyLowStock(env: WhatsappEnv, store: StoreConfig, db: DB, products: Product[], productIds: string[]) {
   if (!store.notifications.lowStock || productIds.length === 0) return;
   const avail = computeAvailability(products, await getStockRows(db), store.inventory.lowStockThreshold);
-  const names = new Map(products.map((p) => [p.id, p.name]));
+  const names = new Map(products.map((p) => [p.id, fullName(p)]));
   const low = productIds.filter((id) => avail[id] && avail[id].status !== 'available');
   if (!low.length) return;
   const lines = low.map((id) => `- ${names.get(id) ?? id}: ${avail[id].qty} ${avail[id].status === 'out' ? '❌ AGOTADO' : '⚠️'}`);
@@ -56,7 +57,7 @@ export async function sendDailySummary(env: WhatsappEnv, store: StoreConfig, db:
   const s = (await salesSummary(db, 1)) as any;
   const pending = await listOrders(db, { status: 'pending', limit: 20 });
   const avail = computeAvailability(products, await getStockRows(db), store.inventory.lowStockThreshold);
-  const names = new Map(products.map((p) => [p.id, p.name]));
+  const names = new Map(products.map((p) => [p.id, fullName(p)]));
   const low = Object.entries(avail).filter(([, a]) => a.status !== 'available');
   const text = [
     `📊 Resumen de ${store.name} (últimas 24 h)`,
