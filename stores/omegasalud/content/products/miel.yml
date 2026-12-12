@@ -1,0 +1,22 @@
+name: Miel de Abeja Orgánica
+brand: Apiario Real
+presentation: Frasco 500g
+price: 35
+originalPrice: 40
+productImages:
+  main:
+    src: /images/uploads/miel-de-abeja.png
+    alt: Miel de abeja orgánica pura en frasco de 500g - Sin aditivos
+    title: Miel de Abeja Orgánica Apiario Real
+categories:
+  - miel
+tags:
+  - Orgánico
+  - Superfood
+description: Miel pura de abeja, sin aditivos ni conservantes. Cosechada de
+  floraciones silvestres. Excelente para reforzar el sistema inmunológico.
+properties:
+  - 100% Pura
+  - Multifloral
+  - Energizante natural
+  - Sin azúcar añadida

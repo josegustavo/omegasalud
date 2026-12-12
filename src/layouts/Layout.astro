@@ -1,28 +1,31 @@
 ---
 import "../styles/global.css";
 import CartDrawer from "../components/CartDrawer.astro";
-import siteConfig from "../data/site.yml";
+import { store } from "../lib/store";
 
 interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
 	type?: "website" | "article";
+	/** URL canónica cuando la misma página existe en varias rutas. */
+	canonical?: string;
 }
 
 const {
-	title = siteConfig.seo.defaultTitle,
-	description = siteConfig.seo.defaultDescription,
-	image = siteConfig.seo.socialImage,
+	title = store.seo.defaultTitle,
+	description = store.seo.defaultDescription,
+	image = store.seo.socialImage,
 	type = "website",
+	canonical,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(image, Astro.url);
 ---
 
 <!doctype html>
-<html lang="es" data-theme={siteConfig.theme || "emerald"}>
+<html lang={store.lang} data-theme={store.theme}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -30,11 +33,11 @@ const socialImageURL = new URL(image, Astro.url);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="shortcut icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-		<meta name="apple-mobile-web-app-title" content="OmegaSalud" />
+		<meta name="apple-mobile-web-app-title" content={store.shortName} />
 		<link rel="manifest" href="/site.webmanifest" />
 
         <!-- Theme Script -->
-        <script is:inline define:vars={{ lightTheme: siteConfig.theme || "emerald", darkTheme: siteConfig.darkTheme || "dracula" }}>
+        <script is:inline define:vars={{ lightTheme: store.theme, darkTheme: store.darkTheme }}>
             function updateTheme() {
                 const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
                 const theme = isDark ? darkTheme : lightTheme;
@@ -66,25 +69,23 @@ const socialImageURL = new URL(image, Astro.url);
 		<meta property="twitter:image" content={socialImageURL} />
 
 		<!-- Organization Schema -->
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "Store",
-				"name": siteConfig.name,
-				"image": siteConfig.url + siteConfig.logo,
-				"description": siteConfig.description,
-				"address": {
-					"@type": "PostalAddress",
-					"streetAddress": siteConfig.address.street,
-					"addressLocality": siteConfig.address.city,
-					"addressRegion": siteConfig.address.region,
-					"postalCode": siteConfig.address.postalCode,
-					"addressCountry": siteConfig.address.country
-				},
-				"url": siteConfig.url,
-				"telephone": siteConfig.phone
-			}
-		</script>
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "Store",
+			name: store.name,
+			image: new URL(store.logo, store.url).href,
+			description: store.description,
+			address: {
+				"@type": "PostalAddress",
+				streetAddress: store.address.street,
+				addressLocality: store.address.city,
+				addressRegion: store.address.region,
+				postalCode: store.address.postalCode,
+				addressCountry: store.address.country,
+			},
+			url: store.url,
+			telephone: store.contact.phone ? `+${store.commerce.dialCode}${store.contact.phone}` : undefined,
+		})} />
 
 		<!-- Preconnect to critical origins -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -125,6 +126,11 @@ const socialImageURL = new URL(image, Astro.url);
 				</div>
 			</div>
 		</div>
+		<!-- Disponibilidad en vivo: marca productos agotados o con pocas unidades -->
+		<script>
+			import { applyAvailability } from "../store/availability";
+			applyAvailability();
+		</script>
 		<!-- Defer non-critical animations until after page load -->
 		<script>
 			// Defer animation initialization to not block initial render

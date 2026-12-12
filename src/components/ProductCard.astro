@@ -1,64 +1,24 @@
 ---
 import OptimizedImage from './OptimizedImage.astro';
-import type { ProductImage, ProductImages } from '../data/products';
+import type { Product } from '../lib/schemas';
+import { getMainImage, productUrl as urlOf } from '../lib/catalog';
+import { store } from '../lib/store';
 
-interface Props {
-    id: string;
-    name: string;
-    price: number;
-    originalPrice?: number;
-    // Nueva estructura de imágenes
-    productImages?: ProductImages;
-    // Legacy: array de imágenes
-    images?: ProductImage[] | string[];
-    brand: string;
-    presentation: string;
-    tags?: string[];
-    categories: string[];
-}
+type Props = Product;
 
-const {
-    id,
-    name,
-    price,
-    originalPrice,
-    productImages,
-    images,
-    brand,
-    presentation,
-    tags = [],
-    categories = [],
-} = Astro.props;
-
-// Obtener imagen principal - priorizar nueva estructura
-let image = "/placeholder.png";
-let imageAlt = name;
-let imageTitle = name;
-
-if (productImages?.main) {
-    // Nueva estructura
-    image = productImages.main.src;
-    imageAlt = productImages.main.alt;
-    imageTitle = productImages.main.title || name;
-} else if (images && images.length > 0) {
-    // Formato legacy
-    const firstImage = images[0];
-    if (typeof firstImage === 'string') {
-        image = firstImage;
-    } else {
-        image = firstImage.src;
-        imageAlt = firstImage.alt || name;
-        imageTitle = firstImage.title || name;
-    }
-}
+const product = Astro.props;
+const { id, name, price, originalPrice, brand, presentation, tags = [] } = product;
+const main = getMainImage(product);
+const image = main.src;
+const imageAlt = main.alt;
+const imageTitle = main.title || name;
+const currency = store.commerce.currencySymbol;
 
 const discount = originalPrice
     ? Math.round(((originalPrice - price) / originalPrice) * 100)
     : 0;
 
-// Use the first category for the URL, default to 'producto' if none
-const categorySlug = categories.length > 0 ? categories[0] : "producto";
-const productUrl = `/${categorySlug}/${id}`;
+const productUrl = urlOf(product);
 
 // Helper for tag styles
 const getTagStyle = (tag: string) => {
@@ -165,16 +125,17 @@ const getTagStyle = (tag: string) => {
         >
             {presentation}
         </div>
+        <span data-stock-label={id} class="badge badge-sm hidden self-start mb-2"></span>
 
         <div class="mt-auto w-full pt-2 border-t border-base-100">
             <div class="flex items-center gap-3 mb-4 mt-3">
                 <span class="text-3xl font-black text-base-content">
-                    S/ {price.toFixed(2)}
+                    {currency} {price.toFixed(2)}
                 </span>
                 {
                     originalPrice && (
                         <span class="text-sm text-base-content/40 line-through decoration-2 font-semibold">
-                            S/ {originalPrice.toFixed(2)}
+                            {currency} {originalPrice.toFixed(2)}
                         </span>
                     )
                 }

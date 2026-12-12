@@ -1,8 +1,13 @@
 ---
-import siteConfig from "../data/site.yml";
+import { store } from "../lib/store";
+import { whatsappUrl } from "../lib/phone";
+
+const { dialCode, mobilePattern, mobilePlaceholder, currencySymbol } = store.commerce;
+const htmlPattern = mobilePattern.replace(/^\^/, "").replace(/\$$/, "");
+const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
 ---
 
-<div class="flex flex-col h-full">
+<div class="flex flex-col h-full" id="cart-root" data-dial={dialCode} data-pattern={mobilePattern} data-currency={currencySymbol} data-store-name={store.name} data-store-wa={storeWaBase}>
     <div
         class="flex items-center justify-between mb-4 pb-4 border-b border-base-300"
     >
@@ -37,7 +42,7 @@ import siteConfig from "../data/site.yml";
             <div class="flex justify-between items-center mb-4">
                 <span class="text-lg font-bold">Total:</span>
                 <span id="cart-total" class="text-2xl font-bold text-primary"
-                    >S/ 0.00</span
+                    >{currencySymbol} 0.00</span
                 >
             </div>
 
@@ -49,17 +54,15 @@ import siteConfig from "../data/site.yml";
                     </label>
                     <div class="input input-bordered flex items-center gap-2">
                         <span class="text-base-content/70 font-medium" aria-hidden="true"
-                            >{siteConfig.phoneNumber?.prefix || "+51"}</span
+                            >+{dialCode}</span
                         >
                         <input
                             type="tel"
                             id="customer-phone"
-                            placeholder="999 999 999"
+                            placeholder={mobilePlaceholder}
                             class="grow bg-transparent border-none focus:outline-none"
                             required
-                            pattern="[9][0-9]{8}"
-                            maxlength="9"
-                            minlength="9"
+                            pattern={htmlPattern}
                             aria-describedby="phone-prefix"
                         />
                     </div>
@@ -130,7 +133,7 @@ import siteConfig from "../data/site.yml";
                 </div>
                 <div class="border-t border-base-300 mt-3 pt-3 flex justify-between font-bold">
                     <span>Total:</span>
-                    <span id="order-summary-total" class="text-primary">S/ 0.00</span>
+                    <span id="order-summary-total" class="text-primary">{currencySymbol} 0.00</span>
                 </div>
             </div>
 
@@ -167,7 +170,6 @@ import siteConfig from "../data/site.yml";
     <div
         id="fallback-step"
         class="hidden flex-1 flex flex-col"
-        data-store-phone={siteConfig.social?.whatsapp || siteConfig.whatsapp}
     >
         <div class="flex-1 overflow-y-auto space-y-4">
             <div class="alert alert-warning shadow-lg">
@@ -195,7 +197,7 @@ import siteConfig from "../data/site.yml";
                 </div>
                 <div class="border-t border-base-300 mt-3 pt-3 flex justify-between font-bold">
                     <span>Total:</span>
-                    <span id="fallback-summary-total" class="text-primary">S/ 0.00</span>
+                    <span id="fallback-summary-total" class="text-primary">{currencySymbol} 0.00</span>
                 </div>
             </div>
 
@@ -234,303 +236,211 @@ import siteConfig from "../data/site.yml";
         import { cartItems } from "../store/cart";
         import type { CartItem } from "../store/cart";
 
-        const cartTitle = document.getElementById("cart-title");
-        const cartItemsContainer = document.getElementById("cart-items");
-        const cartContent = document.getElementById("cart-content");
-        const cartTotal = document.getElementById("cart-total");
-        const checkoutForm = document.getElementById(
-            "checkout-form",
-        ) as HTMLFormElement;
-        const confirmationStep = document.getElementById("confirmation-step");
-        const fallbackStep = document.getElementById("fallback-step");
-        const phoneInput = document.getElementById(
-            "customer-phone",
-        ) as HTMLInputElement;
-        const nameInput = document.getElementById(
-            "customer-name",
-        ) as HTMLInputElement;
-        const submitBtn = document.getElementById("submit-order-btn");
-        const confirmReceivedBtn = document.getElementById(
-            "confirm-received-btn",
-        );
-        const retryPhoneBtn = document.getElementById("retry-phone-btn");
-        const fallbackRetryBtn = document.getElementById("fallback-retry-btn");
-        const confirmPhoneDisplay = document.getElementById(
-            "confirm-phone-display",
-        );
-        const fallbackOrderId = document.getElementById("fallback-order-id");
-        const whatsappWebBtn = document.getElementById(
-            "whatsapp-web-btn",
-        ) as HTMLAnchorElement;
-        const orderSummaryItems = document.getElementById("order-summary-items");
-        const orderSummaryTotal = document.getElementById("order-summary-total");
-        const fallbackSummaryItems = document.getElementById("fallback-summary-items");
-        const fallbackSummaryTotal = document.getElementById("fallback-summary-total");
+        type ServerItem = { id: string; name: string; price: number; quantity: number };
 
-        // Store the last order for recovery
-        let lastOrder: { items: CartItem[]; total: number; phone: string; name: string } | null = null;
+        const root = document.getElementById("cart-root")!;
+        const DIAL = root.dataset.dial!;
+        const PATTERN = new RegExp(root.dataset.pattern!);
+        const CURRENCY = root.dataset.currency!;
+        const STORE_NAME = root.dataset.storeName!;
+        const STORE_WA = root.dataset.storeWa!;
 
-        // Load from LocalStorage
-        if (phoneInput)
-            phoneInput.value = localStorage.getItem("customerPhone") || "";
-        if (nameInput)
-            nameInput.value = localStorage.getItem("customerName") || "";
+        const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+        const cartTitle = $("cart-title");
+        const cartItemsContainer = $("cart-items");
+        const cartContent = $("cart-content");
+        const cartTotal = $("cart-total");
+        const checkoutForm = $<HTMLFormElement>("checkout-form");
+        const confirmationStep = $("confirmation-step");
+        const fallbackStep = $("fallback-step");
+        const phoneInput = $<HTMLInputElement>("customer-phone");
+        const nameInput = $<HTMLInputElement>("customer-name");
+        const submitBtn = $("submit-order-btn");
+        const confirmPhoneDisplay = $("confirm-phone-display");
+        const fallbackOrderId = $("fallback-order-id");
+        const whatsappWebBtn = $<HTMLAnchorElement>("whatsapp-web-btn");
 
-        function renderOrderSummary(container: HTMLElement | null, items: CartItem[], total: number) {
-            if (!container) return;
-            
-            container.innerHTML = items
-                .map(item => `
-                    <div class="flex justify-between items-center">
-                        <span class="text-base-content/80">${item.quantity}x ${item.name}</span>
-                        <span class="font-medium">S/ ${(item.price * item.quantity).toFixed(2)}</span>
-                    </div>
-                `)
-                .join("");
+        const money = (n: number) => `${CURRENCY} ${n.toFixed(2)}`;
+        const esc = (t: string) =>
+            String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+        /** Mismo id mientras el cliente corrige y reenvía: el servidor reemplaza el pedido anterior. */
+        function checkoutId() {
+            let id = sessionStorage.getItem("checkoutId");
+            if (!id) {
+                id = crypto.randomUUID();
+                sessionStorage.setItem("checkoutId", id);
+            }
+            return id;
+        }
+
+        if (phoneInput) phoneInput.value = localStorage.getItem("customerPhone") || "";
+        if (nameInput) nameInput.value = localStorage.getItem("customerName") || "";
+
+        function renderSummary(prefix: "order" | "fallback", items: ServerItem[], total: number) {
+            const list = $(`${prefix}-summary-items`);
+            const totalEl = $(`${prefix}-summary-total`);
+            if (list) {
+                list.innerHTML = items
+                    .map((i) => `<div class="flex justify-between items-center">
+                        <span class="text-base-content/80">${i.quantity}x ${esc(i.name)}</span>
+                        <span class="font-medium">${money(i.price * i.quantity)}</span></div>`)
+                    .join("");
+            }
+            if (totalEl) totalEl.textContent = money(total);
         }
 
         function renderCart() {
-            const items = cartItems.get();
-
+            const items = [...cartItems.get()].sort((a, b) => a.name.localeCompare(b.name));
             if (!cartItemsContainer || !cartTotal) return;
-
-            // Sort items by name to prevent jumping
-            items.sort((a, b) => a.name.localeCompare(b.name));
-
             if (items.length === 0) {
-                cartItemsContainer.innerHTML =
-                    '<p class="text-center text-base-content/60 py-8">Tu carrito está vacío</p>';
-                cartTotal.textContent = "S/ 0.00";
+                cartItemsContainer.innerHTML = '<p class="text-center text-base-content/60 py-8">Tu carrito está vacío</p>';
+                cartTotal.textContent = money(0);
                 return;
             }
-
-            const total = items.reduce(
-                (sum, item) => sum + item.price * item.quantity,
-                0,
-            );
-            cartTotal.textContent = `S/ ${total.toFixed(2)}`;
-
+            cartTotal.textContent = money(items.reduce((s, i) => s + i.price * i.quantity, 0));
             cartItemsContainer.innerHTML = items
-                .map(
-                    (item) => `
+                .map((item) => `
             <div class="flex items-center gap-4 p-4 bg-base-100 rounded-lg">
-                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded" />
+                <img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-16 h-16 object-cover rounded" />
                 <div class="flex-1">
-                    <h3 class="font-bold">${item.name}</h3>
-                    <p class="text-sm text-base-content/60">S/ ${item.price.toFixed(2)}</p>
+                    <h3 class="font-bold">${esc(item.name)}</h3>
+                    <p class="text-sm text-base-content/60">${money(item.price)}</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button class="btn btn-xs btn-circle decrease-qty" data-id="${item.id}">-</button>
+                    <button class="btn btn-xs btn-circle" data-action="dec" data-id="${esc(item.id)}" aria-label="Quitar uno">-</button>
                     <span class="font-bold">${item.quantity}</span>
-                    <button class="btn btn-xs btn-circle increase-qty" data-id="${item.id}">+</button>
+                    <button class="btn btn-xs btn-circle" data-action="inc" data-id="${esc(item.id)}" aria-label="Agregar uno">+</button>
                 </div>
-                <button class="btn btn-xs btn-circle btn-error remove-item" data-id="${item.id}">✕</button>
-            </div>
-        `,
-                )
+                <button class="btn btn-xs btn-circle btn-error" data-action="del" data-id="${esc(item.id)}" aria-label="Eliminar">✕</button>
+            </div>`)
                 .join("");
-
-            // Re-attach listeners
-            attachListeners(items);
         }
 
-        function attachListeners(items: CartItem[]) {
-            document.querySelectorAll(".increase-qty").forEach((btn) => {
-                btn.addEventListener("click", (e) => {
-                    const id = (e.target as HTMLElement).dataset.id!;
-                    const item = items.find((i) => i.id === id);
-                    if (item)
-                        cartItems.set([
-                            ...items.filter((i) => i.id !== id),
-                            { ...item, quantity: item.quantity + 1 },
-                        ]);
-                });
-            });
-            document.querySelectorAll(".decrease-qty").forEach((btn) => {
-                btn.addEventListener("click", (e) => {
-                    const id = (e.target as HTMLElement).dataset.id!;
-                    const item = items.find((i) => i.id === id);
-                    if (item && item.quantity > 1)
-                        cartItems.set([
-                            ...items.filter((i) => i.id !== id),
-                            { ...item, quantity: item.quantity - 1 },
-                        ]);
-                });
-            });
-            document.querySelectorAll(".remove-item").forEach((btn) => {
-                btn.addEventListener("click", (e) => {
-                    const id = (e.target as HTMLElement).dataset.id!;
-                    cartItems.set(items.filter((i) => i.id !== id));
-                });
-            });
-        }
+        cartItemsContainer?.addEventListener("click", (e) => {
+            const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-action]");
+            if (!btn) return;
+            const id = btn.dataset.id!;
+            const items = cartItems.get();
+            const item = items.find((i) => i.id === id);
+            if (!item) return;
+            const others = items.filter((i) => i.id !== id);
+            if (btn.dataset.action === "inc") cartItems.set([...others, { ...item, quantity: item.quantity + 1 }]);
+            if (btn.dataset.action === "dec" && item.quantity > 1) cartItems.set([...others, { ...item, quantity: item.quantity - 1 }]);
+            if (btn.dataset.action === "del") cartItems.set(others);
+        });
 
         cartItems.subscribe(renderCart);
         renderCart();
 
-        // Handle Checkout
-        if (checkoutForm) {
-            checkoutForm.addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const items = cartItems.get();
-                if (items.length === 0) return alert("Tu carrito está vacío");
-
-                const total = items.reduce(
-                    (sum, item) => sum + item.price * item.quantity,
-                    0,
-                );
-                let phone = phoneInput.value.replace(/\D/g, ""); // Remove non-digits
-
-                // If user typed 51 prefix (e.g. 519...), strip it
-                if (phone.startsWith("51") && phone.length === 11) {
-                    phone = phone.substring(2);
-                }
-
-                // Validate Peru format: 9 digits, starts with 9
-                if (!/^9\d{8}$/.test(phone)) {
-                    return alert(
-                        "Por favor ingresa un número de celular válido (9 dígitos comenzando con 9).",
-                    );
-                }
-                const name = nameInput.value;
-
-                // Save to LocalStorage
-                localStorage.setItem("customerPhone", phone);
-                localStorage.setItem("customerName", name);
-
-                if (submitBtn) {
-                    submitBtn.setAttribute("disabled", "true");
-                    submitBtn.textContent = "Enviando...";
-                }
-
-                try {
-                    const res = await fetch("/api/order", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ phone, name, items, total }),
-                    });
-
-                    const data = (await res.json()) as any;
-
-                    if (res.ok) {
-                        // Save order for potential recovery
-                        lastOrder = { items: [...items], total, phone, name };
-                        
-                        // Render order summary
-                        renderOrderSummary(orderSummaryItems, items, total);
-                        if (orderSummaryTotal) orderSummaryTotal.textContent = `S/ ${total.toFixed(2)}`;
-                        
-                        // Success: Show Confirmation Step
-                        cartContent?.classList.add("hidden");
-                        confirmationStep?.classList.remove("hidden");
-                        confirmationStep?.classList.add("flex");
-                        if (cartTitle) cartTitle.textContent = "Pedido Enviado";
-                        if (confirmPhoneDisplay)
-                            confirmPhoneDisplay.textContent = `+51 ${phone}`;
-                    } else {
-                        // Error Handling
-                        if (data.code === "INVALID_NUMBER") {
-                            alert(
-                                "El número de celular parece incorrecto. Por favor verifícalo.",
-                            );
-                            if (submitBtn) {
-                                submitBtn.removeAttribute("disabled");
-                                submitBtn.textContent = "Confirmar Pedido";
-                            }
-                        } else if (data.code === "SERVICE_ERROR") {
-                            // Save order for potential recovery
-                            lastOrder = { items: [...items], total, phone, name };
-                            
-                            // Render order summary for fallback
-                            renderOrderSummary(fallbackSummaryItems, items, total);
-                            if (fallbackSummaryTotal) fallbackSummaryTotal.textContent = `S/ ${total.toFixed(2)}`;
-                            
-                            // Service Error: Show Fallback Step
-                            cartContent?.classList.add("hidden");
-                            fallbackStep?.classList.remove("hidden");
-                            fallbackStep?.classList.add("flex");
-                            if (cartTitle) cartTitle.textContent = "Problema al Enviar";
-
-                            if (fallbackOrderId)
-                                fallbackOrderId.textContent = data.orderId;
-
-                            // Configure WhatsApp Web Button
-                            if (whatsappWebBtn) {
-                                const message = `Hola, he realizado el pedido #${data.orderId} en Omega Salud.`;
-                                const storePhone =
-                                    fallbackStep?.dataset.storePhone ||
-                                    "51999999999";
-                                whatsappWebBtn.href = `https://wa.me/${storePhone}?text=${encodeURIComponent(message)}`;
-                            }
-                        } else {
-                            alert(
-                                "Error: " + (data.error || "Intenta de nuevo"),
-                            );
-                            if (submitBtn) {
-                                submitBtn.removeAttribute("disabled");
-                                submitBtn.textContent = "Confirmar Pedido";
-                            }
-                        }
-                    }
-                } catch (error) {
-                    console.error(error);
-                    alert("Error de conexión");
-                    if (submitBtn) {
-                        submitBtn.removeAttribute("disabled");
-                        submitBtn.textContent = "Confirmar Pedido";
-                    }
-                }
-            });
-        }
-
-        // Confirm Received - Order completed successfully
-        confirmReceivedBtn?.addEventListener("click", () => {
-            cartItems.set([]); // Clear cart ONLY here
-            lastOrder = null; // Clear saved order
-
-            // Close drawer
-            const drawerCheckbox = document.getElementById(
-                "cart-drawer",
-            ) as HTMLInputElement;
-            if (drawerCheckbox) drawerCheckbox.checked = false;
-
-            // Reset UI after a delay
-            setTimeout(() => {
-                resetToCartView();
-            }, 500);
-        });
-
-        // Retry Phone (Correct Number) - Restore order to cart
-        retryPhoneBtn?.addEventListener("click", () => {
-            restoreOrderToCart();
-        });
-
-        // Fallback retry button
-        fallbackRetryBtn?.addEventListener("click", () => {
-            restoreOrderToCart();
-        });
-
-        function restoreOrderToCart() {
-            if (lastOrder) {
-                // Restore items to cart
-                cartItems.set(lastOrder.items);
-                // Focus on phone input
-                phoneInput?.focus();
-            }
-            resetToCartView();
-        }
-
-        function resetToCartView() {
-            cartContent?.classList.remove("hidden");
-            confirmationStep?.classList.add("hidden");
-            confirmationStep?.classList.remove("flex");
-            fallbackStep?.classList.add("hidden");
-            fallbackStep?.classList.remove("flex");
-            if (cartTitle) cartTitle.textContent = "Tu Pedido";
-            if (submitBtn) {
+        function setSubmitting(on: boolean) {
+            if (!submitBtn) return;
+            if (on) {
+                submitBtn.setAttribute("disabled", "true");
+                submitBtn.dataset.label ??= submitBtn.innerHTML;
+                submitBtn.textContent = "Enviando...";
+            } else {
                 submitBtn.removeAttribute("disabled");
-                submitBtn.textContent = "Confirmar Pedido";
+                if (submitBtn.dataset.label) submitBtn.innerHTML = submitBtn.dataset.label;
             }
+        }
+
+        function show(step: "cart" | "confirmation" | "fallback", title: string) {
+            cartContent?.classList.toggle("hidden", step !== "cart");
+            for (const [el, name] of [[confirmationStep, "confirmation"], [fallbackStep, "fallback"]] as const) {
+                el?.classList.toggle("hidden", step !== name);
+                el?.classList.toggle("flex", step === name);
+            }
+            if (cartTitle) cartTitle.textContent = title;
+        }
+
+        checkoutForm?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const items = cartItems.get();
+            if (items.length === 0) return alert("Tu carrito está vacío");
+
+            let phone = phoneInput!.value.replace(/\D/g, "");
+            if (!PATTERN.test(phone) && phone.startsWith(DIAL) && PATTERN.test(phone.slice(DIAL.length))) phone = phone.slice(DIAL.length);
+            if (!PATTERN.test(phone)) return alert("Por favor ingresa un número de celular válido.");
+            const name = nameInput!.value.trim();
+
+            localStorage.setItem("customerPhone", phone);
+            localStorage.setItem("customerName", name);
+            setSubmitting(true);
+
+            try {
+                const res = await fetch("/api/order", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    // Solo productos y cantidades: el precio lo pone el servidor.
+                    body: JSON.stringify({
+                        phone,
+                        name,
+                        checkoutId: checkoutId(),
+                        items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
+                    }),
+                });
+                const data = (await res.json().catch(() => ({}))) as any;
+
+                if (res.ok && data.success) {
+                    if (data.notification === "sent") {
+                        renderSummary("order", data.items, data.total);
+                        if (confirmPhoneDisplay) confirmPhoneDisplay.textContent = `+${DIAL} ${phone}`;
+                        show("confirmation", "Pedido Enviado");
+                    } else {
+                        renderSummary("fallback", data.items, data.total);
+                        if (fallbackOrderId) fallbackOrderId.textContent = data.orderId;
+                        if (whatsappWebBtn) {
+                            const msg = `Hola, he realizado el pedido #${data.orderId} en ${STORE_NAME}.`;
+                            whatsappWebBtn.href = `${STORE_WA}?text=${encodeURIComponent(msg)}`;
+                        }
+                        show("fallback", "Problema al Enviar");
+                    }
+                    return;
+                }
+
+                switch (data.code) {
+                    case "INVALID_NUMBER":
+                        alert("El número de celular parece incorrecto o no tiene WhatsApp. Por favor verifícalo.");
+                        phoneInput?.focus();
+                        break;
+                    case "UNKNOWN_PRODUCT":
+                        if (data.details?.productId) cartItems.set(items.filter((i) => i.id !== data.details.productId));
+                        alert(data.error);
+                        break;
+                    default:
+                        alert(data.error || "No se pudo enviar el pedido. Intenta de nuevo.");
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Error de conexión. Revisa tu internet e intenta de nuevo.");
+            } finally {
+                setSubmitting(false);
+            }
+        });
+
+        // Pedido completado: vaciar carrito y empezar un checkout nuevo.
+        $("confirm-received-btn")?.addEventListener("click", () => {
+            cartItems.set([]);
+            sessionStorage.removeItem("checkoutId");
+            const drawer = $<HTMLInputElement>("cart-drawer");
+            if (drawer) drawer.checked = false;
+            setTimeout(() => show("cart", "Tu Pedido"), 500);
+        });
+
+        // Pedido enviado manualmente por WhatsApp: también se da por completado.
+        whatsappWebBtn?.addEventListener("click", () => {
+            cartItems.set([]);
+            sessionStorage.removeItem("checkoutId");
+            setTimeout(() => show("cart", "Tu Pedido"), 1000);
+        });
+
+        // Corregir número: el carrito sigue intacto y el reenvío reemplaza el pedido anterior.
+        for (const id of ["retry-phone-btn", "fallback-retry-btn"]) {
+            $(id)?.addEventListener("click", () => {
+                show("cart", "Tu Pedido");
+                phoneInput?.focus();
+            });
         }
     </script>
 </div>

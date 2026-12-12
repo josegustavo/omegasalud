@@ -19,11 +19,12 @@ interface Props {
 
 const { src, alt, title, width, height, class: className, loading = 'lazy', fetchpriority, ...rest } = Astro.props;
 
-// Importar todas las imágenes de src/assets/uploads
+// Imágenes de la tienda activa (stores/<tienda>/public/images/uploads) para optimizarlas en el build.
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/uploads/*.{png,jpg,jpeg,gif,webp,avif,svg}',
+  '/stores/*/public/images/uploads/*.{png,jpg,jpeg,gif,webp,avif}',
   { eager: true }
 );
+const storeUploads = `/stores/${import.meta.env.STORE}/public/images/uploads/`;
 
 // Función para obtener la imagen optimizada
 function getOptimizedImage(imagePath: string): ImageMetadata | string {
@@ -32,10 +33,9 @@ function getOptimizedImage(imagePath: string): ImageMetadata | string {
     return imagePath;
   }
   
-  // Si es una ruta de /images/uploads/, buscar en assets
+ // Si es una ruta de /images/uploads/, usar la versión optimizable
   if (imagePath.startsWith('/images/uploads/')) {
-    const filename = imagePath.replace('/images/uploads/', '');
-    const assetPath = `/src/assets/uploads/${filename}`;
+    const assetPath = storeUploads + imagePath.replace('/images/uploads/', '');
     
     if (images[assetPath]) {
       return images[assetPath].default;

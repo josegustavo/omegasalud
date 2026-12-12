@@ -1,47 +1,36 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import yaml from '@rollup/plugin-yaml';
-
 import cloudflare from '@astrojs/cloudflare';
+import { parse } from 'yaml';
+import { storeDirAbs, storeName } from './store.config.mjs';
 
-// https://astro.build/config
+// La tienda activa (STORE) define su URL, contenido e imágenes.
+const storeYml = parse(readFileSync(`${storeDirAbs}store.yml`, 'utf8'));
+
 export default defineConfig({
-  site: 'https://omegasalud.pages.dev',
-  output: 'server',
+  site: storeYml.url,
+  output: 'static',
+  publicDir: `${storeDirAbs}public`,
 
   vite: {
     plugins: [tailwindcss(), yaml()],
-    build: {
-      cssMinify: 'lightningcss',
-      // Reduce JS chain depth by bundling related modules together
-      rollupOptions: {
-        output: {
-          // Bundle cart-related modules together to reduce chain
-          manualChunks: (id) => {
-            if (id.includes('store/cart') || id.includes('utils/sound')) {
-              return 'cart-utils';
-            }
-            if (id.includes('node_modules/nanostores')) {
-              return 'vendor';
-            }
-          }
-        }
-      }
-    }
+    resolve: {
+      alias: { '@store': storeDirAbs.replace(/\/$/, '') },
+    },
+    define: { 'import.meta.env.STORE': JSON.stringify(storeName) },
+    build: { cssMinify: 'lightningcss' },
   },
 
-  // Inline small stylesheets to reduce requests
-  build: {
-    inlineStylesheets: 'auto'
-  },
+  build: { inlineStylesheets: 'auto' },
 
   integrations: [sitemap()],
-  
+
   adapter: cloudflare({
-    // Usar 'compile' para optimizar imágenes durante el build con Sharp
-    // Las imágenes se convierten a WebP en tiempo de build
-    imageService: 'compile'
-  })
+    // Imágenes optimizadas a WebP en el build.
+    imageService: 'compile',
+  }),
 });

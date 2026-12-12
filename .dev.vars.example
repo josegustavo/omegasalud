@@ -1,0 +1,5 @@
+# Copia este archivo a .dev.vars para desarrollo local (no se sube a git).
+# En producción: cf deploy --secrets-file .secrets (mismo formato).
+EVOLUTION_API_TOKEN=
+# Mínimo 24 caracteres. Genera uno con: openssl rand -hex 24
+ADMIN_TOKEN=

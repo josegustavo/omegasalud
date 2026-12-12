@@ -1,9 +1,11 @@
 ---
 import OptimizedImage from './OptimizedImage.astro';
 
-// Importar todos los archivos YAML de la carpeta hero
-const heroFiles = import.meta.glob('../data/hero/*.yml', { eager: true });
-const heroSlides = Object.values(heroFiles).map((file: any) => file.default || file);
+import { getCollection } from 'astro:content';
+
+const heroSlides = (await getCollection('hero'))
+    .map((e) => e.data)
+    .sort((a, b) => a.order - b.order);
 ---
 
 <!-- Hero sube detrás del navbar transparente -->

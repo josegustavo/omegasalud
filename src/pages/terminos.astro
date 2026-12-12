@@ -5,8 +5,8 @@ export const prerender = true;
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import siteConfig from "../data/site.yml";
-import terminosData from "../data/terminos.yml";
+import { store as siteConfig, storeWhatsappUrl } from "../lib/store";
+import terminosData from "@store/pages/terminos.yml";
 
 // Función para obtener el icono SVG
 function getIcon(iconName: string) {
@@ -151,7 +151,7 @@ const sectionColors = [
                     {terminosData.nota_final.contenido}
                 </p>
                 <a 
-                    href={`https://wa.me/${siteConfig.social.whatsapp}?text=Hola, tengo una consulta sobre los términos y condiciones`}
+                    href={storeWhatsappUrl("Hola, tengo una consulta sobre los términos y condiciones")}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn-primary gap-2"

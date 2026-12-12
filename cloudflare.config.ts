@@ -1,0 +1,30 @@
+import { readFileSync } from 'node:fs';
+import { bindings, defineConfig, triggers } from 'cf/config';
+import { storeDirAbs } from './store.config.mjs';
+import * as entrypoint from './src/worker.ts' with { type: 'cf-worker' };
+
+/** Datos de despliegue de cada tienda: stores/<tienda>/cloudflare.json */
+const store = JSON.parse(readFileSync(`${storeDirAbs}cloudflare.json`, 'utf8')) as {
+  workerName: string;
+  d1: { id?: string; name: string };
+  vars?: Record<string, string>;
+};
+
+export default defineConfig({
+  worker: {
+    name: store.workerName,
+    compatibilityDate: '2026-12-01',
+    entrypoint,
+    env: {
+      STORE_DB: bindings.d1(store.d1),
+      ...Object.fromEntries(Object.entries(store.vars ?? {}).map(([k, v]) => [k, bindings.text(v)])),
+      // Secretos: se cargan con `cf deploy --secrets-file` o .dev.vars en local.
+      EVOLUTION_API_TOKEN: bindings.secret(),
+      ADMIN_TOKEN: bindings.secret(),
+    },
+    triggers: [
+      // Cada hora: cancela pedidos vencidos. 13:00 UTC (8:00 Lima): resumen diario.
+      triggers.scheduled({ schedule: '0 * * * *' }),
+    ],
+  },
+});

@@ -1,0 +1,75 @@
+# Configuración de la tienda. Validada al compilar (src/lib/store-schema.ts).
+name: Omega Salud
+shortName: OmegaSalud
+tagline: Productos Naturales
+description: Tienda de productos naturales y saludables en Huaycán. Aceites,
+  miel, endulzantes y más.
+url: https://omegasalud.store
+logo: /images/uploads/logo.svg
+lang: es
+theme: omegasalud-light
+darkTheme: omegasalud-dark
+
+seo:
+  defaultTitle: Omega Salud - Productos Naturales
+  defaultDescription: Tienda de productos naturales y saludables en Huaycán.
+    Aceites, miel, endulzantes y más.
+  socialImage: /images/uploads/nosotros-banner.png
+
+address:
+  street: Huaycán
+  city: Ate
+  region: Lima
+  postalCode: "15479"
+  country: PE
+
+# Números sin código de país; el código sale de `commerce.dialCode`.
+contact:
+  phone: "946072468"
+  whatsapp: "946072468"
+  email: jose.quilca@outlook.com
+
+social:
+  facebook: ""
+  instagram: ""
+  twitter: ""
+
+commerce:
+  currency: PEN
+  currencySymbol: "S/"
+  locale: es-PE
+  dialCode: "51"
+  # Celular válido (sin código de país). Perú: 9 dígitos que empiezan con 9.
+  mobilePattern: "^9\\d{8}$"
+  mobilePlaceholder: "999 999 999"
+
+orders:
+  # Pedidos pendientes sin confirmar se cancelan solos y devuelven el stock.
+  autoCancelHours: 72
+  maxItemsPerOrder: 30
+  maxQuantityPerItem: 50
+
+inventory:
+  # Umbral por defecto para «Últimas unidades» y alerta de stock bajo.
+  lowStockThreshold: 3
+
+notifications:
+  # WhatsApp del dueño para nuevos pedidos, stock bajo y resumen diario. Vacío = desactivado.
+  ownerWhatsapp: "946072468"
+  newOrder: true
+  lowStock: true
+  dailySummary: true
+  dailySummaryHourUtc: 13   # 8:00 en Lima
+
+messages:
+  # Variables: {name} {code} {total} {items}
+  orderConfirmation: |-
+    Hola {name}! 👋
+
+    Hemos recibido tu pedido *#{code}* en Omega Salud.
+
+    Total: {total}
+    Items:
+    {items}
+
+    Pronto nos pondremos en contacto contigo para coordinar la entrega y el pago.

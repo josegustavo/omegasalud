@@ -6,14 +6,17 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import { products, categories } from "../../data/products";
+import { getCategories, getProducts } from "../../lib/catalog";
 
 // Generar rutas estáticas para todas las categorías
-export function getStaticPaths() {
-    return categories.map(category => ({
-        params: { slug: category.id }
+export async function getStaticPaths() {
+    return (await getCategories()).map((category) => ({
+        params: { slug: category.id },
     }));
 }
+
+const products = await getProducts();
+const categories = await getCategories();
 
 const { slug } = Astro.params;
 const category = categories.find((c) => c.id === slug);

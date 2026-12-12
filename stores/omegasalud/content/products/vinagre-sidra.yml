@@ -1,0 +1,21 @@
+name: Vinagre de Sidra con Madre
+brand: Bragg Style
+presentation: Botella 500ml
+price: 22
+originalPrice: 0
+productImages:
+  main:
+    src: https://images.unsplash.com/photo-1615485290386-eca287343e3e?q=80&w=800&auto=format&fit=crop
+    alt: Vinagre de sidra con madre en botella de 500ml - Probiótico natural
+    title: Vinagre de Sidra con Madre Bragg Style
+categories:
+  - vinagres
+  - condimentos
+tags:
+  - Probiótico
+  - Detox
+description: Vinagre de sidra de manzana orgánico, sin filtrar y con la "madre". Excelente para la digestión y aderezos.
+properties:
+  - Con probióticos vivos
+  - Sin pasteurizar
+  - Acidez equilibrada

@@ -1,6 +1,7 @@
 ---
-import { categories } from "../data/products";
-import siteConfig from "../data/site.yml";
+import { getCategories } from "../lib/catalog";
+const categories = await getCategories();
+import { store, storeWhatsappUrl } from "../lib/store";
 import Logo from "./Logo.astro";
 
 interface Props {
@@ -8,7 +9,8 @@ interface Props {
 }
 
 const { isTransparent = true } = Astro.props;
-const whatsappNumber = siteConfig.social?.whatsapp || siteConfig.whatsapp || "";
+const whatsappNumber = store.contact.whatsapp;
+const whatsappLink = storeWhatsappUrl();
 ---
 
 <!-- Top Banner - Envío Gratis (se oculta al scroll) -->
@@ -172,7 +174,7 @@ const whatsappNumber = siteConfig.social?.whatsapp || siteConfig.whatsapp || "";
   <div class="navbar-end gap-2">
     <!-- WhatsApp Button -->
     <a
-      href={`https://wa.me/51${whatsappNumber}`}
+      href={whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
       class="btn btn-ghost btn-circle hover:bg-gray hover:text-black transition-all"
@@ -223,8 +225,8 @@ const whatsappNumber = siteConfig.social?.whatsapp || siteConfig.whatsapp || "";
       >
         <div class="card-body">
           <span class="font-bold text-lg" id="cart-items-count">0 Items</span>
-          <span class="text-primary font-bold" id="cart-subtotal"
-            >Subtotal: S/ 0.00</span
+          <span class="text-primary font-bold" id="cart-subtotal" data-currency={store.commerce.currencySymbol}
+            >Subtotal: {store.commerce.currencySymbol} 0.00</span
           >
           <div class="card-actions">
             <label
@@ -322,6 +324,6 @@ const whatsappNumber = siteConfig.social?.whatsapp || siteConfig.whatsapp || "";
 
     if (cartItemsCount) cartItemsCount.innerText = `${count} Items`;
     if (cartSubtotal)
-      cartSubtotal.innerText = `Subtotal: S/ ${subtotal.toFixed(2)}`;
+      cartSubtotal.innerText = `Subtotal: ${cartSubtotal.dataset.currency} ${subtotal.toFixed(2)}`;
   });
 </script>

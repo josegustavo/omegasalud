@@ -1,9 +1,11 @@
 ---
 import OptimizedImage from './OptimizedImage.astro';
 
-// Importar todos los archivos YAML de la carpeta promotions
-const promotionFiles = import.meta.glob('../data/promotions/*.yml', { eager: true });
-const promotions = Object.values(promotionFiles).map((file: any) => file.default || file);
+import { getCollection } from 'astro:content';
+
+const promotions = (await getCollection('promotions'))
+    .map((e) => e.data)
+    .sort((a, b) => a.order - b.order);
 
 // Colores suaves y naturales para productos saludables
 const getColorClasses = (color: string) => {
