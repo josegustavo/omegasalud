@@ -15,7 +15,7 @@ localDelivery:
 benefits:
   - icon: pago
     title: Pagas al recibir
-    text: En zonas cercanas; Yape para otros destinos
+    text: En zonas cercanas
     link: /terminos#seccion-1
   - icon: envio
     title: Envío gratis en zonas cercanas
@@ -25,8 +25,8 @@ benefits:
     title: Despacho el mismo día
     text: Pedidos confirmados antes del mediodía
   - icon: whatsapp
-    title: Atención directa
-    text: Te atiende la familia por WhatsApp
+    title: Atención por WhatsApp
+    text: Te ayudamos a elegir y coordinamos tu pedido
     link: whatsapp
 description: Productos naturales con envíos a Lima y provincias. Aceites,
   miel, endulzantes y más.
