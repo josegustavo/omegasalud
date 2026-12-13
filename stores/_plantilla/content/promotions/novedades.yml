@@ -1,6 +1,8 @@
 title: Novedades
 subtitle: Recién llegados
+text: Lo último que llegó a la tienda
 buttonText: Ver
 link: "/#products"
+# Ids de productos del catálogo (1 a 3). Sin ellos, se usa `image`.
 image: /images/uploads/producto-ejemplo.svg
-color: green
+tone: primary

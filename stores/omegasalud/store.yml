@@ -10,6 +10,24 @@ pickup:
 localDelivery:
   freeFrom: 50
   fee: 3
+# Franja bajo la portada. Solo promesas que se cumplen siempre (docs/lanzamiento.md).
+# `link: whatsapp` abre el chat. /terminos#seccion-N es la sección N de los términos, contando desde 0.
+benefits:
+  - icon: pago
+    title: Pagas al recibir
+    text: En zonas cercanas; Yape para otros destinos
+    link: /terminos#seccion-1
+  - icon: envio
+    title: Envío gratis en zonas cercanas
+    text: Según tu compra; otros destinos, a cotizar
+    link: /terminos#seccion-3
+  - icon: tiempo
+    title: Despacho el mismo día
+    text: Pedidos confirmados antes del mediodía
+  - icon: whatsapp
+    title: Atención directa
+    text: Te atiende la familia por WhatsApp
+    link: whatsapp
 description: Productos naturales con envíos a Lima y provincias. Aceites,
   miel, endulzantes y más.
 url: https://omegasalud.net

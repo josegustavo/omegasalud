@@ -1,0 +1,79 @@
+---
+/**
+ * Franja de beneficios bajo la portada. Contenido: `benefits` en stores/<tienda>/store.yml.
+ * Íconos de un solo tono con el color principal del tema; se adapta al modo oscuro.
+ */
+import { store, storeWhatsappUrl } from '../lib/store';
+
+const icons: Record<string, string> = {
+    pago: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/>',
+    envio: '<path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 10h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+    tiempo: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
+    whatsapp: '<path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z"/><path d="M9 8.8c0 3.3 2.9 6.2 6.2 6.2l1.2-1.6-2-1-1 .8a4.3 4.3 0 0 1-2.6-2.6l.8-1-1-2z"/>',
+    recojo: '<path d="M4 10.5V20h16v-9.5"/><path d="M3 10.5 5 5h14l2 5.5z"/><path d="M9.5 20v-5h5v5"/>',
+};
+
+const items = store.benefits.map((b) => {
+    const external = b.link === 'whatsapp' || /^https?:/.test(b.link ?? '');
+    return {
+        ...b,
+        href: b.link === 'whatsapp' ? storeWhatsappUrl() : b.link,
+        external,
+    };
+});
+---
+
+{items.length > 0 && (
+<section class="benefits bg-base-200 py-5 sm:py-6" aria-label="Beneficios de comprar en la tienda">
+    <ul class="container mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5 sm:gap-x-6">
+        {items.map((b) => {
+            const Tag = b.href ? 'a' : 'div';
+            return (
+                <li>
+                    <Tag
+                        class="benefit"
+                        {...(b.href ? { href: b.href } : {})}
+                        {...(b.external ? { target: '_blank', rel: 'noopener' } : {})}
+                    >
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[b.icon]} />
+                        </span>
+                        <span class="body">
+                            <span class="title">{b.title}</span>
+                            {b.text && <span class="text">{b.text}</span>}
+                        </span>
+                    </Tag>
+                </li>
+            );
+        })}
+    </ul>
+</section>
+)}
+
+<style>
+    .benefit {
+        --ink: color-mix(in oklab, var(--color-primary), var(--color-base-content) 40%);
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        color: inherit;
+        text-decoration: none;
+    }
+    .icon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--color-primary) 16%, var(--color-base-100));
+        color: var(--ink);
+    }
+    .icon svg { width: 1.3rem; height: 1.3rem; }
+    .body { display: flex; flex-direction: column; gap: 0.1rem; padding-top: 0.15rem; min-width: 0; }
+    .title { font-weight: 600; font-size: 0.875rem; line-height: 1.25; }
+    .text { font-size: 0.75rem; line-height: 1.35; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); }
+
+    a.benefit:hover .title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink); }
+    a.benefit:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 0.5rem; }
+</style>

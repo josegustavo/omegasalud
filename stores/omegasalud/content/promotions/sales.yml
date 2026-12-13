@@ -1,0 +1,11 @@
+title: Sal de Maras
+subtitle: Sales y condimentos
+text: Rosada, parrillera y con finas hierbas
+buttonText: Ver sales
+link: /categoria/condimentos
+tone: secondary
+order: 1
+products:
+  - sal-maras-finas-hierbas-250g
+  - sal-rosada-maras-1kg
+  - sal-maras-molinillo-100g

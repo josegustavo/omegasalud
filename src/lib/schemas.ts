@@ -112,15 +112,24 @@ export const heroSchema = z.object({
   order: z.number().default(0),
 });
 
+/**
+ * Tarjeta de la portada que lleva a una categoría: stores/<tienda>/content/promotions/*.yml.
+ * Muestra de 1 a 3 envases del catálogo (`products`, por id) o, sin ellos, una imagen suelta.
+ * `tone` usa los colores del tema, así combina con el logo y con el modo oscuro.
+ */
 export const promotionSchema = z.object({
-  title: z.string(),
+  title: z.string().min(1),
+  /** Rótulo pequeño sobre el título («Sales y condimentos»). */
   subtitle: z.string().default(''),
+  /** Línea corta bajo el título. Solo nombra productos o usos ya escritos en sus fichas. */
+  text: z.string().default(''),
   buttonText: z.string().default('Ver más'),
   link: z.string(),
-  image: z.string(),
-  color: z.enum(['orange', 'yellow', 'red', 'green', 'blue', 'purple']).default('green'),
+  products: z.array(z.string().min(1)).max(3).default([]),
+  image: z.string().optional(),
+  tone: z.enum(['primary', 'secondary', 'accent']).default('primary'),
   order: z.number().default(0),
-});
+}).refine((p) => p.products.length > 0 || p.image, 'Indica `products` o `image`');
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'color en formato #rrggbb');
 
@@ -202,6 +211,16 @@ export const storeSchema = z.object({
     text: z.string().min(1),
     banner: z.string().min(1),
   }).optional(),
+  /**
+   * Franja de beneficios bajo la portada (hasta 4). Solo promesas que la tienda cumple siempre.
+   * `link: whatsapp` abre el chat de la tienda; cualquier otro valor es una ruta o URL.
+   */
+  benefits: z.array(z.object({
+    icon: z.enum(['pago', 'envio', 'tiempo', 'whatsapp', 'recojo']),
+    title: z.string().min(1),
+    text: z.string().default(''),
+    link: z.string().optional(),
+  })).max(4).default([]),
   description: z.string().default(''),
   url: z.url(),
   logo: z.string(),

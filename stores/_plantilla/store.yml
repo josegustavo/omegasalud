@@ -2,6 +2,15 @@
 name: Mi Tienda
 shortName: MiTienda
 tagline: Tu tienda en línea
+# Franja bajo la portada (hasta 4). `link: whatsapp` abre el chat de la tienda.
+benefits:
+  - icon: envio
+    title: Envíos a todo el país
+    text: Cotizamos el envío por WhatsApp
+  - icon: whatsapp
+    title: Atención por WhatsApp
+    text: Escríbenos para coordinar tu pedido
+    link: whatsapp
 description: Describe tu tienda en una o dos frases.
 url: https://mitienda.example
 logo: /images/uploads/logo.svg
