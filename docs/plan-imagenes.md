@@ -1,70 +1,79 @@
 # Revisión de envases y tarjetas · 13 de diciembre de 2026
 
-Las 43 presentaciones activas tienen tarjeta. Esa cobertura no garantiza que las 43 bases estén bien recortadas. Al componer fondos nuevos sobre bases antiguas se conservaron defectos como los bordes mordidos del frasco de coco y las zonas blancas perdidas en la bolsa Bioselva.
+Las 43 presentaciones activas tienen una base transparente y un fondo independiente. Se revisaron los recortes sobre fondo oscuro y se compararon con las escenas. Se conservan 31 bases, incluidas las dos del piloto de coco. Las otras 12 se reconstruyeron con las referencias de [aceites naturales](aceites-naturales.md) y del [catálogo general](catalogo-general.md).
 
-## Piloto
+![Doce presentaciones con envases restaurados](imagenes/envases-renovados.jpg)
 
-Se reconstruyeron el frasco Olivos del Sur de 100 ml y la bolsa Bioselva de 250 ml con las [referencias de cada presentación](aceites-naturales.md). En ambos casos se actualizó la base transparente, la escena para la galería y la versión horizontal para redes. La ficha conserva el origen fuera de la galería.
+## Comportamiento y mantenimiento
 
-En ProductCard, productImages.cardBackground activa dos imágenes. La base normalizada ocupa un cuadrado del 75 % y se ancla a la altura de apoyo del envase. Al pasar el cursor o enfocar con teclado, el envase crece un 10 % en 300 ms. El fondo y los distintivos quedan quietos. Con movimiento reducido no se amplía. Las demás tarjetas conservan su imagen compuesta estática. Esto limita el coste de descargar una segunda imagen mientras se evalúa el piloto.
+El inicio agrupa variantes en 36 tarjetas. En ProductCard la base ocupa un cuadrado del 75 % y se apoya sobre el fondo fijo. Al pasar el cursor o enfocar con teclado, el envase crece un 10 % en 300 ms. Con movimiento reducido conserva su tamaño. Los distintivos quedan arriba para no tapar etiquetas. La ficha y las redes mantienen versiones compuestas. El carrito y la repisa de la landing usan la base.
 
-## Siguiente sesión
+1. Para sustituir un envase, contrastar diseño, sellos, tapa, colores y contenido con el mismo formato. Revisar el recorte al 100 % sobre blanco, negro y color. Comparar también con el lote físico antes de vender, en especial el texto pequeño y las advertencias. Las reconstrucciones son ilustrativas.
+2. Ejecutar fotos.mjs normalizar con --desde y luego escena con el fondo de la tabla. El script reutiliza los archivos fondo-*.webp de uploads. Si recibe una escena nueva, genera un WebP identificado por su contenido. No borrar fondos usados por otras variantes.
+3. Actualizar los enlaces y mosaicos. Comprobar miniaturas, galería, redes, carrito y landing. Revisar las tarjetas con teclado, con movimiento reducido y en pantallas estrechas. Mantener el prelanzamiento hasta que se autoricen ventas.
 
-1. Revisar primero los otros frascos de coco de 200, 350 y 850 ml y Bioselva de 250 ml. Después, auditar las demás bases por categoría, incluidas las reconstruidas. Usar los inventarios de [oliva](aceites-oliva.md), [aceites](aceites-naturales.md) y [resto del catálogo](catalogo-general.md). Registrar por presentación si se conserva, se corrige o falta referencia.
-2. Comparar a tamaño real sobre blanco, negro y color. Mirar tapas, bordes, huecos, halos, cristales y texto. Si hay defectos, reconstruir solo la base con la foto del mismo diseño. Verificar marca, contenido, sellos y letra pequeña frente al lote físico antes de vender. Nunca dar por válida una etiqueta porque se vea nítida.
-3. Ejecutar fotos.mjs normalizar con --desde y luego escena con el fondo de la tabla. Actualizar enlaces y mosaicos. Revisar carrito, ficha, landing y recorte horizontal. Las referencias son ilustrativas.
-4. Ampliar el movimiento por familias solo tras comparar en móvil y escritorio la carga, el tamaño y la legibilidad frente al JPG compuesto. Ajustar latas y packs anchos antes de activarlos. Verificar teclado, movimiento reducido, bordes y que las etiquetas no tapen el envase. Para activar un fondo, poner una copia versionada en public/images/uploads y señalarla en cardBackground. Guardar siempre el fondo por separado.
-5. Mantener el prelanzamiento hasta que se autoricen ventas. Revisar el catálogo en local. En producción comprobar la portada de preparación, noindex, redirecciones y bloqueo de pedidos.
+## 37 fondos reutilizables
+
+| Presentación | Archivo sin envase | Revisión de la base |
+|---|---|---|
+| aceite-oliva-extra-virgen-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-premium.webp) | Conservada |
+| aceite-oliva-extra-virgen-tres-olivos-1l | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-tres.webp) | Conservada |
+| aceite-oliva-extra-virgen-bioselva-1l | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-bio.webp) | Conservada |
+| aceite-oliva-extra-virgen-pack-6 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-verde.webp) | Conservada |
+| aceite-oliva-virgen-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-virgen.webp) | Conservada |
+| aceite-oliva-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-cocina.webp) | Conservada |
+| aceite-oliva-1l | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-cocina.webp) | Conservada |
+| aceite-oliva-pack-6 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-viaje.webp) | Conservada |
+| aceite-ajonjoli-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-ajonjoli.webp) | Conservada |
+| aceite-coco-100ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Piloto de coco |
+| aceite-coco-200ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida |
+| aceite-coco-350ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida |
+| aceite-coco-bioselva-bolsa-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) | Piloto de coco |
+| aceite-coco-bioselva-frasco-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) | Reconstruida |
+| aceite-coco | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida |
+| aceite-palta | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-palta.webp) | Conservada |
+| aceite-sacha-inchi-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-sacha.webp) | Conservada |
+| aceite-oregano-60 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-oregano-60.webp) | Conservada |
+| aceite-ricino-30ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-ricino-30ml.webp) | Conservada |
+| aceite-rosa-mosqueta-30ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-rosa-mosqueta-30ml.webp) | Conservada |
+| agave-azul-360g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-agave-azul-360g.webp) | Reconstruida |
+| agave-azul-690g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-agave-azul-360g.webp) | Reconstruida |
+| agua-coco-330ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-agua-coco-330ml.webp) | Reconstruida |
+| algarrobina-280g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-algarrobina-280g.webp) | Conservada |
+| azucar-coco-500g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-azucar-coco-500g.webp) | Reconstruida |
+| bioactive-vegetal-coco-100 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-bioactive-vegetal-coco-100.webp) | Conservada |
+| citrato-potasio-magnesio-240 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-citrato-potasio-magnesio-240.webp) | Conservada |
+| crema-coco | [Fondo](../stores/omegasalud/public/images/uploads/fondo-crema-coco.webp) | Reconstruida |
+| crema-mani-410g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-crema-mani-410g.webp) | Reconstruida |
+| curcuma-polvo-200g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-curcuma-polvo-200g.webp) | Conservada |
+| filete-atun-aceite-oliva | [Fondo](../stores/omegasalud/public/images/uploads/fondo-filete-atun-aceite-oliva.webp) | Conservada |
+| miel-abeja-nutrimix-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-abeja-nutrimix-500ml.webp) | Conservada |
+| miel-abeja-olivos-500g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-abeja-olivos-500g.webp) | Reconstruida |
+| miel-oxapampa-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-oxapampa-1kg.webp) | Conservada |
+| sal-maras-finas-hierbas-250g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-maras-finas-hierbas-250g.webp) | Conservada |
+| sal-maras-molinillo-100g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-maras-molinillo-100g.webp) | Conservada |
+| sal-marina-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-marina-1kg.webp) | Conservada |
+| sal-rosada-himalaya-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-rosada-himalaya-1kg.webp) | Conservada |
+| sal-rosada-maras-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-rosada-maras-1kg.webp) | Conservada |
+| stevia-boliviana-liquida-100ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-stevia-boliviana-liquida-100ml.webp) | Conservada |
+| stevia-coronel-steviasa-30ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-stevia-coronel-steviasa-30ml.webp) | Conservada |
+| vinagre-balsamico-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-vinagre-balsamico-500ml.webp) | Reconstruida |
+| vinagre-manzana-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-vinagre-manzana-500ml.webp) | Conservada |
 
 ## Instrucciones de reconstrucción
 
 - Expert studio product restoration. Rephotograph this exact Olivos del Sur ACEITE DE COCO Orgánico 100 ml glass jar black cap with crisp clean fully intact edges, soft side lighting, detailed three dimensional realistic surfaces. Preserve exact artwork, proportions, colors, every Spanish word and volume and existing logos. No added marks. Isolate complete object on transparent background, including all white areas of packaging fully opaque, with 6% clear margin, no props or floor shadow.
 - Expert studio product restoration. Rephotograph this exact Bioselva Perú aceite de Coco 100% orgánico 250 ml white pouch with white spout on left with crisp clean fully intact edges, soft side lighting, detailed three dimensional realistic surfaces. Preserve exact artwork, proportions, colors, every Spanish word and volume and existing logos. No added marks. Isolate complete object on transparent background, including all white areas of packaging fully opaque, with 6% clear margin, no props or floor shadow.
 
-## 37 fondos reutilizables
-
-| Presentación | Archivo sin envase |
-|---|---|
-| aceite-oliva-extra-virgen-250ml | [Fondo](../stores/omegasalud/fondos/ol-premium.webp) |
-| aceite-oliva-extra-virgen-tres-olivos-1l | [Fondo](../stores/omegasalud/fondos/ol-tres.webp) |
-| aceite-oliva-extra-virgen-bioselva-1l | [Fondo](../stores/omegasalud/fondos/ol-bio.webp) |
-| aceite-oliva-extra-virgen-pack-6 | [Fondo](../stores/omegasalud/fondos/ol-verde.webp) |
-| aceite-oliva-virgen-500ml | [Fondo](../stores/omegasalud/fondos/ol-virgen.webp) |
-| aceite-oliva-500ml | [Fondo](../stores/omegasalud/fondos/ol-cocina.webp) |
-| aceite-oliva-1l | [Fondo](../stores/omegasalud/fondos/ol-cocina.webp) |
-| aceite-oliva-pack-6 | [Fondo](../stores/omegasalud/fondos/ol-viaje.webp) |
-| aceite-ajonjoli-500ml | [Fondo](../stores/omegasalud/fondos/oils-ajonjoli.webp) |
-| aceite-coco-100ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) |
-| aceite-coco-200ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) |
-| aceite-coco-350ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) |
-| aceite-coco-bioselva-bolsa-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) |
-| aceite-coco-bioselva-frasco-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) |
-| aceite-coco | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) |
-| aceite-palta | [Fondo](../stores/omegasalud/fondos/oils-palta.webp) |
-| aceite-sacha-inchi-250ml | [Fondo](../stores/omegasalud/fondos/oils-sacha.webp) |
-| aceite-oregano-60 | [Fondo](../stores/omegasalud/fondos/aceite-oregano-60.webp) |
-| aceite-ricino-30ml | [Fondo](../stores/omegasalud/fondos/aceite-ricino-30ml.webp) |
-| aceite-rosa-mosqueta-30ml | [Fondo](../stores/omegasalud/fondos/aceite-rosa-mosqueta-30ml.webp) |
-| agave-azul-360g | [Fondo](../stores/omegasalud/fondos/agave-azul-360g.webp) |
-| agave-azul-690g | [Fondo](../stores/omegasalud/fondos/agave-azul-360g.webp) |
-| agua-coco-330ml | [Fondo](../stores/omegasalud/fondos/agua-coco-330ml.webp) |
-| algarrobina-280g | [Fondo](../stores/omegasalud/fondos/algarrobina-280g.webp) |
-| azucar-coco-500g | [Fondo](../stores/omegasalud/fondos/azucar-coco-500g.webp) |
-| bioactive-vegetal-coco-100 | [Fondo](../stores/omegasalud/fondos/bioactive-vegetal-coco-100.webp) |
-| citrato-potasio-magnesio-240 | [Fondo](../stores/omegasalud/fondos/citrato-potasio-magnesio-240.webp) |
-| crema-coco | [Fondo](../stores/omegasalud/fondos/crema-coco.webp) |
-| crema-mani-410g | [Fondo](../stores/omegasalud/fondos/crema-mani-410g.webp) |
-| curcuma-polvo-200g | [Fondo](../stores/omegasalud/fondos/curcuma-polvo-200g.webp) |
-| filete-atun-aceite-oliva | [Fondo](../stores/omegasalud/fondos/filete-atun-aceite-oliva.webp) |
-| miel-abeja-nutrimix-500ml | [Fondo](../stores/omegasalud/fondos/miel-abeja-nutrimix-500ml.webp) |
-| miel-abeja-olivos-500g | [Fondo](../stores/omegasalud/fondos/miel-abeja-olivos-500g.webp) |
-| miel-oxapampa-1kg | [Fondo](../stores/omegasalud/fondos/miel-oxapampa-1kg.webp) |
-| sal-maras-finas-hierbas-250g | [Fondo](../stores/omegasalud/fondos/sal-maras-finas-hierbas-250g.webp) |
-| sal-maras-molinillo-100g | [Fondo](../stores/omegasalud/fondos/sal-maras-molinillo-100g.webp) |
-| sal-marina-1kg | [Fondo](../stores/omegasalud/fondos/sal-marina-1kg.webp) |
-| sal-rosada-himalaya-1kg | [Fondo](../stores/omegasalud/fondos/sal-rosada-himalaya-1kg.webp) |
-| sal-rosada-maras-1kg | [Fondo](../stores/omegasalud/fondos/sal-rosada-maras-1kg.webp) |
-| stevia-boliviana-liquida-100ml | [Fondo](../stores/omegasalud/fondos/stevia-boliviana-liquida-100ml.webp) |
-| stevia-coronel-steviasa-30ml | [Fondo](../stores/omegasalud/fondos/stevia-coronel-steviasa-30ml.webp) |
-| vinagre-balsamico-500ml | [Fondo](../stores/omegasalud/fondos/vinagre-balsamico-500ml.webp) |
-| vinagre-manzana-500ml | [Fondo](../stores/omegasalud/fondos/vinagre-manzana-500ml.webp) |
+- **aceite-coco-200ml** · Precise studio product restoration of this exact squat glass jar black cap Olivos del Sur ACEITE DE COCO Orgánico 200 ml. Replicate reference down to printed lettering, logos, legal marks and graphics unchanged. Keep the exact shape, aspect ratio, material and label position. Repair ragged silhouette, remove background fringe. Clean realistic professional frontal ecommerce product photograph, fine sharp details, natural soft side light, smooth intact contours, clear contrast. No new text, no additions, no shadows outside product. Show whole single package isolated centered with 6% safe margins on genuinely transparent background. White objects fully opaque.
+- **aceite-coco-350ml** · Precise studio product restoration of this exact taller glass jar black cap Olivos del Sur ACEITE DE COCO Orgánico 350 ml. Replicate reference down to printed lettering, logos, legal marks and graphics unchanged. Keep the exact shape, aspect ratio, material and label position. Repair ragged silhouette, remove background fringe. Clean realistic professional frontal ecommerce product photograph, fine sharp details, natural soft side light, smooth intact contours, clear contrast. No new text, no additions, no shadows outside product. Show whole single package isolated centered with 6% safe margins on genuinely transparent background. White objects fully opaque.
+- **aceite-coco-bioselva-frasco-250ml** · Precise studio product restoration of this exact Bioselva Best Organic Coconut Oil from the Amazon Aceite de CoCo 100% orgánico 250 ml, pink label gold lid. Replicate reference down to printed lettering, logos, legal marks and graphics unchanged. Keep the exact shape, aspect ratio, material and label position. Repair ragged silhouette, remove background fringe. Clean realistic professional frontal ecommerce product photograph, fine sharp details, natural soft side light, smooth intact contours, clear contrast. No new text, no additions, no shadows outside product. Show whole single package isolated centered with 6% safe margins on genuinely transparent background. White objects fully opaque.
+- **aceite-coco** · Precise studio product restoration of this exact large textured glass honeycomb jar Olivos del Sur ACEITE DE COCO Orgánico 850 ml metallic gold lid. Replicate reference down to printed lettering, logos, legal marks and graphics unchanged. Keep the exact shape, aspect ratio, material and label position. Repair ragged silhouette, remove background fringe. Clean realistic professional frontal ecommerce product photograph, fine sharp details, natural soft side light, smooth intact contours, clear contrast. No new text, no additions, no shadows outside product. Show whole single package isolated centered with 6% safe margins on genuinely transparent background. White objects fully opaque.
+- **agave-azul-360g** · Accurate photographic restoration of this exact Olivos del Sur Jarabe de AGAVE AZUL PREMIUM ORGÁNICO 360 g, squat translucent bottle standing upside down on white cap. Keep original package proportions and precise label artwork. Preserve every letter, marks, seals, Spanish spelling and volume as in reference. Remove uneven cutout edges and white fringe. Clean realistic professional front studio product photo. Retain exact color, give surfaces subtle side highlights and texture. Whole single item with clear margins on transparent background, white packaging opaque. No props, floor, added text, logos or shadow.
+- **agave-azul-690g** · Accurate photographic restoration of this exact Olivos del Sur Jarabe de AGAVE AZUL PREMIUM ORGÁNICO 690 g, tall slim translucent bottle standing upside down on white cap. Keep original package proportions and precise label artwork. Preserve every letter, marks, seals, Spanish spelling and volume as in reference. Remove uneven cutout edges and white fringe. Clean realistic professional front studio product photo. Retain exact color, give surfaces subtle side highlights and texture. Whole single item with clear margins on transparent background, white packaging opaque. No props, floor, added text, logos or shadow.
+- **agua-coco-330ml** · Accurate photographic restoration of this exact Thai Coco 100% COCONUT Water 330 ml teal carton white screw cap, restore intact folds and sides. Keep original package proportions and precise label artwork. Preserve every letter, marks, seals, Spanish spelling and volume as in reference. Remove uneven cutout edges and white fringe. Clean realistic professional front studio product photo. Retain exact color, give surfaces subtle side highlights and texture. Whole single item with clear margins on transparent background, white packaging opaque. No props, floor, added text, logos or shadow.
+- **azucar-coco-500g** · Accurate photographic restoration of this exact Bioselva AZÚCAR DE COCO 500 gr with a detailed hummingbird on teal pouch, all printed graphics including icons exactly as original. Keep original package proportions and precise label artwork. Preserve every letter, marks, seals, Spanish spelling and volume as in reference. Remove uneven cutout edges and white fringe. Clean realistic professional front studio product photo. Retain exact color, give surfaces subtle side highlights and texture. Whole single item with clear margins on transparent background, white packaging opaque. No props, floor, added text, logos or shadow.
+- **crema-coco** · Precise studio product restoration of this exact Olivos del Sur CREMA DE COCO 285 g, black lid. Replicate reference down to printed lettering, logos, legal marks and graphics unchanged. Keep the exact shape, aspect ratio, material and label position. Repair ragged silhouette, remove background fringe. Clean realistic professional frontal ecommerce product photograph, fine sharp details, natural soft side light, smooth intact contours, clear contrast. No new text, no additions, no shadows outside product. Show whole single package isolated centered with 6% safe margins on genuinely transparent background. White objects fully opaque.
+- **crema-mani-410g** · Precise studio product restoration of this exact fundelina Crema de maní 410 g. Preserve black ALTO EN GRASAS SATURADAS octagon, exactly as shown.. Replicate reference down to printed lettering, logos, legal marks and graphics unchanged. Keep the exact shape, aspect ratio, material and label position. Repair ragged silhouette, remove background fringe. Clean realistic professional frontal ecommerce product photograph, fine sharp details, natural soft side light, smooth intact contours, clear contrast. No new text, no additions, no shadows outside product. Show whole single package isolated centered with 6% safe margins on genuinely transparent background. White objects fully opaque.
+- **miel-abeja-olivos-500g** · Accurate photographic restoration of this exact Olivos del Sur Miel de abeja 100% NATURAL 500 g green cap on PET bottle. Keep original package proportions and precise label artwork. Preserve every letter, marks, seals, Spanish spelling and volume as in reference. Remove uneven cutout edges and white fringe. Clean realistic professional front studio product photo. Retain exact color, give surfaces subtle side highlights and texture. Whole single item with clear margins on transparent background, white packaging opaque. No props, floor, added text, logos or shadow.
+- **vinagre-balsamico-500ml** · Accurate photographic restoration of this exact Olivos del Sur VINAGRE BALSÁMICO 500 ml black cap, straight dark glass bottle. Keep original package proportions and precise label artwork. Preserve every letter, marks, seals, Spanish spelling and volume as in reference. Remove uneven cutout edges and white fringe. Clean realistic professional front studio product photo. Retain exact color, give surfaces subtle side highlights and texture. Whole single item with clear margins on transparent background, white packaging opaque. No props, floor, added text, logos or shadow.

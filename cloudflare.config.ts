@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => ({
   worker: {
     name: store.workerName,
     domains: store.domains,
-    workersDev: true, // URL de la API de administración
+    workersDev: true, // URL de la API de administración; sus páginas redirigen al dominio
     previewUrls: false,
     // En desarrollo Vite debe servir sus propios módulos y estilos.
     assets: { runWorkerFirst: store.prelaunch === true && mode !== 'development' },
@@ -24,6 +24,8 @@ export default defineConfig(({ mode }) => ({
     entrypoint,
     env: {
       PRELAUNCH: bindings.text(store.prelaunch ? '1' : '0'),
+      // Dominio principal: cualquier otro host (workers.dev, www) redirige sus páginas aquí.
+      CANONICAL_HOST: bindings.text(store.domains?.[0] ?? ''),
       STORE_DB: bindings.d1(store.d1),
       ...Object.fromEntries(Object.entries(store.vars ?? {}).map(([k, v]) => [k, bindings.text(v)])),
       // Secretos: se cargan con `cf deploy --secrets-file` o .dev.vars en local.

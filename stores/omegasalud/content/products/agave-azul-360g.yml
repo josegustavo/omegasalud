@@ -7,19 +7,20 @@ ean: "7750262002818"
 price: 19.5
 order: 20
 productImages:
+  cardBackground: /images/uploads/fondo-agave-azul-360g.webp
   main:
-    src: /images/uploads/agave-azul-360g-principal.png
+    src: /images/uploads/agave-azul-360g-producto-mxltnasx.png
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 360 g - Vista frontal
     title: Jarabe de Agave Azul Orgánico Olivos del Sur 360 g
   card:
-    src: /images/uploads/agave-azul-360g-tarjeta-mxldlaja.jpg
+    src: /images/uploads/agave-azul-360g-tarjeta-mxltnbh2.jpg
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 360 g
   gallery:
     - src: /images/uploads/agave-panqueques.jpg
       alt: Jarabe de agave sobre panqueques con fresas y plátano
       kind: uso
   social:
-    src: /images/uploads/agave-azul-360g-social-mxldlaja.jpg
+    src: /images/uploads/agave-azul-360g-social-mxltnbh2.jpg
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 360 g
 categories:
   - endulzantes

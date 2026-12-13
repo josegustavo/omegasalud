@@ -8,19 +8,20 @@ ean: "7750478400019"
 price: 24.5
 order: 11
 productImages:
+  cardBackground: /images/uploads/fondo-oils-bioselva.webp
   main:
-    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-principal.png
+    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-producto-mxltn8tr.png
     alt: Aceite de Coco Orgánico Bioselva 250 ml vidrio - Vista frontal
     title: Aceite de Coco Orgánico Bioselva 250 ml vidrio
   card:
-    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-tarjeta-mxld4nbm.jpg
+    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-tarjeta-mxltn9g2.jpg
     alt: Aceite de coco Bioselva entre cintas de pulpa de coco en 250 ml vidrio
   gallery:
     - src: /images/uploads/coco-uso.jpg
       alt: Plátanos dorándose en una sartén con aceite de coco
       kind: uso
   social:
-    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-social-mxld4nbm.jpg
+    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-social-mxltn9g2.jpg
     alt: Aceite de Coco Orgánico Bioselva 250 ml vidrio
 categories:
   - aceites

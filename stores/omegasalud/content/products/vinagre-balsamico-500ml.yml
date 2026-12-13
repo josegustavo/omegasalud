@@ -7,19 +7,20 @@ ean: "7750262003549"
 price: 14.5
 order: 56
 productImages:
+  cardBackground: /images/uploads/fondo-vinagre-balsamico-500ml.webp
   main:
-    src: /images/uploads/vinagre-balsamico-500ml-principal.png
+    src: /images/uploads/vinagre-balsamico-500ml-producto-mxltni40.png
     alt: Vinagre Balsámico Olivos del Sur 500 ml - Vista frontal
     title: Vinagre Balsámico Olivos del Sur 500 ml
   card:
-    src: /images/uploads/vinagre-balsamico-500ml-tarjeta-mxldlljc.jpg
+    src: /images/uploads/vinagre-balsamico-500ml-tarjeta-mxltnicy.jpg
     alt: Vinagre Balsámico Olivos del Sur 500 ml
   gallery:
     - src: /images/uploads/balsamico-verduras.jpg
       alt: Verduras asadas con un hilo de vinagre balsámico
       kind: uso
   social:
-    src: /images/uploads/vinagre-balsamico-500ml-social-mxldlljc.jpg
+    src: /images/uploads/vinagre-balsamico-500ml-social-mxltnicy.jpg
     alt: Vinagre Balsámico Olivos del Sur 500 ml
 categories:
   - vinagres

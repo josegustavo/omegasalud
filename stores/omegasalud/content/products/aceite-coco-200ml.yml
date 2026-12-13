@@ -7,19 +7,20 @@ ean: "7750262001491"
 price: 21.9
 order: 10
 productImages:
+  cardBackground: /images/uploads/fondo-oils-coco.webp
   main:
-    src: /images/uploads/aceite-coco-200ml-principal.png
+    src: /images/uploads/aceite-coco-200ml-producto-mxltn6vp.png
     alt: Aceite de Coco Orgánico Olivos del Sur 200 ml - Vista frontal
     title: Aceite de Coco Orgánico Olivos del Sur 200 ml
   card:
-    src: /images/uploads/aceite-coco-200ml-tarjeta-mxlab5bs.jpg
+    src: /images/uploads/aceite-coco-200ml-tarjeta-mxltn7gj.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
   gallery:
     - src: /images/uploads/coco-uso.jpg
       alt: Plátano maduro frito en aceite de coco
       kind: uso
   social:
-    src: /images/uploads/aceite-coco-200ml-social-mxld4m8w.jpg
+    src: /images/uploads/aceite-coco-200ml-social-mxltn7gj.jpg
     alt: Aceite de Coco Orgánico Olivos del Sur 200 ml
 categories:
   - aceites

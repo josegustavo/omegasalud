@@ -5,19 +5,20 @@ ean: "8850227034133"
 price: 6.5
 order: 35
 productImages:
+  cardBackground: /images/uploads/fondo-agua-coco-330ml.webp
   main:
-    src: /images/uploads/agua-coco-330ml-principal.png
+    src: /images/uploads/agua-coco-330ml-producto-mxltncn7.png
     alt: Agua de Coco 100% Thai Coco Envase 330 ml - Vista frontal
     title: Agua de Coco 100% Thai Coco Envase 330 ml
   card:
-    src: /images/uploads/agua-coco-330ml-tarjeta-mxldlb2j.jpg
+    src: /images/uploads/agua-coco-330ml-tarjeta-mxltnd7h.jpg
     alt: Agua de Coco 100% Thai Coco Envase 330 ml
   gallery:
     - src: /images/uploads/agua-coco-hielo.jpg
       alt: Vaso de agua de coco con hielo junto a un coco abierto
       kind: uso
   social:
-    src: /images/uploads/agua-coco-330ml-social-mxldlb2j.jpg
+    src: /images/uploads/agua-coco-330ml-social-mxltnd7h.jpg
     alt: Agua de Coco 100% Thai Coco Envase 330 ml
 categories:
   - bebidas

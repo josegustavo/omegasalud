@@ -6,11 +6,19 @@ import { handle } from '@astrojs/cloudflare/handler';
 
 const worker: ExportedHandler<Env> = {
   async fetch(request, env, ctx) {
-    const { PRELAUNCH, ASSETS } = env as Env & { PRELAUNCH: string; ASSETS: Fetcher };
-    if (PRELAUNCH === '0' || import.meta.env.DEV) return handle(request, env, ctx);
+    const { PRELAUNCH, ASSETS, CANONICAL_HOST } = env as Env & { PRELAUNCH: string; ASSETS: Fetcher; CANONICAL_HOST?: string };
+    if (import.meta.env.DEV) return handle(request, env, ctx);
+    const url = new URL(request.url);
+
+    // Otras direcciones (workers.dev, www) llevan las páginas al dominio. Las API siguen
+    // respondiendo en cualquier host: la administración usa workers.dev.
+    if (CANONICAL_HOST && url.hostname !== CANONICAL_HOST && !url.pathname.startsWith('/api/')
+      && ['GET', 'HEAD'].includes(request.method)) {
+      return Response.redirect(new URL(url.pathname + url.search, `https://${CANONICAL_HOST}`), 308);
+    }
+    if (PRELAUNCH === '0') return handle(request, env, ctx);
 
     // Los HTML del catálogo también son assets. El Worker debe interceptarlos antes de servirlos.
-    const url = new URL(request.url);
     if (url.pathname.startsWith('/api/admin/')) return handle(request, env, ctx);
     if (url.pathname.startsWith('/api/') || !['GET', 'HEAD'].includes(request.method)) {
       return Response.json({ error: 'La tienda aún no recibe pedidos.' }, {

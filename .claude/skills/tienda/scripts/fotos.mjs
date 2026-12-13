@@ -13,7 +13,8 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -124,6 +125,15 @@ async function normalizar(a) {
 async function escena([id, fondo]) {
   const f = fotosDe(id);
   if (!f) throw new Error(`sin PNG principal: ${id}`);
+  // Conserva el fondo para el listado. Al reutilizarlo no se vuelve a comprimir.
+  const uploads = resolve(store, 'public/images/uploads');
+  let nombre = basename(fondo);
+  if (dirname(resolve(fondo)) !== uploads || !/^fondo-[\w-]+\.webp$/.test(nombre)) {
+    const capa = await sharp(fondo).resize(1200, 1200, { position: 'bottom' }).webp({ quality: 93 }).toBuffer();
+    nombre = 'fondo-' + createHash('sha256').update(capa).digest('hex').slice(0, 16) + '.webp';
+    writeFileSync(join(uploads, nombre), capa);
+  }
+  const fondoWeb = '/images/uploads/' + nombre;
   const recorte = await sharp(readFileSync(f.main)).trim({ threshold: 8 }).toBuffer();
   // Las latas anchas necesitan más espacio horizontal para que se lea la etiqueta.
   const tam = await sharp(recorte).metadata();
@@ -146,6 +156,7 @@ async function escena([id, fondo]) {
   const yml = `${store}/content/products/${id}.yml`;
   let y = readFileSync(yml, 'utf8');
   const antes = [...y.matchAll(/^  (?:card|social):\n    src: (\S+)/gm)].map((m) => m[1]);
+  y = y.replace(/^  cardBackground: .*\n/m, '').replace(/^  main:$/m, '  cardBackground: ' + fondoWeb + '\n  main:');
   y = y.replace(/^(  card:\n    src: )\S+/m, `$1${tarjeta}`).replace(/^(  social:\n    src: )\S+/m, `$1${social}`);
   if (!/^  card:/m.test(y)) y = y.replace(/^(  main:\n(?:    .*\n)+)/m, `$1  card:\n    src: ${tarjeta}\n    alt: ${id}\n`);
   writeFileSync(yml, y);

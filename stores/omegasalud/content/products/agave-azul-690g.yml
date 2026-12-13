@@ -6,19 +6,20 @@ variantName: 690 g
 price: 34.5
 order: 20
 productImages:
+  cardBackground: /images/uploads/fondo-agave-azul-360g.webp
   main:
-    src: /images/uploads/agave-azul-690g-principal.png
+    src: /images/uploads/agave-azul-690g-producto-mxltnbul.png
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g - Vista frontal
     title: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g
   card:
-    src: /images/uploads/agave-azul-690g-tarjeta-mxldlat4.jpg
+    src: /images/uploads/agave-azul-690g-tarjeta-mxltnc9j.jpg
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g
   gallery:
     - src: /images/uploads/agave-panqueques.jpg
       alt: Jarabe de agave sobre panqueques con fresas y plátano
       kind: uso
   social:
-    src: /images/uploads/agave-azul-690g-social-mxldlat4.jpg
+    src: /images/uploads/agave-azul-690g-social-mxltnc9j.jpg
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g
 categories:
   - endulzantes

@@ -6,19 +6,20 @@ variantName: 350 ml
 price: 32.5
 order: 10
 productImages:
+  cardBackground: /images/uploads/fondo-oils-coco.webp
   main:
-    src: /images/uploads/aceite-coco-350ml-principal.png
+    src: /images/uploads/aceite-coco-350ml-producto-mxltn7xs.png
     alt: Aceite de Coco Orgánico Olivos del Sur 350 ml - Vista frontal
     title: Aceite de Coco Orgánico Olivos del Sur 350 ml
   card:
-    src: /images/uploads/aceite-coco-350ml-tarjeta-mxlab5o7.jpg
+    src: /images/uploads/aceite-coco-350ml-tarjeta-mxltn8d8.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
   gallery:
     - src: /images/uploads/coco-uso.jpg
       alt: Plátano maduro frito en aceite de coco
       kind: uso
   social:
-    src: /images/uploads/aceite-coco-350ml-social-mxld4mpn.jpg
+    src: /images/uploads/aceite-coco-350ml-social-mxltn8d8.jpg
     alt: Aceite de Coco Orgánico Olivos del Sur 350 ml
 categories:
   - aceites

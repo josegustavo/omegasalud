@@ -6,19 +6,20 @@ variantName: 850 ml
 price: 71.5
 order: 10
 productImages:
+  cardBackground: /images/uploads/fondo-oils-coco.webp
   main:
-    src: /images/uploads/aceite-coco.png
+    src: /images/uploads/aceite-coco-producto-mxltn9vw.png
     alt: Aceite de Coco Orgánico Olivos del Sur 850 ml - Vista frontal
     title: Aceite de Coco Orgánico Olivos del Sur 850 ml
   card:
-    src: /images/uploads/aceite-coco-tarjeta-mxlab612.jpg
+    src: /images/uploads/aceite-coco-tarjeta-mxltnac5.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
   gallery:
     - src: /images/uploads/coco-uso.jpg
       alt: Plátano maduro frito en aceite de coco
       kind: uso
   social:
-    src: /images/uploads/aceite-coco-social-mxld4no9.jpg
+    src: /images/uploads/aceite-coco-social-mxltnac5.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
 categories:
   - aceites

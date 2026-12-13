@@ -6,19 +6,20 @@ container: bolsa
 price: 28
 order: 21
 productImages:
+  cardBackground: /images/uploads/fondo-azucar-coco-500g.webp
   main:
-    src: /images/uploads/azucar-coco-500g-principal.png
+    src: /images/uploads/azucar-coco-500g-producto-mxltndow.png
     alt: Azúcar de Coco Orgánica Bioselva 500 g - Vista frontal
     title: Azúcar de Coco Orgánica Bioselva 500 g
   card:
-    src: /images/uploads/azucar-coco-500g-tarjeta-mxldlbn6.jpg
+    src: /images/uploads/azucar-coco-500g-tarjeta-mxltneb9.jpg
     alt: Azúcar de Coco Orgánica Bioselva 500 g
   gallery:
     - src: /images/uploads/azucar-coco-avena.jpg
       alt: Azúcar de coco sobre avena con manzana y canela
       kind: uso
   social:
-    src: /images/uploads/azucar-coco-500g-social-mxldlbn6.jpg
+    src: /images/uploads/azucar-coco-500g-social-mxltneb9.jpg
     alt: Azúcar de Coco Orgánica Bioselva 500 g
 categories:
   - endulzantes

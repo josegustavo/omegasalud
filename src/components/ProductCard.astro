@@ -99,12 +99,12 @@ const getTagStyle = (tag: string) => {
             />
         )}
         
-        <!-- Tags - Bottom Left of Image -->
+        <!-- La parte superior queda libre incluso al ampliar el envase. -->
         {tags.length > 0 && (
-            <div class="absolute bottom-2 left-0 flex flex-col gap-1.5 items-start">
+            <div class="absolute top-2 left-0 right-0 flex flex-wrap gap-1 items-start pointer-events-none">
                 {tags.map((tag) => (
                     <div
-                        class={`bg-linear-to-r ${getTagStyle(tag)} text-white font-bold text-xs py-1 px-3 rounded-r-xl shadow-md flex items-center gap-1`}
+                        class={`bg-linear-to-r ${getTagStyle(tag)} text-white font-bold text-[10px] py-1 px-2 rounded-full first:rounded-l-none shadow-md flex items-center gap-1`}
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

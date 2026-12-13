@@ -4,19 +4,20 @@ presentation: Frasco de vidrio 410 g
 price: 16.5
 order: 32
 productImages:
+  cardBackground: /images/uploads/fondo-crema-mani-410g.webp
   main:
-    src: /images/uploads/crema-mani-410g-principal.png
+    src: /images/uploads/crema-mani-410g-producto-mxltnfwb.png
     alt: Crema de Maní Fundelina Frasco de vidrio 410 g - Vista frontal
     title: Crema de Maní Fundelina Frasco de vidrio 410 g
   card:
-    src: /images/uploads/crema-mani-410g-tarjeta-mxldlct3.jpg
+    src: /images/uploads/crema-mani-410g-tarjeta-mxltngq4.jpg
     alt: Crema de Maní Fundelina Frasco de vidrio 410 g
   gallery:
     - src: /images/uploads/mani-pan.jpg
       alt: Pan francés con crema de maní y rodajas de plátano
       kind: uso
   social:
-    src: /images/uploads/crema-mani-410g-social-mxldlct3.jpg
+    src: /images/uploads/crema-mani-410g-social-mxltngq4.jpg
     alt: Crema de Maní Fundelina Frasco de vidrio 410 g
 categories:
   - untables

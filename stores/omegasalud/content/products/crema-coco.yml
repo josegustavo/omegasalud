@@ -5,19 +5,20 @@ ean: "7750262002641"
 price: 12.9
 order: 30
 productImages:
+  cardBackground: /images/uploads/fondo-crema-coco.webp
   main:
-    src: /images/uploads/crema-coco-principal.png
+    src: /images/uploads/crema-coco-producto-mxltnes7.png
     alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g - Vista frontal
     title: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
   card:
-    src: /images/uploads/crema-coco-tarjeta-mxldlchr.jpg
+    src: /images/uploads/crema-coco-tarjeta-mxltnfer.jpg
     alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
   gallery:
     - src: /images/uploads/crema-coco-batido.jpg
       alt: Batido de piña con crema de coco
       kind: uso
   social:
-    src: /images/uploads/crema-coco-social-mxldlchr.jpg
+    src: /images/uploads/crema-coco-social-mxltnfer.jpg
     alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
 categories:
   - untables

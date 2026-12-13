@@ -6,19 +6,20 @@ container: plástico
 price: 19.9
 order: 19
 productImages:
+  cardBackground: /images/uploads/fondo-miel-abeja-olivos-500g.webp
   main:
-    src: /images/uploads/miel-abeja-olivos-500g-principal.png
+    src: /images/uploads/miel-abeja-olivos-500g-producto-mxltnh6m.png
     alt: Miel de Abeja Olivos del Sur 500 g - Vista frontal
     title: Miel de Abeja Olivos del Sur 500 g
   card:
-    src: /images/uploads/miel-abeja-olivos-500g-tarjeta-mxldlftk.jpg
+    src: /images/uploads/miel-abeja-olivos-500g-tarjeta-mxltnhrj.jpg
     alt: Miel de Abeja Olivos del Sur 500 g
   gallery:
     - src: /images/uploads/miel-uso.jpg
       alt: Té con limón endulzado con miel y pan francés
       kind: uso
   social:
-    src: /images/uploads/miel-abeja-olivos-500g-social-mxldlftk.jpg
+    src: /images/uploads/miel-abeja-olivos-500g-social-mxltnhrj.jpg
     alt: Miel de Abeja Olivos del Sur 500 g
 categories:
   - miel

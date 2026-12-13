@@ -1,12 +1,12 @@
 # Estrategia de imágenes de producto
 
-Actualizado: 2026-12-12. Vale para todas las tiendas; cada tienda elige sus colores e ideas.
+Actualizado: 2026-12-13. Vale para todas las tiendas; cada tienda elige sus colores e ideas.
 
 ## Qué foto va en cada lugar
 
 | Lugar | Foto | Campo del YAML | Para qué |
 |---|---|---|---|
-| Tarjeta en listados, inicio, categorías, relacionados | **Escena**: el producto real con su materia prima en una idea llamativa | `productImages.card` | Que se detenga el dedo al bajar por la lista |
+| Tarjeta en listados, inicio, categorías, relacionados | **Escena**: el producto real con su materia prima en una idea llamativa | `main` sobre `cardBackground`, con `card` como alternativa | Que se detenga el dedo al bajar por la lista |
 | Carrito, landing (repisa), pedidos | **Producto solo**, fondo transparente | `productImages.main` | Reconocerlo al instante |
 | Ficha del producto, 1.ª | Producto solo | `main` | Ver la etiqueta y el envase reales |
 | Ficha, 2.ª | **Uso**: cómo se usa en una casa de Lima | `gallery` con `kind: uso` | Imaginarlo en su cocina |
@@ -62,7 +62,7 @@ Se llena al crear cada producto. Formato: `id o variantId | color | idea`.
 2. ChatGPT (Codex, herramienta image_gen) genera escena, uso y origen con las instrucciones de
    `.claude/skills/tienda/IMAGENES-PROMPTS.md`. Una llamada por imagen.
 3. `node .claude/skills/tienda/scripts/fotos.mjs escena <id> <escena.png>` pega el producto real con su sombra y crea
-   `<id>-tarjeta.jpg` y `<id>-social.jpg`.
+   versiones de tarjeta y redes. Guarda también el fondo independiente en WebP y actualiza `cardBackground`.
 4. Uso y origen se guardan como `<id o grupo>-uso.jpg` y `-origen.jpg` en `public/images/uploads/`.
 5. Revisar todo junto con `fotos.mjs comparar` antes de publicar.
 
