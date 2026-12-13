@@ -6,6 +6,7 @@ import type { DB } from './db';
 import type { CreatedOrder } from './orders';
 import { salesSummary, listOrders } from './orders';
 import { computeAvailability, getStockRows } from './inventory';
+import { getLocation, locationMessage } from './location';
 import { fillTemplate, sendWhatsapp, type WhatsappEnv } from './whatsapp';
 
 const intl = (store: StoreConfig, national: string) => `${store.commerce.dialCode}${national.replace(/\D/g, '')}`;
@@ -22,6 +23,12 @@ export function customerMessage(store: StoreConfig, name: string, order: Created
 
 export async function notifyCustomer(env: WhatsappEnv, store: StoreConfig, phone: string, name: string, order: CreatedOrder) {
   return sendWhatsapp(env, intl(store, phone), customerMessage(store, name, order));
+}
+
+/** Segundo mensaje: pide la ubicación de entrega o confirma la última que mandó. */
+export async function askDeliveryLocation(env: WhatsappEnv, store: StoreConfig, db: DB, phone: string, name: string) {
+  const r = await sendWhatsapp(env, intl(store, phone), locationMessage(store, name, await getLocation(db, phone)));
+  if (!r.ok) console.error('[notify] no se pudo pedir la ubicación:', r.reason);
 }
 
 async function toOwner(env: WhatsappEnv, store: StoreConfig, text: string) {

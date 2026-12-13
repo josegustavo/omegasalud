@@ -13,6 +13,7 @@ Corre en **Cloudflare Workers** (plan gratuito) con **D1** como base de datos. C
 | Pedidos | `src/pages/api/order.ts` → `src/server/orders.ts` | El servidor calcula precios y total; stock y pedido en una transacción. |
 | Stock | `src/server/inventory.ts` | Solo controla los productos con entradas; packs descuentan componentes. |
 | WhatsApp | `src/server/whatsapp.ts`, `notify.ts` | Evolution API en el VPS. Cliente, dueño, stock bajo y resumen diario. |
+| Ubicación de entrega | `src/server/location.ts`, `src/pages/api/whatsapp.ts` | La pide por WhatsApp y la recuerda. Ver [docs/WHATSAPP.md](docs/WHATSAPP.md). |
 | Administración | `src/pages/api/admin/` + `npm run admin` | Token `ADMIN_TOKEN`. |
 | Tareas programadas | `src/worker.ts` (cron cada hora) | Cancela pendientes vencidos, resumen diario. |
 | Base de datos | `migrations/` | D1 (SQLite). |

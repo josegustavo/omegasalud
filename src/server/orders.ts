@@ -353,7 +353,7 @@ export async function salesSummary(db: DB, days: number, now = new Date()) {
   const since = new Date(now.getTime() - days * 86_400_000).toISOString();
   const totals = await db
     .prepare(
-      `SELECT count(*) AS orders, coalesce(sum(total_cents), 0) AS total_cents,
+      `SELECT count(*) AS orders, coalesce(sum(CASE WHEN status != 'cancelled' THEN total_cents END), 0) AS total_cents,
               sum(status = 'pending') AS pending, sum(status = 'confirmed') AS confirmed,
               sum(status = 'delivered') AS delivered, sum(status = 'cancelled') AS cancelled
        FROM orders WHERE created_at >= ?`,

@@ -6,7 +6,7 @@ import { normalizeMobile } from '../../lib/phone';
 import { json } from '../../server/http';
 import { background, productMap, storeEnv } from '../../server/context';
 import { OrderError, cancelOrderById, checkRateLimit, createOrder, setNotificationStatus } from '../../server/orders';
-import { notifyCustomer, notifyLowStock, notifyOwnerNewOrder } from '../../server/notify';
+import { askDeliveryLocation, notifyCustomer, notifyLowStock, notifyOwnerNewOrder } from '../../server/notify';
 
 const STATUS: Record<OrderError['code'], number> = {
   INVALID_INPUT: 400, UNKNOWN_PRODUCT: 409, OUT_OF_STOCK: 409, RATE_LIMIT_EXCEEDED: 429, NOT_FOUND: 404, INVALID_TRANSITION: 409,
@@ -54,6 +54,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     await setNotificationStatus(db, order.id, sent.ok ? 'sent' : 'failed');
 
     background(locals, (async () => {
+      if (sent.ok) await askDeliveryLocation(storeEnv, store, db, phone, body.name);
       await notifyOwnerNewOrder(storeEnv, store, order, { name: body.name, phone }, sent.ok ? 'enviado' : 'FALLÓ');
       await notifyLowStock(storeEnv, store, db, products, order.touchedProducts);
     })());

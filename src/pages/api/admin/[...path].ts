@@ -7,7 +7,7 @@ import type { APIRoute } from 'astro';
 export const prerender = false;
 
 import { store } from '../../../lib/store';
-import { isAdmin, json } from '../../../server/http';
+import { hasToken, json } from '../../../server/http';
 import { productMap, storeEnv } from '../../../server/context';
 import {
   InventoryError, computeAvailability, getMovements, getStockRows, recordMovement, setLowThreshold, stopTracking,
@@ -21,7 +21,7 @@ import { notifyLowStock, sendDailySummary } from '../../../server/notify';
 const MOVEMENTS = ['entrada', 'merma', 'devolucion', 'ajuste'] as const;
 
 const handler: APIRoute = async ({ request, params, url }) => {
-  if (!isAdmin(request, storeEnv.ADMIN_TOKEN)) return json({ error: 'No autorizado' }, 401);
+  if (!hasToken(request, storeEnv.ADMIN_TOKEN)) return json({ error: 'No autorizado' }, 401);
 
   const db = storeEnv.STORE_DB;
   const parts = (params.path ?? '').split('/').filter(Boolean);

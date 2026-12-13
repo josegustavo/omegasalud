@@ -3,3 +3,5 @@
 EVOLUTION_API_TOKEN=
 # Mínimo 24 caracteres. Genera uno con: openssl rand -hex 24
 ADMIN_TOKEN=
+# Clave de los avisos de Evolution a /api/whatsapp (mínimo 24 caracteres).
+WHATSAPP_WEBHOOK_TOKEN=
