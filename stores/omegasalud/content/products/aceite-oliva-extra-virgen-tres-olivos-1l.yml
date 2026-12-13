@@ -10,12 +10,25 @@ productImages:
     src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-principal.png
     alt: Aceite de Oliva Extra Virgen Tres Olivos 1 L - Vista frontal
     title: Aceite de Oliva Extra Virgen Tres Olivos 1 L
+  card:
+    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-tarjeta-mxlcur8g.jpg
+    alt: Aceite de Oliva Extra Virgen Tres Olivos de 1 L con tres aceitunas sobre fondo azul
+  gallery:
+    - src: /images/uploads/oliva-pan-palta.jpg
+      alt: Pan francés con palta, queso fresco, aceitunas y aceite de oliva
+      kind: uso
   social:
-    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-social.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-social-mxlcur8g.jpg
     alt: Aceite de Oliva Extra Virgen Tres Olivos 1 L
 categories:
   - aceites
 tags: []
+origin:
+  title: De la aceituna al aceite extra virgen
+  text: Las aceitunas se trituran hasta formar una pasta. El aceite se separa por medios mecánicos y se envasa sin refinar.
+  image:
+    src: /images/uploads/oliva-origen.jpg
+    alt: Olivos en un valle seco al atardecer
 description: Aceite de oliva extra virgen Tres Olivos de 1 litro. Primer prensado en frío, para ensaladas y todo tipo de platos.
 properties:
   - aceite de oliva extra virgen

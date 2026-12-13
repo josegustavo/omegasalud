@@ -1,8 +1,8 @@
 # Landing /aceite-de-oliva. Los precios salen del catálogo; aquí solo textos, imágenes y orden.
 name: Aceite de oliva
 seo:
-  title: Aceite de oliva en Huaycán | Extra virgen, virgen y para cocinar
-  description: Compara nuestros aceites de oliva por uso, tamaño y precio por 100 ml. Envío gratis en Huaycán y alrededores, y pagas al recibir.
+  title: Aceite de oliva | Extra virgen, virgen y para cocinar
+  description: Compara nuestros aceites de oliva por uso, tamaño y precio por 100 ml. Encuentra una botella para ensaladas, sartén o táper.
   image: /images/uploads/landing-oliva-social.jpg
 
 theme:
@@ -15,9 +15,9 @@ theme:
   threadLight: "#FFF2A6"
 
 hero:
-  title: Un hilo de aceite cambia el plato
-  text: Extra virgen para la ensalada, de oliva para la sartén y botellitas para el táper. Elige el tuyo, te lo llevamos a casa y pagas al recibir.
-  button: Encontrar mi aceite
+  title: Aceite de oliva para tu cocina
+  text: Para la ensalada, la sartén o el táper. Elige el tipo y el tamaño que te convienen.
+  button: Elegir por uso
   products:
     - aceite-oliva-extra-virgen-250ml
     - aceite-oliva-extra-virgen-tres-olivos-1l
@@ -25,7 +25,7 @@ hero:
   decoration: /images/uploads/landing-oliva-rama.png
 
 uses:
-  title: ¿Dónde lo vas a echar?
+  title: ¿Qué vas a preparar?
   items:
     - name: Ensalada
       title: Échalo al final, en crudo
@@ -97,8 +97,8 @@ kinds:
         - aceite-oliva-pack-6
 
 lineup:
-  title: Todos, lado a lado
-  text: Mira el precio por 100 ml para comparar tamaños distintos.
+  title: Compara las botellas
+  text: Compara botellas y packs por el precio de 100 ml.
   items:
     - { product: aceite-oliva-extra-virgen-250ml, ml: 250, height: 0.74 }
     - { product: aceite-oliva-extra-virgen-750ml, ml: 750, height: 0.94 }
@@ -119,14 +119,14 @@ finale:
     alt: Un hilo de aceite de oliva cae en un plato junto a pan francés, aceitunas de botija y queso fresco
 
 buying:
-  title: Así te llega
+  title: Envíos y recojo
   steps:
-    - title: Agrega tu aceite
-      text: Arma tu pedido y deja tu celular. No pedimos tarjeta.
-    - title: Coordinamos contigo
-      text: Te escribimos por WhatsApp para acordar la entrega.
-    - title: Pagas al recibir
-      text: El envío es gratis en Huaycán y alrededores.
+    - title: Recojo gratis
+      text: Recoge tu pedido en el mercado La Arenera, Ate.
+    - title: Envío a domicilio
+      text: Cotizamos el envío a Lima y provincias por WhatsApp. En Huaycán cuesta S/3 y es gratis desde S/40.
+    - title: Forma de pago
+      text: En la zona de reparto local puedes pagar al recibir. Para otros destinos, el pago se realiza antes del despacho.
 
 faq:
   - q: ¿Puedo cocinar con extra virgen?
@@ -136,6 +136,6 @@ faq:
   - q: ¿Qué diferencia hay entre vidrio y plástico?
     a: El aceite de adentro depende del tipo, no del envase. El vidrio pesa más y se puede romper; el plástico es más cómodo para cocinar a diario. Los dos, lejos de la luz.
   - q: ¿Llegan a mi zona?
-    a: El envío es gratis en Huaycán y alrededores. Si vives más lejos, escríbenos por WhatsApp y te confirmamos.
+    a: Hacemos envíos a Lima y provincias. Indícanos tu distrito o localidad para confirmar el costo y el plazo de entrega.
 
-note: Las fotos de platos son ilustrativas. Las botellas son fotos de los productos que vendemos.
+note: Las imágenes son ilustrativas. Consulta el tamaño y el tipo de envase en cada presentación.

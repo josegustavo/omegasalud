@@ -8,8 +8,8 @@ export const imageSchema = z.object({
   src: z.string().min(1),
   alt: z.string().min(1),
   title: z.string().optional(),
-  /** Tipo de foto de galería (docs/IMAGENES.md): uso en casa, origen de la materia prima o detalle del envase. */
-  kind: z.enum(['uso', 'origen', 'detalle']).optional(),
+  /** Tipo de foto de galería (docs/IMAGENES.md): uso en casa o detalle del envase. */
+  kind: z.enum(['uso', 'detalle']).optional(),
 });
 
 export const productSchema = z
@@ -26,11 +26,18 @@ export const productSchema = z
       main: imageSchema,
       /** Escena de la tarjeta: el producto real con su materia prima (fotos.mjs escena). Listados. */
       card: imageSchema.optional(),
+      /** Fondo sin envase para tarjetas con movimiento independiente. */
+      cardBackground: z.string().trim().min(1).optional(),
       mainDecorated: imageSchema.optional(),
       gallery: z.array(imageSchema).default([]),
       social: imageSchema.optional(),
     }),
     description: z.string().min(1),
+    origin: z.object({
+      title: z.string().trim().min(1),
+      text: z.string().trim().min(1),
+      image: imageSchema.optional(),
+    }).optional(),
     properties: z.array(z.string()).default([]),
     categories: z.array(z.string()).min(1),
     tags: z.array(z.string()).default([]),
@@ -178,6 +185,11 @@ export const storeSchema = z.object({
   name: z.string(),
   shortName: z.string(),
   tagline: z.string().default(''),
+  pickup: z.object({
+    title: z.string().min(1),
+    text: z.string().min(1),
+    banner: z.string().min(1),
+  }).optional(),
   description: z.string().default(''),
   url: z.url(),
   logo: z.string(),

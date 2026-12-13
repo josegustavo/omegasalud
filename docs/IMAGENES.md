@@ -10,9 +10,10 @@ Actualizado: 2026-12-12. Vale para todas las tiendas; cada tienda elige sus colo
 | Carrito, landing (repisa), pedidos | **Producto solo**, fondo transparente | `productImages.main` | Reconocerlo al instante |
 | Ficha del producto, 1.ª | Producto solo | `main` | Ver la etiqueta y el envase reales |
 | Ficha, 2.ª | **Uso**: cómo se usa en una casa de Lima | `gallery` con `kind: uso` | Imaginarlo en su cocina |
-| Ficha, 3.ª | **Origen**: de dónde sale la materia prima | `gallery` con `kind: origen` | Confianza y antojo |
-| Ficha, 4.ª | La escena de la tarjeta | `card` | Cierra la galería |
-| WhatsApp y redes | Escena recortada a 1200×630 | `social` | Vista previa al compartir |
+| Ficha, 3.ª si aporta | Detalle de la etiqueta o del envase | `gallery` con `kind: detalle` | Resolver dudas |
+| Contenido de la ficha | Procedencia o proceso junto a una explicación | `origin.title`, `origin.text` e imagen opcional `origin.image` | Entender el producto |
+| Ficha, última | La escena de la tarjeta | `card` | Cierra la galería |
+| WhatsApp y redes | Escena adaptada a 1200×630 con el envase completo | `social` | Vista previa al compartir |
 
 ## Reglas que no se rompen
 
@@ -26,7 +27,7 @@ Actualizado: 2026-12-12. Vale para todas las tiendas; cada tienda elige sus colo
    aderezo). Nada de baguette, ciabatta ni cocina europea.
 4. **Origen sin inventar.** Un lugar concreto solo si está en la etiqueta o en la web del fabricante (Maras, Oxapampa,
    Yauca). Si no, la planta o el fruto, sin nombrar un sitio.
-5. Las fotos de uso, origen y escena son ilustrativas: la ficha lo dice debajo de la galería.
+5. Las fotos de uso, origen y escena son ilustrativas: indicarlo junto a las imágenes. El origen es opcional y va fuera de la galería. Incluirlo solo cuando explique algo útil y verificable. El recojo local se configura aparte en `store.yml` → `pickup`.
 6. Sin texto, logos ni envases inventados en ninguna imagen generada.
 
 ## La escena (tarjeta)
@@ -43,10 +44,13 @@ Un sistema que se repite, con una idea distinta por producto:
 
 ### Ideas por producto
 
+La ubicación del puesto pertenece a los datos de recojo y contacto. Evitar repetir el barrio en títulos, imágenes o mensajes de marca.
+
 Se llena al crear cada producto. Formato: `id o variantId | color | idea`.
 
 | Producto | Color | Idea |
 |---|---|---|
+| stevia-boliviana-liquida-100ml | verde menta | hojas de stevia suspendidas entre gotas de agua, café con pan con palta para la foto de uso |
 | aceite-coco-organico | #1D6B66 verde azulado | coco partido en dos a los lados, agua de coco salpicando congelada |
 | miel-oxapampa-1kg | #E08A2B ámbar | panal colgando arriba, dos hilos de miel caen a los lados |
 | sal-rosada-maras-1kg | #D98C80 rosa viejo | cristales de sal en terracitas como las salineras |
@@ -61,3 +65,7 @@ Se llena al crear cada producto. Formato: `id o variantId | color | idea`.
    `<id>-tarjeta.jpg` y `<id>-social.jpg`.
 4. Uso y origen se guardan como `<id o grupo>-uso.jpg` y `-origen.jpg` en `public/images/uploads/`.
 5. Revisar todo junto con `fotos.mjs comparar` antes de publicar.
+
+## Seguimiento
+
+[Auditoría de bases, piloto de movimiento y fondos reutilizables](plan-imagenes.md)

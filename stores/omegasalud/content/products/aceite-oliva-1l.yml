@@ -5,11 +5,18 @@ price: 60.9
 order: 15
 productImages:
   main:
-    src: /images/uploads/aceite-oliva-1l-principal.png
+    src: /images/uploads/aceite-oliva-1l-producto-mxlcuu19.png
     alt: Aceite de Oliva Olivos del Sur Botella 1 L - Vista frontal
     title: Aceite de Oliva Olivos del Sur Botella 1 L
+  card:
+    src: /images/uploads/aceite-oliva-1l-tarjeta-mxlcuuhg.jpg
+    alt: Aceite de Oliva Olivos del Sur de 1 L plástico con salpicaduras de aceite sobre fondo azul petróleo
+  gallery:
+    - src: /images/uploads/landing-oliva-sarten.jpg
+      alt: Aderezo de cebolla, ají y ajo en aceite de oliva
+      kind: uso
   social:
-    src: /images/uploads/aceite-oliva-1l-social.jpg
+    src: /images/uploads/aceite-oliva-1l-social-mxlcuuhg.jpg
     alt: Aceite de Oliva Olivos del Sur Botella 1 L
 categories:
   - aceites

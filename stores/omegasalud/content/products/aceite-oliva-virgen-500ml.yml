@@ -7,15 +7,28 @@ price: 35.9
 order: 13
 productImages:
   main:
-    src: /images/uploads/aceite-oliva-virgen-500ml-principal.png
+    src: /images/uploads/aceite-oliva-virgen-500ml-producto-mxlcusb8.png
     alt: Aceite de Oliva Virgen Olivos del Sur 500 ml - Vista frontal
     title: Aceite de Oliva Virgen Olivos del Sur 500 ml
+  card:
+    src: /images/uploads/aceite-oliva-virgen-500ml-tarjeta-mxlcusq3.jpg
+    alt: Aceite de Oliva Virgen Olivos del Sur de 500 ml con una rama de olivo sobre fondo coral
+  gallery:
+    - src: /images/uploads/oliva-ensalada.jpg
+      alt: Aceite de oliva sobre una ensalada de tomate, palta y cebolla roja
+      kind: uso
   social:
-    src: /images/uploads/aceite-oliva-virgen-500ml-social.jpg
+    src: /images/uploads/aceite-oliva-virgen-500ml-social-mxlcusq3.jpg
     alt: Aceite de Oliva Virgen Olivos del Sur 500 ml
 categories:
   - aceites
 tags: []
+origin:
+  title: ¿Cómo se obtiene el aceite virgen?
+  text: Las aceitunas se muelen y el aceite se separa de la pulpa por medios mecánicos. La etiqueta de esta botella de Olivos del Sur indica primera prensada en frío.
+  image:
+    src: /images/uploads/oliva-origen.jpg
+    alt: Olivos en un valle seco al atardecer
 description: Aceite de oliva virgen Olivos del Sur de 500 ml en vidrio. Primera prensada en frío, para ensaladas y platos fríos.
 properties:
   - aceite de oliva virgen

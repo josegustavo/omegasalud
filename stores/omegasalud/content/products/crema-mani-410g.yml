@@ -8,12 +8,25 @@ productImages:
     src: /images/uploads/crema-mani-410g-principal.png
     alt: Crema de Maní Fundelina Frasco de vidrio 410 g - Vista frontal
     title: Crema de Maní Fundelina Frasco de vidrio 410 g
+  card:
+    src: /images/uploads/crema-mani-410g-tarjeta-mxldlct3.jpg
+    alt: Crema de Maní Fundelina Frasco de vidrio 410 g
+  gallery:
+    - src: /images/uploads/mani-pan.jpg
+      alt: Pan francés con crema de maní y rodajas de plátano
+      kind: uso
   social:
-    src: /images/uploads/crema-mani-410g-social.jpg
+    src: /images/uploads/crema-mani-410g-social-mxldlct3.jpg
     alt: Crema de Maní Fundelina Frasco de vidrio 410 g
 categories:
   - untables
 tags: []
+origin:
+  title: ¿Dónde crece el maní?
+  text: Aunque la planta florece sobre la tierra, las vainas del maní se desarrollan bajo el suelo. Dentro están las semillas que se muelen para preparar la crema.
+  image:
+    src: /images/uploads/mani-vainas.jpg
+    alt: Planta de maní recién cosechada con vainas bajo las hojas
 description: Crema de maní Fundelina de 410 g en frasco de vidrio. Para untar en pan, tostadas y fruta, o para tus batidos.
 properties:
   - pasta a base de maní

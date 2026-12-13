@@ -124,22 +124,25 @@ async function normalizar(a) {
 async function escena([id, fondo]) {
   const f = fotosDe(id);
   if (!f) throw new Error(`sin PNG principal: ${id}`);
-  // Cabe en 66 % del alto y 50 % del ancho según su forma real: botellas delgadas altas, bolsas y frascos anchos.
-  const S = 1000, piso = 0.915;
   const recorte = await sharp(readFileSync(f.main)).trim({ threshold: 8 }).toBuffer();
-  const prod = await sharp(recorte).resize(Math.round(S * 0.5), Math.round(S * 0.66), { fit: 'inside' }).png().toBuffer();
-  const { width: ancho, height: alto } = await sharp(prod).metadata();
-  const left = Math.round((S - ancho) / 2), top = Math.round(S * piso - alto);
-  const contacto = Buffer.from(`<svg width="${ancho}" height="40"><ellipse cx="${ancho / 2}" cy="20" rx="${ancho * 0.46}" ry="10" fill="#000" fill-opacity=".4"/></svg>`);
-  const base = await sharp(fondo).resize(S, S, { fit: 'cover' }).composite([
-    { input: await sharp(contacto).blur(6).png().toBuffer(), left, top: Math.round(S * piso - 22) },
-    { input: prod, left, top },
-  ]).toBuffer();
+  // Las latas anchas necesitan más espacio horizontal para que se lea la etiqueta.
+  const tam = await sharp(recorte).metadata();
+  const anchoMaximo = tam.width > 1.5 * tam.height ? 0.73 : 0.5;
+  async function componer(width, height, piso, escala) {
+    const prod = await sharp(recorte).resize(Math.round(width * anchoMaximo), Math.round(height * escala), { fit: 'inside' }).png().toBuffer();
+    const { width: ancho, height: alto } = await sharp(prod).metadata();
+    const left = Math.round((width - ancho) / 2), top = Math.round(height * piso - alto);
+    const contacto = Buffer.from(`<svg width="${ancho}" height="40"><ellipse cx="${ancho / 2}" cy="20" rx="${ancho * 0.46}" ry="10" fill="#000" fill-opacity=".4"/></svg>`);
+    return sharp(fondo).resize(width, height, { fit: 'cover', position: 'bottom' }).composite([
+      { input: await sharp(contacto).blur(6).png().toBuffer(), left, top: top + alto - 22 },
+      { input: prod, left, top },
+    ]);
+  }
   // Nombre nuevo en cada versión: ninguna caché (navegador, servidor, WhatsApp) sigue mostrando la anterior.
   const v = Date.now().toString(36);
   const tarjeta = `/images/uploads/${id}-tarjeta-${v}.jpg`, social = `/images/uploads/${id}-social-${v}.jpg`;
-  await sharp(base).jpeg({ quality: 86, mozjpeg: true }).toFile(`${store}/public${tarjeta}`);
-  await sharp(base).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 84, mozjpeg: true }).toFile(`${store}/public${social}`);
+  await (await componer(1000, 1000, 0.915, 0.66)).jpeg({ quality: 86, mozjpeg: true }).toFile(`${store}/public${tarjeta}`);
+  await (await componer(1200, 630, 0.91, 0.82)).jpeg({ quality: 84, mozjpeg: true }).toFile(`${store}/public${social}`);
   const yml = `${store}/content/products/${id}.yml`;
   let y = readFileSync(yml, 'utf8');
   const antes = [...y.matchAll(/^  (?:card|social):\n    src: (\S+)/gm)].map((m) => m[1]);

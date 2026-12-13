@@ -2,7 +2,11 @@
 name: Omega Salud
 shortName: OmegaSalud
 tagline: Productos Naturales
-description: Tienda de productos naturales y saludables en Huaycán. Aceites,
+pickup:
+  title: Envíos y recojo
+  text: Cotizamos el envío a Lima y provincias por WhatsApp. En Huaycán cuesta S/3 y es gratis desde S/40. También puedes recoger tu pedido sin costo en el mercado La Arenera, Ate.
+  banner: Envíos a Lima y provincias · Recojo gratis en tienda
+description: Productos naturales con envíos a Lima y provincias. Aceites,
   miel, endulzantes y más.
 url: https://omegasalud.net
 logo: /images/uploads/logo.svg
@@ -12,7 +16,7 @@ darkTheme: omegasalud-dark
 
 seo:
   defaultTitle: Omega Salud - Productos Naturales
-  defaultDescription: Tienda de productos naturales y saludables en Huaycán.
+  defaultDescription: Productos naturales con envíos a Lima y provincias.
     Aceites, miel, endulzantes y más.
   socialImage: /images/uploads/nosotros-banner.png
 

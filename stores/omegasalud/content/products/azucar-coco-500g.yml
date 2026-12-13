@@ -10,14 +10,27 @@ productImages:
     src: /images/uploads/azucar-coco-500g-principal.png
     alt: Azúcar de Coco Orgánica Bioselva 500 g - Vista frontal
     title: Azúcar de Coco Orgánica Bioselva 500 g
+  card:
+    src: /images/uploads/azucar-coco-500g-tarjeta-mxldlbn6.jpg
+    alt: Azúcar de Coco Orgánica Bioselva 500 g
+  gallery:
+    - src: /images/uploads/azucar-coco-avena.jpg
+      alt: Azúcar de coco sobre avena con manzana y canela
+      kind: uso
   social:
-    src: /images/uploads/azucar-coco-500g-social.jpg
+    src: /images/uploads/azucar-coco-500g-social-mxldlbn6.jpg
     alt: Azúcar de Coco Orgánica Bioselva 500 g
 categories:
   - endulzantes
 tags:
   - Orgánico
   - Vegano
+origin:
+  title: ¿De qué parte del cocotero sale el azúcar?
+  text: Se recoge la savia de las flores del cocotero y se calienta para evaporar el agua. Al concentrarse y enfriarse se forman los granos de azúcar.
+  image:
+    src: /images/uploads/coco-origen.jpg
+    alt: Cocos verdes en una palmera
 description: Azúcar de coco orgánica Bioselva de 500 g, sin refinar y sin gluten. Reemplaza al azúcar común en la misma medida.
 properties:
   - orgánica certificada (USDA)

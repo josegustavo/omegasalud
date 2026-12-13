@@ -11,13 +11,26 @@ productImages:
     src: /images/uploads/vinagre-manzana-500ml-producto-mxlaajld.png
     alt: Vinagre de Manzana Olivos del Sur 500 ml - Vista frontal
     title: Vinagre de Manzana Olivos del Sur 500 ml
+  card:
+    src: /images/uploads/vinagre-manzana-500ml-tarjeta-mxldllrm.jpg
+    alt: Vinagre de Manzana Olivos del Sur 500 ml
+  gallery:
+    - src: /images/uploads/manzana-salsa.jpg
+      alt: Salsa criolla junto a un plato de vinagre de manzana
+      kind: uso
   social:
-    src: /images/uploads/vinagre-manzana-500ml-social.jpg
+    src: /images/uploads/vinagre-manzana-500ml-social-mxldllrm.jpg
     alt: Vinagre de Manzana Olivos del Sur 500 ml
 categories:
   - vinagres
   - condimentos
 tags: []
+origin:
+  title: ¿Cómo se transforma la manzana en vinagre?
+  text: Primero, las levaduras fermentan los azúcares del jugo de manzana y producen alcohol. Después, las bacterias acéticas transforman ese alcohol en ácido acético, que da al vinagre su sabor ácido.
+  image:
+    src: /images/uploads/vinagre-manzanas.jpg
+    alt: Manzanas maduras en una rama
 description: Vinagre de manzana Olivos del Sur de 500 ml en vidrio. Sabor suave para ensaladas, encurtidos y marinados.
 properties:
   - vinagre de manzana

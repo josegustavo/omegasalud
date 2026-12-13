@@ -7,11 +7,18 @@ price: 37.5
 order: 19
 productImages:
   main:
-    src: /images/uploads/miel-abeja-nutrimix-500ml-principal.png
+    src: /images/uploads/miel-abeja-nutrimix-500ml-producto-mxldleyk.png
     alt: Miel de Abeja Nutrimix 500 ml - Vista frontal
     title: Miel de Abeja Nutrimix 500 ml
+  card:
+    src: /images/uploads/miel-abeja-nutrimix-500ml-tarjeta-mxldlfjx.jpg
+    alt: Miel de Abeja Nutrimix 500 ml
+  gallery:
+    - src: /images/uploads/miel-papaya.jpg
+      alt: Un hilo de miel sobre yogur con papaya y granola
+      kind: uso
   social:
-    src: /images/uploads/miel-abeja-nutrimix-500ml-social.jpg
+    src: /images/uploads/miel-abeja-nutrimix-500ml-social-mxldlfjx.jpg
     alt: Miel de Abeja Nutrimix 500 ml
 categories:
   - miel

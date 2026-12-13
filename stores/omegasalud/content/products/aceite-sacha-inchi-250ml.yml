@@ -10,12 +10,25 @@ productImages:
     src: /images/uploads/aceite-sacha-inchi-250ml-principal.png
     alt: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml - Vista frontal
     title: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml
+  card:
+    src: /images/uploads/aceite-sacha-inchi-250ml-tarjeta-mxld4ow1.jpg
+    alt: Aceite de sacha inchi Olivos del Sur entre frutos verdes en forma de estrella
+  gallery:
+    - src: /images/uploads/sacha-inchi-crema.jpg
+      alt: Crema de zapallo con queso fresco y un hilo de aceite de sacha inchi
+      kind: uso
   social:
-    src: /images/uploads/aceite-sacha-inchi-250ml-social.jpg
+    src: /images/uploads/aceite-sacha-inchi-250ml-social-mxld4ow1.jpg
     alt: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml
 categories:
   - aceites
 tags: []
+origin:
+  title: ¿Qué hay dentro del fruto del sacha inchi?
+  text: El fruto tiene forma de estrella. Dentro de cada punta crece una semilla. De esas semillas se obtiene el aceite que puedes añadir a una ensalada o a una crema justo antes de servir.
+  image:
+    src: /images/uploads/sacha-inchi-fruto.jpg
+    alt: Frutos verdes de sacha inchi entre hojas en forma de corazón
 description: Aceite de sacha inchi extra virgen Olivos del Sur de 250 ml. Primera prensada en frío y 48 % de omega 3. Úsalo en crudo.
 properties:
   - sacha inchi extra virgen

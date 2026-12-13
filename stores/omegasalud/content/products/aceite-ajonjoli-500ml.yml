@@ -11,13 +11,26 @@ productImages:
     src: /images/uploads/aceite-ajonjoli-500ml-principal.png
     alt: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml - Vista frontal
     title: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml
+  card:
+    src: /images/uploads/aceite-ajonjoli-500ml-tarjeta-mxld4ljc.jpg
+    alt: Aceite de ajonjolí tostado Olivos del Sur entre semillas de sésamo
+  gallery:
+    - src: /images/uploads/ajonjoli-chaufa.jpg
+      alt: Un hilo de aceite de ajonjolí sobre arroz chaufa de pollo
+      kind: uso
   social:
-    src: /images/uploads/aceite-ajonjoli-500ml-social.jpg
+    src: /images/uploads/aceite-ajonjoli-500ml-social-mxld4ljc.jpg
     alt: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml
 categories:
   - aceites
   - condimentos
 tags: []
+origin:
+  title: ¿Qué le da al aceite de ajonjolí su aroma tostado?
+  text: El ajonjolí, también llamado sésamo, crece en pequeñas cápsulas. Para este aceite se tuestan las semillas antes de extraer el aceite. Ese tostado aporta el aroma que se nota al terminar un chaufa.
+  image:
+    src: /images/uploads/ajonjoli-semillas.jpg
+    alt: Cápsulas abiertas de ajonjolí con semillas de color marfil
 description: Aceite de ajonjolí tostado 100 % puro Olivos del Sur de 500 ml. Aroma intenso para saltados, chaufa y aderezos.
 properties:
   - 100 % ajonjolí tostado

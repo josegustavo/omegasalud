@@ -1,0 +1,24 @@
+---
+interface Props { name: string }
+const { name } = Astro.props;
+const paths: Record<string, string> = {
+  inicio: 'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
+  categorias: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  nosotros: 'M15 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 20a7 6 0 0 1 14 0M18 5q5 3 0 6m1 3q3 1 3 5',
+  terminos: 'M6 3h8l5 5v13H6zM14 3v5h5M9 12h7m-7 4h5',
+  aceites: 'M15 14c0 5-3 7-6 7s-6-2-6-6c0-3 4-8 6-11 2 3 6 7 6 10ZM6 15q0 3 3 3M14 9q0-6 7-6-1 7-7 6Z',
+  miel: 'M6 4h12v4H6zM7 8c-5 6-3 13 1 13h8c4 0 6-7 1-13M5 12h4v2a2 2 0 0 0 4 0v-2h6',
+  endulzantes: 'M4 19 16 7M6 17C1 6 11 4 21 3c-1 10-3 20-15 14ZM10 13h5m-3-2V8',
+  untables: 'M4 11h16l-1 8q0 2-2 2H7q-2 0-2-2ZM6 11V8h9v3M11 8l7-5q3-1 2 2l-5 5M9 16h6',
+  condimentos: 'M8 8h8l3 12H5ZM8 8V6a4 3 0 0 1 8 0v2M10 5.5h.1m3.7 0h.1M9 16h6',
+  vinagres: 'M9 3h6m-5 0v6c0 2-4 2-4 6v5q0 1 2 1h8q2 0 2-1v-5c0-4-4-4-4-6V3M6 15q3-2 6 0t6 0',
+  conservas: 'M3 12q7-10 14-2l4-3v10l-4-3Q10 22 3 12ZM8 11h.1M12 8q3 4 0 8',
+  bebidas: 'M5 7h14l-2 14H7ZM6 12q3-2 6 0t6 0M12 10l3-7h5',
+  cereales: 'M5 21 18 8M8 18q-6-2-4-8 6 2 4 8 2 5 8 2-3-5-8-2ZM13 13q-5-2-3-8 5 2 3 8 2 5 8 2-3-5-8-2ZM16 10q-1-6 5-7 0 6-5 7Z',
+  suplementos: 'M4 13 13 4a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7-7ZM9 8l7 7',
+  'cuidado-personal': 'M9 3h8l2 2M12 3v4M9 10V7h6v3M8 10h8q2 0 2 2v9H6v-9q0-2 2-2ZM10 15h4m-2-2v4',
+};
+---
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" class="shrink-0 opacity-85" aria-hidden="true">
+  <path d={paths[name] ?? paths.categorias} />
+</svg>

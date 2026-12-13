@@ -7,16 +7,29 @@ price: 8.9
 order: 54
 productImages:
   main:
-    src: /images/uploads/curcuma-polvo-200g-principal.png
+    src: /images/uploads/curcuma-polvo-200g-producto-mxldld96.png
     alt: Cúrcuma en Polvo Nutrimix 200 g - Vista frontal
     title: Cúrcuma en Polvo Nutrimix 200 g
+  card:
+    src: /images/uploads/curcuma-polvo-200g-tarjeta-mxldle84.jpg
+    alt: Cúrcuma en Polvo Nutrimix 200 g
+  gallery:
+    - src: /images/uploads/curcuma-arroz.jpg
+      alt: Arroz amarillo con cúrcuma, arvejas y zanahoria
+      kind: uso
   social:
-    src: /images/uploads/curcuma-polvo-200g-social.jpg
+    src: /images/uploads/curcuma-polvo-200g-social-mxldle84.jpg
     alt: Cúrcuma en Polvo Nutrimix 200 g
 categories:
   - condimentos
 tags:
   - Vegano
+origin:
+  title: ¿Qué parte de la cúrcuma se muele?
+  text: El polvo sale del rizoma, un tallo que crece bajo tierra. Su interior anaranjado se seca y se muele. De ahí viene el color que aporta al arroz.
+  image:
+    src: /images/uploads/curcuma-rizoma.jpg
+    alt: Rizomas de cúrcuma con el interior anaranjado
 description: Cúrcuma en polvo deshidratada Nutrimix de 200 g. Da color y sabor a arroces, guisos y bebidas.
 properties:
   - cúrcuma deshidratada en polvo

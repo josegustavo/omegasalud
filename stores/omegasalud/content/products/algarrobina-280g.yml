@@ -8,13 +8,26 @@ productImages:
     src: /images/uploads/algarrobina-280g-producto-mxlaahgv.png
     alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g - Vista frontal
     title: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
+  card:
+    src: /images/uploads/algarrobina-280g-tarjeta-mxldlbd3.jpg
+    alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
+  gallery:
+    - src: /images/uploads/algarrobina-batido.jpg
+      alt: Batido de plátano y avena con algarrobina
+      kind: uso
   social:
-    src: /images/uploads/algarrobina-280g-social.jpg
+    src: /images/uploads/algarrobina-280g-social-mxldlbd3.jpg
     alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
 categories:
   - endulzantes
 tags:
   - Vegano
+origin:
+  title: ¿Qué es la algarrobina?
+  text: La algarrobina se prepara con las vainas del algarrobo. Se cocinan en agua, se cuelan y se concentra el líquido hasta obtener un jarabe oscuro y espeso.
+  image:
+    src: /images/uploads/algarrobo-vainas.jpg
+    alt: Vainas de algarrobo en el árbol
 description: Algarrobina Autóctono del Perú de 280 g, de Piura. Para jugos, desayunos, postres y el clásico cóctel de algarrobina.
 properties:
   - origen Piura, Perú

@@ -10,8 +10,15 @@ productImages:
     src: /images/uploads/filete-atun-aceite-oliva-principal.png
     alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g - Vista frontal
     title: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
+  card:
+    src: /images/uploads/filete-atun-aceite-oliva-tarjeta-mxldm8yi.jpg
+    alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
+  gallery:
+    - src: /images/uploads/atun-papa.jpg
+      alt: Filete de atún con papa amarilla, cebolla y limón
+      kind: uso
   social:
-    src: /images/uploads/filete-atun-aceite-oliva-social.jpg
+    src: /images/uploads/filete-atun-aceite-oliva-social-mxldm8yi.jpg
     alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
 categories:
   - conservas

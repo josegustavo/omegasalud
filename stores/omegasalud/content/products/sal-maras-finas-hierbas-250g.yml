@@ -5,17 +5,30 @@ price: 7.9
 order: 51
 productImages:
   main:
-    src: /images/uploads/sal-maras-finas-hierbas-250g-principal.png
+    src: /images/uploads/sal-maras-finas-hierbas-250g-producto-mxldlggg.png
     alt: Sal de Maras con Finas Hierbas Nutrimix Bolsa 250 g - Vista frontal
     title: Sal de Maras con Finas Hierbas Nutrimix Bolsa 250 g
+  card:
+    src: /images/uploads/sal-maras-finas-hierbas-250g-tarjeta-mxldlh0a.jpg
+    alt: Sal de Maras con Finas Hierbas Nutrimix Bolsa 250 g
+  gallery:
+    - src: /images/uploads/sal-pollo.jpg
+      alt: Pollo al horno con hierbas, sal y papas doradas
+      kind: uso
   social:
-    src: /images/uploads/sal-maras-finas-hierbas-250g-social.jpg
+    src: /images/uploads/sal-maras-finas-hierbas-250g-social-mxldlh0a.jpg
     alt: Sal de Maras con Finas Hierbas Nutrimix Bolsa 250 g
 categories:
   - condimentos
 tags:
   - Gourmet
   - Parrilla
+origin:
+  title: ¿Cómo se obtiene la sal de Maras?
+  text: En Maras, Cusco, el agua de un manantial salado se distribuye en pequeñas pozas. A medida que el sol evapora el agua, quedan cristales de sal que se recogen de las pozas.
+  image:
+    src: /images/uploads/sal-origen.jpg
+    alt: Salineras de Maras, Cusco
 description: Sal de Maras Nutrimix con finas hierbas y especias parrilleras, 250 g. Ideal para carnes, parrillas y guisos.
 properties:
   - sal de Maras

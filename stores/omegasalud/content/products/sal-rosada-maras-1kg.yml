@@ -5,26 +5,29 @@ price: 14.9
 order: 50
 productImages:
   main:
-    src: /images/uploads/sal-rosada-maras-1kg-principal.png
+    src: /images/uploads/sal-rosada-maras-1kg-producto-mxldlkar.png
     alt: Sal Rosada de Maras Gourmet Nutrimix Bolsa 1 kg - Vista frontal
     title: Sal Rosada de Maras Gourmet Nutrimix Bolsa 1 kg
   card:
-    src: /images/uploads/sal-rosada-maras-1kg-tarjeta-mxlab6oc.jpg
+    src: /images/uploads/sal-rosada-maras-1kg-tarjeta-mxldll09.jpg
     alt: Sal rosada de Maras entre terrazas de cristales de sal
   gallery:
     - src: /images/uploads/sal-uso.jpg
       alt: Sal rosada sobre choclo sancochado con queso fresco
       kind: uso
-    - src: /images/uploads/sal-origen.jpg
-      alt: Salineras de Maras, Cusco
-      kind: origen
   social:
-    src: /images/uploads/sal-rosada-maras-1kg-social-mxlab6oc.jpg
+    src: /images/uploads/sal-rosada-maras-1kg-social-mxldll09.jpg
     alt: Sal Rosada de Maras Gourmet Nutrimix Bolsa 1 kg
 categories:
   - condimentos
 tags:
   - Gourmet
+origin:
+  title: ¿Cómo se obtiene la sal de Maras?
+  text: En Maras, Cusco, el agua de un manantial salado se distribuye en pequeñas pozas. A medida que el sol evapora el agua, quedan cristales de sal que se recogen de las pozas.
+  image:
+    src: /images/uploads/sal-origen.jpg
+    alt: Salineras de Maras, Cusco
 description: Sal rosada de Maras fina Nutrimix en bolsa de 1 kg. Sal de Cusco para sazonar todas tus comidas.
 properties:
   - sal fina
@@ -33,7 +36,6 @@ properties:
 benefits: |
   Sal peruana **con historia**:
 
-  - **De las salineras de Maras:** se obtiene en pozas de Cusco alimentadas por un manantial salado.
   - **Grano fino:** se disuelve rápido en sopas, guisos y masas.
   - **Rinde:** bolsa de 1 kg para toda la familia.
 usage: |

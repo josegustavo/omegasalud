@@ -12,14 +12,27 @@ productImages:
     src: /images/uploads/aceite-coco-bioselva-frasco-250ml-principal.png
     alt: Aceite de Coco Orgánico Bioselva 250 ml vidrio - Vista frontal
     title: Aceite de Coco Orgánico Bioselva 250 ml vidrio
+  card:
+    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-tarjeta-mxld4nbm.jpg
+    alt: Aceite de coco Bioselva entre cintas de pulpa de coco en 250 ml vidrio
+  gallery:
+    - src: /images/uploads/coco-uso.jpg
+      alt: Plátanos dorándose en una sartén con aceite de coco
+      kind: uso
   social:
-    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-social.jpg
+    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-social-mxld4nbm.jpg
     alt: Aceite de Coco Orgánico Bioselva 250 ml vidrio
 categories:
   - aceites
 tags:
   - Orgánico
   - Vegano
+origin:
+  title: ¿De qué parte del coco sale el aceite?
+  text: El aceite se extrae de la pulpa blanca del coco. A diferencia del agua que encuentras al abrir el fruto, la pulpa contiene la grasa que se separa para obtener el aceite.
+  image:
+    src: /images/uploads/coco-origen.jpg
+    alt: Racimo de cocos verdes en una palmera
 description: Aceite de coco extra virgen 100 % orgánico Bioselva, peruano, en frasco de vidrio de 250 ml.
 properties:
   - extra virgen y orgánico certificado

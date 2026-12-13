@@ -11,8 +11,15 @@ productImages:
     src: /images/uploads/aceite-oliva-pack-6-producto-mxlaafqr.png
     alt: Aceite de Oliva Olivos del Sur pack 6 x 60 ml - Vista frontal
     title: Aceite de Oliva Olivos del Sur pack 6 x 60 ml
+  card:
+    src: /images/uploads/aceite-oliva-pack-6-tarjeta-mxlcuuso.jpg
+    alt: Aceite de Oliva Olivos del Sur de pack 6 x 60 ml sobre un mantel de pícnic con aceitunas
+  gallery:
+    - src: /images/uploads/landing-oliva-taper.jpg
+      alt: Táper con ensalada de quinua, palta y queso fresco
+      kind: uso
   social:
-    src: /images/uploads/aceite-oliva-pack-6-social.jpg
+    src: /images/uploads/aceite-oliva-pack-6-social-mxlcuuso.jpg
     alt: Aceite de Oliva Olivos del Sur pack 6 x 60 ml
 categories:
   - aceites

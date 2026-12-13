@@ -11,14 +11,27 @@ productImages:
     src: /images/uploads/stevia-coronel-steviasa-30ml-producto-mxlaaj26.png
     alt: Stevia Líquida Steviasa Orgánica Stevia Coronel 30 ml - Vista frontal
     title: Stevia Líquida Steviasa Orgánica Stevia Coronel 30 ml
+  card:
+    src: /images/uploads/stevia-coronel-steviasa-30ml-tarjeta-mxldllag.jpg
+    alt: Stevia Líquida Steviasa Orgánica Stevia Coronel 30 ml
+  gallery:
+    - src: /images/uploads/stevia-boliviana-liquida-100ml-cafe.jpg
+      alt: Una gota de stevia cae en una taza de café junto a un pan con palta
+      kind: uso
   social:
-    src: /images/uploads/stevia-coronel-steviasa-30ml-social.jpg
+    src: /images/uploads/stevia-coronel-steviasa-30ml-social-mxldllag.jpg
     alt: Stevia Líquida Steviasa Orgánica Stevia Coronel 30 ml
 categories:
   - endulzantes
 tags:
   - Orgánico
   - Sin Azúcar
+origin:
+  title: ¿De dónde viene el dulzor de la stevia?
+  text: El sabor dulce de la Stevia rebaudiana proviene de unos compuestos presentes en sus hojas llamados glucósidos de esteviol.
+  image:
+    src: /images/uploads/stevia-rebaudiana-hojas.jpg
+    alt: Hojas verdes de Stevia rebaudiana con pequeñas flores blancas
 description: Stevia líquida orgánica Steviasa de Stevia Coronel en gotero de 30 ml. Endulza tu café, té o jugo con unas gotas.
 properties:
   - endulzante líquido de stevia

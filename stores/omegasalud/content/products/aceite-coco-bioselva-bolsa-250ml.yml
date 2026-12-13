@@ -9,17 +9,31 @@ price: 23.5
 order: 11
 productImages:
   main:
-    src: /images/uploads/aceite-coco-bioselva-bolsa-250ml-principal.png
+    src: /images/uploads/aceite-coco-bioselva-bolsa-250ml-producto-mxldwigb.png
     alt: Aceite de Coco Orgánico Bioselva 250 ml bolsa - Vista frontal
     title: Aceite de Coco Orgánico Bioselva 250 ml bolsa
+  cardBackground: /images/uploads/fondo-oils-bioselva.webp
+  card:
+    src: /images/uploads/aceite-coco-bioselva-bolsa-250ml-tarjeta-mxldwis5.jpg
+    alt: Aceite de coco Bioselva entre cintas de pulpa de coco en 250 ml bolsa
+  gallery:
+    - src: /images/uploads/coco-uso.jpg
+      alt: Plátanos dorándose en una sartén con aceite de coco
+      kind: uso
   social:
-    src: /images/uploads/aceite-coco-bioselva-bolsa-250ml-social.jpg
+    src: /images/uploads/aceite-coco-bioselva-bolsa-250ml-social-mxldwis5.jpg
     alt: Aceite de Coco Orgánico Bioselva 250 ml bolsa
 categories:
   - aceites
 tags:
   - Orgánico
   - Vegano
+origin:
+  title: ¿De qué parte del coco sale el aceite?
+  text: El aceite se extrae de la pulpa blanca del coco. A diferencia del agua que encuentras al abrir el fruto, la pulpa contiene la grasa que se separa para obtener el aceite.
+  image:
+    src: /images/uploads/coco-origen.jpg
+    alt: Racimo de cocos verdes en una palmera
 description: Aceite de coco 100 % orgánico Bioselva, peruano, en bolsa con tapa de 250 ml. Fácil de servir y de llevar.
 properties:
   - orgánico certificado (USDA y Unión Europea)

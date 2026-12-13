@@ -10,12 +10,25 @@ productImages:
     src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-producto-mxlaadfj.png
     alt: Aceite de Oliva Extra Virgen Bioselva 1 L - Vista frontal
     title: Aceite de Oliva Extra Virgen Bioselva 1 L
+  card:
+    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-tarjeta-mxlcuri0.jpg
+    alt: Aceite de Oliva Extra Virgen Bioselva de 1 L entre terrazas de piedra y aceitunas de botija
+  gallery:
+    - src: /images/uploads/oliva-ensalada.jpg
+      alt: Aceite de oliva sobre una ensalada de tomate, palta y cebolla roja
+      kind: uso
   social:
-    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-social.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-social-mxlcuri0.jpg
     alt: Aceite de Oliva Extra Virgen Bioselva 1 L
 categories:
   - aceites
 tags: []
+origin:
+  title: Aceitunas del valle de Yauca
+  text: Bioselva identifica en su etiqueta el valle de Yauca, en Perú, como procedencia de las aceitunas. Esta presentación contiene un litro de aceite extra virgen prensado en frío.
+  image:
+    src: /images/uploads/oliva-origen.jpg
+    alt: Olivos en un valle seco al atardecer
 description: Aceite de oliva extra virgen Bioselva de 1 litro, del valle de Yauca, Perú. Prensado en frío, ideal en crudo.
 properties:
   - aceite de oliva extra virgen

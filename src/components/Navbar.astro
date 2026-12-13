@@ -2,6 +2,7 @@
 import { getCategories } from "../lib/catalog";
 const categories = await getCategories();
 import { store, storeWhatsappUrl } from "../lib/store";
+import MenuIcon from "./MenuIcon.astro";
 import Logo from "./Logo.astro";
 
 interface Props {
@@ -9,11 +10,12 @@ interface Props {
 }
 
 const { isTransparent = true } = Astro.props;
+const banner = store.pickup?.banner;
 const whatsappNumber = store.contact.whatsapp;
 const whatsappLink = storeWhatsappUrl();
 ---
 
-<!-- Top Banner - Envío Gratis (se oculta al scroll) -->
+{banner ? <div class="bg-[#26350F] text-white text-center py-2 text-sm font-medium">{banner}</div> : (
 <div
   id="promo-banner"
   class="bg-linear-to-r from-emerald-600 via-green-500 to-teal-500 text-white py-2 px-4 text-center relative z-50 overflow-hidden transition-all duration-300"
@@ -73,6 +75,7 @@ const whatsappLink = storeWhatsappUrl();
   </div>
 </div>
 
+)}
 <!-- Navbar -->
 <div
   id="main-navbar"
@@ -102,12 +105,12 @@ const whatsappLink = storeWhatsappUrl();
       </div>
       <ul
         tabindex="0"
-        class="menu menu-lg dropdown-content mt-3 z-[1] p-2 shadow-xl bg-base-100 rounded-box w-80 text-base-content"
+        class="menu menu-lg dropdown-content mt-3 z-[1] p-2 shadow-xl bg-base-100 rounded-box w-80 max-w-[90vw] max-h-[75svh] flex-nowrap overflow-y-auto text-base-content"
       >
-        <li><a href="/" class="font-semibold">🏠 Inicio</a></li>
+        <li><a href="/" class="font-semibold"><MenuIcon name="inicio" /> Inicio</a></li>
         <li>
           <details open>
-            <summary class="font-semibold">📦 Categorías</summary>
+            <summary class="font-semibold"><MenuIcon name="categorias" /> Categorías</summary>
             <ul>
               {
                 categories.map((cat) => (
@@ -116,7 +119,7 @@ const whatsappLink = storeWhatsappUrl();
                       href={`/categoria/${cat.id}`}
                       class="flex gap-3 items-center py-3"
                     >
-                      <span class="text-2xl">{cat.icon}</span>
+                      <MenuIcon name={cat.id} />
                       <span class="text-lg">{cat.name}</span>
                     </a>
                   </li>
@@ -126,10 +129,10 @@ const whatsappLink = storeWhatsappUrl();
           </details>
         </li>
         <li>
-          <a href="/nosotros" class="font-semibold">👥 Nosotros</a>
+          <a href="/nosotros" class="font-semibold"><MenuIcon name="nosotros" /> Nosotros</a>
         </li>
         <li>
-          <a href="/terminos" class="font-semibold">📜 Términos</a>
+          <a href="/terminos" class="font-semibold"><MenuIcon name="terminos" /> Términos</a>
         </li>
       </ul>
     </div>
@@ -150,7 +153,7 @@ const whatsappLink = storeWhatsappUrl();
         <details>
           <summary class="font-medium">Categorías</summary>
           <ul
-            class="p-2 bg-base-100 rounded-t-none w-56 shadow-lg text-base-content"
+            class="p-2 bg-base-100 rounded-t-none w-64 max-h-[75svh] flex-nowrap overflow-y-auto shadow-lg text-base-content"
           >
             {
               categories.map((cat) => (
@@ -159,7 +162,7 @@ const whatsappLink = storeWhatsappUrl();
                     href={`/categoria/${cat.id}`}
                     class="flex gap-2 items-center py-2"
                   >
-                    <span class="text-xl">{cat.icon}</span>
+                    <MenuIcon name={cat.id} />
                     <span>{cat.name}</span>
                   </a>
                 </li>

@@ -18,17 +18,20 @@ productImages:
     - src: /images/uploads/coco-uso.jpg
       alt: Plátano maduro frito en aceite de coco
       kind: uso
-    - src: /images/uploads/coco-origen.jpg
-      alt: Racimo de cocos verdes en una palmera
-      kind: origen
   social:
-    src: /images/uploads/aceite-coco-200ml-social-mxlab5bs.jpg
+    src: /images/uploads/aceite-coco-200ml-social-mxld4m8w.jpg
     alt: Aceite de Coco Orgánico Olivos del Sur 200 ml
 categories:
   - aceites
 tags:
   - Orgánico
   - Vegano
+origin:
+  title: ¿De qué parte del coco sale el aceite?
+  text: El aceite se extrae de la pulpa blanca del coco. A diferencia del agua que encuentras al abrir el fruto, la pulpa contiene la grasa que se separa para obtener el aceite.
+  image:
+    src: /images/uploads/coco-origen.jpg
+    alt: Racimo de cocos verdes en una palmera
 description: Aceite de coco orgánico Olivos del Sur de 200 ml en frasco de vidrio. Para cocinar, hornear y preparar postres.
 properties:
   - orgánico certificado (USDA y Unión Europea)

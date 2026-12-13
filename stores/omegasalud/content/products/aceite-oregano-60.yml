@@ -10,8 +10,11 @@ productImages:
     src: /images/uploads/aceite-oregano-60-principal.png
     alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas - Vista frontal
     title: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
+  card:
+    src: /images/uploads/aceite-oregano-60-tarjeta-mxldl9pa.jpg
+    alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
   social:
-    src: /images/uploads/aceite-oregano-60-social.jpg
+    src: /images/uploads/aceite-oregano-60-social-mxldl9pa.jpg
     alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
 categories:
   - suplementos

@@ -10,12 +10,25 @@ productImages:
     src: /images/uploads/aceite-oliva-extra-virgen-pack-6-producto-mxlaae27.png
     alt: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml - Vista frontal
     title: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml
+  card:
+    src: /images/uploads/aceite-oliva-extra-virgen-pack-6-tarjeta-mxlcuruh.jpg
+    alt: Aceite de Oliva Extra Virgen Olivos del Sur de pack 6 x 60 ml entre aceitunas verdes sobre fondo lila
+  gallery:
+    - src: /images/uploads/landing-oliva-taper.jpg
+      alt: Táper con ensalada de quinua, palta y queso fresco
+      kind: uso
   social:
-    src: /images/uploads/aceite-oliva-extra-virgen-pack-6-social.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-pack-6-social-mxlcuruh.jpg
     alt: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml
 categories:
   - aceites
 tags: []
+origin:
+  title: De la aceituna al aceite extra virgen
+  text: Las aceitunas se trituran hasta formar una pasta. El aceite se separa por medios mecánicos y se envasa sin refinar.
+  image:
+    src: /images/uploads/oliva-origen.jpg
+    alt: Olivos en un valle seco al atardecer
 description: "Six pack de aceite de oliva extra virgen Olivos del Sur: 6 botellitas de 60 ml para llevar a donde quieras."
 properties:
   - 6 botellas de 60 ml

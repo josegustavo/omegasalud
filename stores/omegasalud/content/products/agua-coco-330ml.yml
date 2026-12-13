@@ -9,13 +9,26 @@ productImages:
     src: /images/uploads/agua-coco-330ml-principal.png
     alt: Agua de Coco 100% Thai Coco Envase 330 ml - Vista frontal
     title: Agua de Coco 100% Thai Coco Envase 330 ml
+  card:
+    src: /images/uploads/agua-coco-330ml-tarjeta-mxldlb2j.jpg
+    alt: Agua de Coco 100% Thai Coco Envase 330 ml
+  gallery:
+    - src: /images/uploads/agua-coco-hielo.jpg
+      alt: Vaso de agua de coco con hielo junto a un coco abierto
+      kind: uso
   social:
-    src: /images/uploads/agua-coco-330ml-social.jpg
+    src: /images/uploads/agua-coco-330ml-social-mxldlb2j.jpg
     alt: Agua de Coco 100% Thai Coco Envase 330 ml
 categories:
   - bebidas
 tags:
   - Sin Azúcar Añadida
+origin:
+  title: ¿De dónde sale el agua de coco?
+  text: Es el líquido que se encuentra dentro del coco. La leche de coco, en cambio, se prepara con la pulpa blanca.
+  image:
+    src: /images/uploads/coco-origen.jpg
+    alt: Cocos verdes en una palmera
 description: Agua de coco 100% pura Thai Coco de 330 ml. Sin azúcar añadida y no proviene de concentrado. Coco de Tailandia.
 properties:
   - 100% agua de coco

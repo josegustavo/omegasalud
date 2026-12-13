@@ -67,7 +67,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
   <Navbar isTransparent={false} />
 
   <main class="landing" style={vars}>
-    <section class="hero">
+    <section class="portada">
       <Hilo x={50} to={96} xMobile={95} toMobile={96} class="chorro" />
       {hero.decoration && (
         <div class="rama" aria-hidden="true">
@@ -77,18 +77,19 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
       )}
       <div class="cuerpo hero-grid">
         <div class="hero-texto">
+          <div class="edicion">{lineup.length} presentaciones <i></i> Desde {price(from)}</div>
           <h1>{hero.title}</h1>
           <p>{hero.text}</p>
           <div class="hero-accion">
             <a class="boton" href="#usos">{hero.button}</a>
-            <span>Desde {price(from)}</span>
+            <a class="comparar" href="#todos">Comparar precios ↓</a>
           </div>
         </div>
         <div class="botellas">
           {heroProducts.map((p) => (
-            <div class="botella" style={`--alto:${height(p.id)}`}>
+            <a class="botella" href={productUrl(p)} aria-label={fullName(p)} style={`--alto:${height(p.id)}`}>
               <OptimizedImage src={getMainImage(p).src} alt={getMainImage(p).alt} width={800} height={800} loading="eager" fetchpriority="high" />
-            </div>
+            </a>
           ))}
         </div>
       </div>
@@ -147,7 +148,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
           {kinds.text && <p>{kinds.text}</p>}
         </div>
         <div class="tipos-grid">
-          {kindItems.map((k) => (
+          {kindItems.map((k, i) => (
             <article>
               <svg class="gota" viewBox="0 0 60 80" style={`color:${k.color}`} aria-hidden="true">
                 <path fill="currentColor" d="M30 2C33 18 56 34 56 53a26 26 0 0 1-52 0C4 34 27 18 30 2Z" />
@@ -160,7 +161,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
                 ))}
               </dl>
               <p class="desde">
-                Desde <a href="#todos">{price(k.products[0].price)}</a>
+                Desde <a href="#todos" data-tipo={i}>{price(k.products[0].price)} · Ver opciones</a>
               </p>
             </article>
           ))}
@@ -175,16 +176,28 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
           <h2>{landing.lineup.title}</h2>
           {landing.lineup.text && <p>{landing.lineup.text}</p>}
         </div>
+        <div class="controles" hidden>
+          <div role="group" aria-label="Tipo de aceite">
+            <button type="button" data-filtro="" aria-pressed="true">Todos</button>
+            {kindItems.map((k, i) => <button type="button" data-filtro={i} aria-pressed="false">{k.name}</button>)}
+          </div>
+          <select aria-label="Ordenar presentaciones">
+            <option value="original">Orden recomendado</option>
+            <option value="precio">Menor precio total</option>
+            <option value="unidad">Menor precio por 100 ml</option>
+          </select>
+          <p role="status"></p>
+        </div>
         <ul class="repisa">
           {lineup.map(({ product, height, per100, best }) => (
-            <li>
+            <li data-tipos={kindItems.flatMap((k, i) => k.products.some(p => p.id === product.id) ? [i] : []).join(' ')} data-precio={toCents(product.price)} data-unidad={per100}>
               <a href={productUrl(product)} class="escena" tabindex="-1" aria-hidden="true">
                 <OptimizedImage src={getMainImage(product).src} alt="" width={640} height={640} loading="lazy" style={`--alto:${height}`} />
               </a>
               <a href={productUrl(product)} class="nombre">{product.name}</a>
               <p class="marca">{product.brand}, {product.variantName || product.presentation}{product.container && !product.variantName?.includes(product.container) ? `, ${product.container}` : ''}</p>
               <p class:list={['rinde', { mejor: best }]}>
-                {money(per100)} por 100 ml{best && <span>El que más rinde</span>}
+                {money(per100)} por 100 ml{best && <span>Menor precio por 100 ml</span>}
               </p>
               <span data-stock-label={product.id} class="badge hidden"></span>
               <div class="compra">
@@ -292,7 +305,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
       p.inert = n !== i;
     });
     bars.forEach((b, n) => (b.hidden = n !== i));
-    photos.forEach((p, n) => p.toggleAttribute('aria-hidden', n !== i));
+    photos.forEach((p, n) => p.setAttribute('aria-hidden', String(n !== i)));
     const photo = photos[i];
     photo.classList.add('on');
     photo.style.zIndex = String(++layer);
@@ -310,7 +323,32 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
     });
   });
 
-  // Barra de compra en el celular: entre el hero y la lista completa.
+  const controls = root.querySelector<HTMLElement>('.controles')!;
+  const shelf = root.querySelector<HTMLElement>('.repisa')!;
+  const cards = [...shelf.querySelectorAll<HTMLElement>('li')];
+  const filters = controls.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const order = controls.querySelector('select')!;
+  let kind = '';
+  function compare(value: string) {
+    kind = value;
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filtro === kind)));
+    const sorted = [...cards];
+    if (order.value !== 'original') sorted.sort((a, b) => Number(a.dataset[order.value]) - Number(b.dataset[order.value]));
+    for (const card of sorted) {
+      card.hidden = !!kind && !card.dataset.tipos?.split(' ').includes(kind);
+      shelf.appendChild(card);
+    }
+    const count = cards.filter(c => !c.hidden).length;
+    controls.querySelector('p')!.textContent = count === 1 ? '1 presentación' : count + ' presentaciones';
+  }
+  filters.forEach(b => b.addEventListener('click', () => compare(b.dataset.filtro!)));
+  order.addEventListener('change', () => compare(kind));
+  root.querySelectorAll<HTMLElement>('a[href="#todos"]').forEach(a =>
+    a.addEventListener('click', () => compare(a.dataset.tipo ?? '')));
+  controls.hidden = false;
+  compare('');
+
+  // Barra de compra en el celular durante la comparación de tipos.
   const bar = root.querySelector<HTMLElement>('[data-barra]')!;
   const hiding = new Set<Element>();
   const watcher = new IntersectionObserver((entries) => {
@@ -319,7 +357,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
     bar.classList.toggle('visible', show);
     bar.inert = !show;
   });
-  root.querySelectorAll('.hero, .usos, .todos, .final').forEach((s) => watcher.observe(s));
+  document.querySelectorAll('.portada, .usos, .todos, .final, .cierre, footer').forEach((s) => watcher.observe(s));
 
   if (!calm) {
     // El hilo sigue al lector: la punta va al 70 % de la pantalla en todas las secciones.
@@ -372,8 +410,19 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
   .compra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .compra strong { font-size: 1.4rem; font-weight: 600; white-space: nowrap; }
 
+  .edicion { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .edicion i { width: .35rem; height: .35rem; border-radius: 50%; background: currentColor; }
+  .comparar { text-decoration: underline; text-underline-offset: .3rem; }
+  .botellas { position: relative; isolation: isolate; }
+  .botellas::before { content: ''; position: absolute; z-index: -2; bottom: 4%; width: calc(var(--base) * .94); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#fff5b7aa, #fff5b700); }
+  @media (prefers-reduced-motion: no-preference) { .botella :global(img) { transition: transform .25s ease; } }
+  @media (hover: hover) { .botella:hover :global(img) { transform: translateY(-6px); } }
+  .botella { pointer-events: none; }
+  .botella::before { content: ""; position: absolute; inset: 0 34%; z-index: 1; pointer-events: auto; border-radius: 1rem; }
+  .botella:focus-visible { outline: none; }
+  .botella:focus-visible::before { outline: 3px solid currentColor; }
   /* Hero */
-  .hero { background: var(--fondo); padding-block: clamp(2rem, 5vw, 4rem) var(--cruce); }
+  .portada { background: linear-gradient(120deg, #ffe8a4, var(--fondo) 86%); padding-block: clamp(2rem, 5vw, 4rem) var(--cruce); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-items: center; }
   .hero-texto { max-width: 34rem; padding-right: 1rem; }
   .hero-texto p { margin-block: 1.25rem 1.75rem; font-size: 1.15rem; }
@@ -393,7 +442,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
   .rama :global(.rama-foto) { display: none; }
 
   @media (min-width: 900px) {
-    .hero { min-height: calc(100svh - 4rem); display: grid; align-items: center; }
+    .portada { min-height: calc(100svh - 4rem); display: grid; align-items: center; }
     .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; }
     .botellas { --base: min(40vw, 70svh, 38rem); }
     .rama { top: -4%; right: -10%; width: 40vw; }
@@ -454,10 +503,10 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
   }
 
   /* Todos */
-  .todos { padding-block: clamp(4rem, 9vw, 8rem) var(--cruce); scroll-margin-top: 3rem; }
-  .usos { scroll-margin-top: 3rem; }
-  .repisa { --escena: 17rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 15rem); gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -2rem; padding-inline: 2rem; scroll-padding-inline: 2rem; padding-bottom: 1rem; }
-  .repisa li { scroll-snap-align: start; display: flex; flex-direction: column; background: var(--papel); }
+  .todos { padding-block: clamp(4rem, 9vw, 8rem) var(--cruce); }
+  .usos, .todos { scroll-margin-top: 4rem; }
+  .repisa { --escena: 17rem; display: grid; gap: 1.5rem; }
+  .repisa li { display: flex; flex-direction: column; background: var(--papel); }
   .escena { display: flex; justify-content: center; align-items: flex-end; height: var(--escena); margin-bottom: 1rem; border-bottom: 6px solid var(--fondo); overflow-x: clip; }
   .escena :global(img) { flex: none; height: calc(var(--escena) * var(--alto)); width: auto; max-width: none; margin-bottom: calc(var(--escena) * var(--alto) * -0.038); transition: transform 220ms var(--salida); }
   .marca { font-size: 0.98rem; margin-top: 0.2rem; }
@@ -469,6 +518,47 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
   }
   @media (min-width: 900px) {
     .repisa { --escena: 21rem; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 2rem; overflow: visible; margin: 0; padding: 0; }
+  }
+
+  .todos .encabezado { margin-bottom: 2rem; }
+  .controles:not([hidden]), .controles div { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .controles select, .controles button { border: 1px solid currentColor; padding: .58rem 1rem; border-radius: 2rem; font-weight: 500; cursor: pointer; background: var(--papel); }
+  .controles button[aria-pressed=true] { background: var(--tinta); color: var(--papel); }
+  .controles select { margin-left: auto; }
+  .controles p { width: 100%; margin: .5rem 0 1rem; font-size: .93rem; }
+  .repisa li[hidden] { display: none; }
+  .repisa li { min-width: 0; }
+  .repisa .compra { flex-wrap: wrap; gap: .5rem; }
+  @media (max-width: 899px) {
+    .portada { padding-bottom: 2rem; }
+    .cuerpo { width: calc(100% - 3.25rem); }
+    .hero-texto { padding: 0; }
+    .hero-texto p { margin-block: 1rem 1.25rem; font-size: 1.05rem; }
+    .hero-accion { gap: .9rem; font-size: .96rem; }
+    .hero-accion .boton { padding-inline: 1.1rem; }
+    .rama { top: auto; bottom: min(59vw, 20rem); width: 46vw; }
+    .rama :global(.rama-foto) { display: block; }
+    .repisa { --escena: 12rem; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); margin: 0; padding: 0; gap: 2rem 1rem; overflow: visible; }
+    .repisa li { max-width: 16rem; font-size: .98rem; }
+    .repisa .marca, .repisa .rinde { font-size: .87rem; }
+    .repisa .rinde span { margin: .35rem 0 0; font-size: .8rem; }
+    .repisa .compra { flex-direction: column; align-items: stretch; }
+    .controles select { margin: .4rem 0 0; }
+    .controles button, .controles select { font-size: .94rem; padding: .6rem .8rem; }
+    .recomendado-foto { width: 5rem; }
+    .pestanas button { padding-inline: .6rem; font-size: 1rem; }
+    .usos-grid { gap: 1.25rem; }
+  }
+
+  @media (max-width: 470px) {
+    .controles div { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .controles select { width: 100%; }
+    .controles p { margin-bottom: 0; }
+    .todos { padding-top: 2rem; }
+    .todos .encabezado { margin-bottom: 1.25rem; }
+    .hero-texto p { text-wrap: pretty; }
+    .repisa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .repisa :global(.agregar) { padding-inline: .5rem; }
   }
 
   /* Final */
@@ -514,7 +604,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
   /* Entrada: cae el hilo, suben las botellas. El texto se lee desde el primer momento. */
   @media (prefers-reduced-motion: no-preference) {
     :global(html:has(.landing)) { scroll-behavior: smooth; }
-    .hero :global(.chorro) { animation: caer 1s cubic-bezier(0.5, 0, 0.8, 0.6) both; }
+    .portada :global(.chorro) { animation: caer 1s cubic-bezier(0.5, 0, 0.8, 0.6) both; }
     .hero-texto { animation: subir 0.7s var(--salida) both; }
     .botella { animation: subir 0.8s var(--salida) both 0.16s; }
     .botella:nth-child(2) { animation-delay: 0.04s; }

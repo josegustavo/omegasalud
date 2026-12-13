@@ -66,14 +66,14 @@ export const getHeroImage = (p: Product): ProductImage => p.productImages.mainDe
 export const getSocialImage = (p: Product): ProductImage => p.productImages.social ?? getMainImage(p);
 /** Imagen de las tarjetas: la escena si existe; si no, el producto solo. */
 export const getCardImage = (p: Product): ProductImage => p.productImages.card ?? getMainImage(p);
-/** Galería de la ficha: producto solo, uso, origen, el resto y al final la escena (docs/IMAGENES.md). */
+/** Galería de la ficha: producto solo, uso, detalles y al final la escena (docs/IMAGENES.md). */
 export const getProductGallery = (p: Product): ProductImage[] => {
-  const order = { uso: 0, origen: 1, detalle: 2 } as const;
+  const order = { uso: 0, detalle: 1 } as const;
   const gallery = [...p.productImages.gallery].sort((a, b) => (order[a.kind ?? 'detalle'] ?? 3) - (order[b.kind ?? 'detalle'] ?? 3));
   return [getMainImage(p), ...gallery, ...(p.productImages.card ? [p.productImages.card] : [])];
 };
-/** ¿La galería tiene fotos generadas (uso, origen, escena)? Entonces se avisa que son ilustrativas. */
-export const hasIllustrativeImages = (p: Product) => Boolean(p.productImages.card || p.productImages.gallery.some((g) => g.kind === 'uso' || g.kind === 'origen'));
+/** ¿La galería tiene fotos generadas (uso, escena)? Entonces se avisa que son ilustrativas. */
+export const hasIllustrativeImages = (p: Product) => Boolean(p.productImages.card || p.productImages.gallery.some((g) => g.kind === 'uso'));
 
 /** Landings visibles. Falla el build si apuntan a productos que no existen o están ocultos donde no deben. */
 export async function getLandings(): Promise<Landing[]> {

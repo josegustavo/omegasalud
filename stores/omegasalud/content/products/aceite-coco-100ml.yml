@@ -7,27 +7,31 @@ price: 13.5
 order: 10
 productImages:
   main:
-    src: /images/uploads/aceite-coco-100ml-principal.png
+    src: /images/uploads/aceite-coco-100ml-producto-mxldwhi4.png
     alt: Aceite de Coco Orgánico Olivos del Sur 100 ml - Vista frontal
     title: Aceite de Coco Orgánico Olivos del Sur 100 ml
+  cardBackground: /images/uploads/fondo-oils-coco.webp
   card:
-    src: /images/uploads/aceite-coco-100ml-tarjeta-mxlab4z3.jpg
+    src: /images/uploads/aceite-coco-100ml-tarjeta-mxldwhzu.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
   gallery:
     - src: /images/uploads/coco-uso.jpg
       alt: Plátano maduro frito en aceite de coco
       kind: uso
-    - src: /images/uploads/coco-origen.jpg
-      alt: Racimo de cocos verdes en una palmera
-      kind: origen
   social:
-    src: /images/uploads/aceite-coco-100ml-social-mxlab4z3.jpg
+    src: /images/uploads/aceite-coco-100ml-social-mxldwhzu.jpg
     alt: Aceite de Coco Orgánico Olivos del Sur 100 ml
 categories:
   - aceites
 tags:
   - Orgánico
   - Vegano
+origin:
+  title: ¿De qué parte del coco sale el aceite?
+  text: El aceite se extrae de la pulpa blanca del coco. A diferencia del agua que encuentras al abrir el fruto, la pulpa contiene la grasa que se separa para obtener el aceite.
+  image:
+    src: /images/uploads/coco-origen.jpg
+    alt: Racimo de cocos verdes en una palmera
 description: Aceite de coco orgánico Olivos del Sur de 100 ml en frasco de vidrio. Para cocinar, hornear y preparar postres.
 properties:
   - orgánico certificado (USDA y Unión Europea)

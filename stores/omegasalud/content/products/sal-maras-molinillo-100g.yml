@@ -6,17 +6,30 @@ price: 13.5
 order: 51
 productImages:
   main:
-    src: /images/uploads/sal-maras-molinillo-100g-principal.png
+    src: /images/uploads/sal-maras-molinillo-100g-producto-mxldlhe2.png
     alt: Sal Rosada de Maras Parrillera Nutrimix molinillo 100 g - Vista frontal
     title: Sal Rosada de Maras Parrillera Nutrimix molinillo 100 g
+  card:
+    src: /images/uploads/sal-maras-molinillo-100g-tarjeta-mxldlhwe.jpg
+    alt: Sal Rosada de Maras Parrillera Nutrimix molinillo 100 g
+  gallery:
+    - src: /images/uploads/sal-uso.jpg
+      alt: Sal rosada sobre choclo sancochado con queso fresco
+      kind: uso
   social:
-    src: /images/uploads/sal-maras-molinillo-100g-social.jpg
+    src: /images/uploads/sal-maras-molinillo-100g-social-mxldlhwe.jpg
     alt: Sal Rosada de Maras Parrillera Nutrimix molinillo 100 g
 categories:
   - condimentos
 tags:
   - Gourmet
   - Parrilla
+origin:
+  title: ¿Cómo se obtiene la sal de Maras?
+  text: En Maras, Cusco, el agua de un manantial salado se distribuye en pequeñas pozas. A medida que el sol evapora el agua, quedan cristales de sal que se recogen de las pozas.
+  image:
+    src: /images/uploads/sal-origen.jpg
+    alt: Salineras de Maras, Cusco
 description: Sal rosada de Maras parrillera Nutrimix en molinillo de 100 g. Muele la sal al momento sobre carnes, pollo y verduras.
 properties:
   - sal de Maras, Cusco

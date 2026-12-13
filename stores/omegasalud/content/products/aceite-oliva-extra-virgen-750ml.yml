@@ -19,9 +19,6 @@ productImages:
     - src: /images/uploads/oliva-uso.jpg
       alt: Aceite de oliva sobre un solterito
       kind: uso
-    - src: /images/uploads/oliva-origen.jpg
-      alt: Olivar en un valle seco del sur
-      kind: origen
   social:
     src: /images/uploads/aceite-oliva-extra-virgen-750ml-social-mxlab78z.jpg
     alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 750 ml
@@ -29,6 +26,12 @@ categories:
   - aceites
 tags:
   - Premium
+origin:
+  title: De la aceituna al aceite extra virgen
+  text: Después de la cosecha, las aceitunas se muelen hasta formar una pasta. De esa pasta se separa el aceite por medios mecánicos. El aceite de oliva extra virgen se obtiene sin refinarlo.
+  image:
+    src: /images/uploads/oliva-origen.jpg
+    alt: Olivar en un valle seco del sur
 description: Aceite de oliva extra virgen Premium Olivos del Sur en botella de vidrio de 750 ml. Ideal para ensaladas y platos fríos.
 properties:
   - aceite de oliva extra virgen

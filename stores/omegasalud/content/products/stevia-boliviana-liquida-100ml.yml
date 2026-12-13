@@ -8,26 +8,37 @@ price: 22.5
 order: 24
 productImages:
   main:
-    src: /images/uploads/stevia-boliviana-liquida-100ml-principal.png
+    src: /images/uploads/stevia-boliviana-liquida-100ml-producto-mxlcj6w5.png
     alt: Stevia Líquida La Boliviana 100 ml - Vista frontal
     title: Stevia Líquida La Boliviana 100 ml
+  card:
+    src: /images/uploads/stevia-boliviana-liquida-100ml-tarjeta-mxlcj7by.jpg
+    alt: Stevia líquida La Boliviana de 100 ml entre hojas verdes y gotas de agua
+  gallery:
+    - src: /images/uploads/stevia-boliviana-liquida-100ml-cafe.jpg
+      alt: Una gota de stevia cae en una taza de café junto a un pan con palta
+      kind: uso
   social:
-    src: /images/uploads/stevia-boliviana-liquida-100ml-social.jpg
+    src: /images/uploads/stevia-boliviana-liquida-100ml-social-mxlcj7by.jpg
     alt: Stevia Líquida La Boliviana 100 ml
+origin:
+  title: ¿De dónde viene el dulzor de la stevia?
+  text: Las hojas de la planta Stevia rebaudiana contienen compuestos dulces llamados glucósidos de esteviol. La Boliviana usa hojas de stevia en su endulzante líquido. El cuentagotas te permite ajustar el dulzor sin tener que disolver azúcar en la bebida.
+  image:
+    src: /images/uploads/stevia-rebaudiana-hojas.jpg
+    alt: Hojas verdes de Stevia rebaudiana con pequeñas flores blancas
 categories:
   - endulzantes
 tags:
   - Sin Azúcar
-description: Endulzante líquido con stevia La Boliviana de 100 ml, con cuentagotas y sin maltodextrina. Para bebidas frías o calientes.
+description: Endulza tu café, té o limonada gota a gota. La stevia líquida La Boliviana viene en una botella de 100 ml con cuentagotas.
 properties:
   - endulzante líquido con stevia
   - sin maltodextrina
   - con cuentagotas
   - contenido neto 100 ml
 usage: |
-  ## Cómo usarla
-
-  - **Bebidas:** unas gotas por taza; prueba y ajusta.
+  - **Bebidas:** la etiqueta sugiere de 7 a 10 gotas por 200 ml de bebida fría o caliente. Empieza con unas gotas, mezcla y prueba.
   - **Postres fríos:** gelatinas, yogurt y batidos.
 reference:
   source: Tottus

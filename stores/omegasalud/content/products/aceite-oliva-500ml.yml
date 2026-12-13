@@ -8,11 +8,18 @@ price: 36.9
 order: 15
 productImages:
   main:
-    src: /images/uploads/aceite-oliva-500ml-principal.png
+    src: /images/uploads/aceite-oliva-500ml-producto-mxlcut4q.png
     alt: Aceite de Oliva Olivos del Sur 500 ml vidrio - Vista frontal
     title: Aceite de Oliva Olivos del Sur 500 ml vidrio
+  card:
+    src: /images/uploads/aceite-oliva-500ml-tarjeta-mxlcutha.jpg
+    alt: Aceite de Oliva Olivos del Sur de 500 ml vidrio con salpicaduras de aceite sobre fondo azul petróleo
+  gallery:
+    - src: /images/uploads/landing-oliva-sarten.jpg
+      alt: Aderezo de cebolla, ají y ajo en aceite de oliva
+      kind: uso
   social:
-    src: /images/uploads/aceite-oliva-500ml-social.jpg
+    src: /images/uploads/aceite-oliva-500ml-social-mxlcutha.jpg
     alt: Aceite de Oliva Olivos del Sur 500 ml vidrio
 categories:
   - aceites

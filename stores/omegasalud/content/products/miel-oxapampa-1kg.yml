@@ -15,16 +15,19 @@ productImages:
     - src: /images/uploads/miel-uso.jpg
       alt: Té con limón endulzado con miel y pan francés
       kind: uso
-    - src: /images/uploads/miel-origen.jpg
-      alt: Colmenas en un cerro verde de Oxapampa
-      kind: origen
   social:
-    src: /images/uploads/miel-oxapampa-1kg-social-mxlab6d5.jpg
+    src: /images/uploads/miel-oxapampa-1kg-social-mxldlg2t.jpg
     alt: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg
 categories:
   - miel
   - endulzantes
 tags: []
+origin:
+  title: ¿Qué significa que la miel de Oxapampa sea multifloral?
+  text: Las abejas recogen néctar de distintas flores de la zona de Oxapampa. Como la floración cambia con la temporada, el aroma y el color de esta miel pueden variar entre cosechas.
+  image:
+    src: /images/uploads/miel-origen.jpg
+    alt: Colmenas en un cerro verde de Oxapampa
 description: Miel de abeja multifloral Vivandina de Oxapampa, Perú. Frasco de vidrio de 1 kg para endulzar bebidas y postres.
 properties:
   - miel multifloral

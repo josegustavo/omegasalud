@@ -12,13 +12,14 @@ const store = JSON.parse(readFileSync(`${storeDirAbs}cloudflare.json`, 'utf8')) 
   vars?: Record<string, string>;
 };
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   worker: {
     name: store.workerName,
     domains: store.domains,
     workersDev: true, // URL de la API de administración
     previewUrls: false,
-    assets: { runWorkerFirst: store.prelaunch === true },
+    // En desarrollo Vite debe servir sus propios módulos y estilos.
+    assets: { runWorkerFirst: store.prelaunch === true && mode !== 'development' },
     compatibilityDate: '2026-12-01',
     entrypoint,
     env: {
@@ -35,4 +36,4 @@ export default defineConfig({
       triggers.scheduled({ schedule: '0 * * * *' }),
     ],
   },
-});
+}));

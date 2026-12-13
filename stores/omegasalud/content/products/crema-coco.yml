@@ -9,13 +9,26 @@ productImages:
     src: /images/uploads/crema-coco-principal.png
     alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g - Vista frontal
     title: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
+  card:
+    src: /images/uploads/crema-coco-tarjeta-mxldlchr.jpg
+    alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
+  gallery:
+    - src: /images/uploads/crema-coco-batido.jpg
+      alt: Batido de piña con crema de coco
+      kind: uso
   social:
-    src: /images/uploads/crema-coco-social.jpg
+    src: /images/uploads/crema-coco-social-mxldlchr.jpg
     alt: Crema de Coco Olivos del Sur Frasco de vidrio 285 g
 categories:
   - untables
 tags:
   - Repostería
+origin:
+  title: ¿Qué parte del coco se usa en la crema?
+  text: La pulpa blanca del coco aporta a la crema su textura y su sabor. Al licuarla con piña y hielo, le da cuerpo al batido.
+  image:
+    src: /images/uploads/coco-origen.jpg
+    alt: Cocos verdes en una palmera
 description: Crema de coco Olivos del Sur de 285 g, hecha con pulpa de coco. Ideal para repostería, postres y piña colada.
 properties:
   - elaborada con pulpa de coco

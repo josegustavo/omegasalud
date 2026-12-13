@@ -10,14 +10,27 @@ productImages:
     src: /images/uploads/agave-azul-690g-principal.png
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g - Vista frontal
     title: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g
+  card:
+    src: /images/uploads/agave-azul-690g-tarjeta-mxldlat4.jpg
+    alt: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g
+  gallery:
+    - src: /images/uploads/agave-panqueques.jpg
+      alt: Jarabe de agave sobre panqueques con fresas y plátano
+      kind: uso
   social:
-    src: /images/uploads/agave-azul-690g-social.jpg
+    src: /images/uploads/agave-azul-690g-social-mxldlat4.jpg
     alt: Jarabe de Agave Azul Orgánico Olivos del Sur 690 g
 categories:
   - endulzantes
 tags:
   - Orgánico
   - Vegano
+origin:
+  title: ¿De dónde sale el jarabe de agave?
+  text: El centro del agave se conoce como piña por la forma que tiene cuando se retiran las hojas. De esa parte se obtiene el jugo que se transforma en jarabe.
+  image:
+    src: /images/uploads/agave-planta.jpg
+    alt: Hojas de agave azul en un campo de cultivo
 description: Jarabe de agave azul orgánico Olivos del Sur de 690 g. Endulza bebidas frías y calientes, postres y desayunos.
 properties:
   - orgánico certificado (USDA y Unión Europea)

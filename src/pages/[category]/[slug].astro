@@ -122,7 +122,7 @@ const jsonLd = {
                     }
                 </div>
                 {hasIllustrativeImages(product) && (
-                    <p class="text-xs text-base-content/60">Las fotos de uso, origen y ambiente son ilustrativas.</p>
+                    <p class="text-xs text-base-content/60">Imágenes ilustrativas. El envase puede variar.</p>
                 )}
             </div>
 
@@ -266,6 +266,12 @@ const jsonLd = {
 
                 <div class="divider"></div>
 
+                {store.pickup && (
+                    <details class="border-y border-base-300 py-3">
+                        <summary class="cursor-pointer font-semibold">{store.pickup.title}</summary>
+                        <p class="mt-2 text-sm leading-relaxed">{store.pickup.text}</p>
+                    </details>
+                )}
                 <span data-stock-label={product.id} class="badge hidden mb-3"></span>
                 <div class="flex gap-4">
                     <button
@@ -296,6 +302,23 @@ const jsonLd = {
                 </div>
             </div>
         </div>
+
+        {product.origin && (
+            <section class="mt-14 grid items-center gap-6 md:grid-cols-2 md:gap-12" aria-labelledby="origen">
+                {product.origin.image && (
+                    <figure>
+                        <OptimizedImage src={product.origin.image.src} alt={product.origin.image.alt}
+                            width={900} height={900} loading="lazy"
+                            class="w-full aspect-[3/2] object-cover rounded-2xl" />
+                        <figcaption class="mt-2 text-sm text-base-content/70">Imagen ilustrativa del origen.</figcaption>
+                    </figure>
+                )}
+                <div class:list={["max-w-prose", { "md:col-span-2": !product.origin.image }]}>
+                    <h2 id="origen" class="text-2xl lg:text-3xl font-bold text-balance">{product.origin.title}</h2>
+                    <p class="mt-4 leading-relaxed text-lg">{product.origin.text}</p>
+                </div>
+            </section>
+        )}
 
         <!-- Beneficios y Modo de Uso - Sección completa -->
         {(benefitsHtml || usageHtml) && (
@@ -351,7 +374,7 @@ const jsonLd = {
                 mainImage.removeAttribute("srcset");
                 mainImage.src = src;
                 mainImage.alt = (thumb as HTMLElement).dataset.alt ?? "";
-                // El producto solo va con margen; las fotos de uso, origen y escena llenan el cuadro.
+                // El producto solo va con margen; las fotos de uso, detalle y escena llenan el cuadro.
                 const full = (thumb as HTMLElement).dataset.full === "1";
                 mainImage.classList.toggle("p-4", !full);
                 mainImage.classList.toggle("object-contain", !full);

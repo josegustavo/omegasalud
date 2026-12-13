@@ -121,7 +121,7 @@ productImages:
 **CUÁNTAS IMÁGENES DE GALERÍA INCLUIR:**
 - **Productos simples** (sal, stevia): 1 imagen de contexto
 - **Productos versátiles** (aceites, vinagres): 2-3 imágenes (usos diferentes)
-- **Productos premium** (miel especial, aceite de oliva): 3-4 imágenes (detalle, origen, usos)
+- **Productos premium** (miel especial, aceite de oliva): 3-4 imágenes (detalle, usos, escena). El origen solo acompaña una explicación en `origin`, fuera de la galería.
 
 **TIPOS DE IMÁGENES:**
 
