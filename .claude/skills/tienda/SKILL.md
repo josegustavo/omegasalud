@@ -36,6 +36,10 @@ No inventes precio ni datos: si no hay fuente, déjalo fuera y avisa al usuario.
 
 **Productos desde fotos** (del puesto, de un proveedor): sigue `PRODUCTOS-DESDE-FOTOS.md`, en esta misma carpeta, paso a paso.
 
+**Imágenes:** cada producto lleva producto solo (`main`), escena para la tarjeta (`card`), y en la galería una foto de
+uso y otra de origen (`kind: uso | origen`). Reglas e ideas por producto en `docs/IMAGENES.md`; instrucciones para
+ChatGPT en `IMAGENES-PROMPTS.md`. La etiqueta nunca la dibuja la IA: el producto real se pega con `fotos.mjs escena`.
+
 Para redactar productos nuevos sigue `docs/GUIA-CONTENIDO-PRODUCTOS.md`.
 
 **Packs:** un producto con `pack: [{product: miel, qty: 1}, {product: stevia, qty: 2}]`. Tiene precio propio

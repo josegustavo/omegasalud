@@ -6,6 +6,8 @@
  *   node .claude/skills/tienda/scripts/fotos.mjs comparar <salida.jpg> <carpeta>       hoja con todas las imágenes y su nombre
  *   node .claude/skills/tienda/scripts/fotos.mjs preparar <imagen> <id-producto>       quita el fondo y crea -principal.png y -social.jpg
  *   node .claude/skills/tienda/scripts/fotos.mjs normalizar [id...] [--desde <png>]   mismo encuadre para todas (o las indicadas)
+ *   node .claude/skills/tienda/scripts/fotos.mjs escena <id> <escena.png>              pega el producto real en la escena: -tarjeta.jpg y -social.jpg
+ *   node .claude/skills/tienda/scripts/fotos.mjs foto <imagen> <nombre>                 guarda una foto de uso u origen (jpg 1200 px)
  * «preparar» usa el motor de visión de macOS (necesita swift).
  */
 import { execFileSync } from 'node:child_process';
@@ -107,6 +109,37 @@ async function normalizar(a) {
   }
 }
 
-const cmds = { zonas, detalle, comparar, preparar, normalizar };
+
+/**
+ * Tarjeta (docs/IMAGENES.md): la escena hecha por IA con el hueco vacío al centro y, encima, la foto real del producto
+ * (`main`, ya normalizada) apoyada con una sombra de contacto.
+ */
+async function escena([id, fondo]) {
+  const f = fotosDe(id);
+  if (!f) throw new Error(`sin PNG principal: ${id}`);
+  // Cabe en 66 % del alto y 50 % del ancho según su forma real: botellas delgadas altas, bolsas y frascos anchos.
+  const S = 1000, piso = 0.915;
+  const recorte = await sharp(readFileSync(f.main)).trim({ threshold: 8 }).toBuffer();
+  const prod = await sharp(recorte).resize(Math.round(S * 0.5), Math.round(S * 0.66), { fit: 'inside' }).png().toBuffer();
+  const { width: ancho, height: alto } = await sharp(prod).metadata();
+  const left = Math.round((S - ancho) / 2), top = Math.round(S * piso - alto);
+  const contacto = Buffer.from(`<svg width="${ancho}" height="40"><ellipse cx="${ancho / 2}" cy="20" rx="${ancho * 0.46}" ry="10" fill="#000" fill-opacity=".4"/></svg>`);
+  const base = await sharp(fondo).resize(S, S, { fit: 'cover' }).composite([
+    { input: await sharp(contacto).blur(6).png().toBuffer(), left, top: Math.round(S * piso - 22) },
+    { input: prod, left, top },
+  ]).toBuffer();
+  const up = `${store}/public/images/uploads/${id}`;
+  await sharp(base).jpeg({ quality: 86, mozjpeg: true }).toFile(`${up}-tarjeta.jpg`);
+  await sharp(base).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 84, mozjpeg: true }).toFile(`${up}-social.jpg`);
+  console.log(`${up}-tarjeta.jpg`);
+}
+
+async function foto([src, nombre]) {
+  const out = `${store}/public/images/uploads/${nombre}.jpg`;
+  await sharp(src).resize(1200, 1200, { fit: 'inside' }).jpeg({ quality: 85, mozjpeg: true }).toFile(out);
+  console.log(out);
+}
+
+const cmds = { zonas, detalle, comparar, preparar, normalizar, escena, foto };
 if (!cmds[cmd]) { console.log('Comandos: ' + Object.keys(cmds).join(', ')); process.exit(1); }
 await cmds[cmd](a);

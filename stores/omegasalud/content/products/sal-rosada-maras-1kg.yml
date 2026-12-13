@@ -8,6 +8,16 @@ productImages:
     src: /images/uploads/sal-rosada-maras-1kg-principal.png
     alt: Sal Rosada de Maras Gourmet Nutrimix Bolsa 1 kg - Vista frontal
     title: Sal Rosada de Maras Gourmet Nutrimix Bolsa 1 kg
+  card:
+    src: /images/uploads/sal-rosada-maras-1kg-tarjeta.jpg
+    alt: Sal rosada de Maras entre terrazas de cristales de sal
+  gallery:
+    - src: /images/uploads/sal-uso.jpg
+      alt: Sal rosada sobre choclo sancochado con queso fresco
+      kind: uso
+    - src: /images/uploads/sal-origen.jpg
+      alt: Salineras de Maras, Cusco
+      kind: origen
   social:
     src: /images/uploads/sal-rosada-maras-1kg-social.jpg
     alt: Sal Rosada de Maras Gourmet Nutrimix Bolsa 1 kg

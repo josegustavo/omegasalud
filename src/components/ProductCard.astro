@@ -1,7 +1,7 @@
 ---
 import OptimizedImage from './OptimizedImage.astro';
 import type { Product } from '../lib/schemas';
-import { fullName, getMainImage, productUrl as urlOf } from '../lib/catalog';
+import { fullName, getCardImage, getMainImage, productUrl as urlOf } from '../lib/catalog';
 import { store } from '../lib/store';
 
 type Props = Product & { variants?: Product[] };
@@ -10,9 +10,11 @@ const { variants = [], ...product } = Astro.props;
 const hasVariants = variants.length > 1;
 const { id, name, price, originalPrice, brand, presentation, tags = [] } = product;
 const main = getMainImage(product);
-const image = main.src;
-const imageAlt = main.alt;
-const imageTitle = main.title || name;
+const image = main.src; // el carrito muestra el producto solo
+const card = getCardImage(product);
+const isScene = card !== main;
+const imageAlt = card.alt;
+const imageTitle = card.title || name;
 const currency = store.commerce.currencySymbol;
 
 const discount = originalPrice
@@ -66,16 +68,28 @@ const getTagStyle = (tag: string) => {
         )
     }
 
-    <a href={productUrl} class="block relative pt-8 px-6 pb-2">
-        <OptimizedImage
-            src={image}
-            alt={imageAlt}
-            title={imageTitle}
-            width={400}
-            height={400}
-            loading="lazy"
-            class="h-52 w-full object-contain group-hover:scale-105 transition-transform duration-500"
-        />
+    <a href={productUrl} class:list={["block relative", isScene ? "aspect-square overflow-hidden" : "pt-8 px-6 pb-2"]}>
+        {isScene ? (
+            <OptimizedImage
+                src={card.src}
+                alt={imageAlt}
+                title={imageTitle}
+                width={600}
+                height={600}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+            />
+        ) : (
+            <OptimizedImage
+                src={image}
+                alt={imageAlt}
+                title={imageTitle}
+                width={400}
+                height={400}
+                loading="lazy"
+                class="h-52 w-full object-contain group-hover:scale-105 transition-transform duration-500"
+            />
+        )}
         
         <!-- Tags - Bottom Left of Image -->
         {tags.length > 0 && (

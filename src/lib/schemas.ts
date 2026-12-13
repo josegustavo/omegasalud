@@ -8,6 +8,8 @@ export const imageSchema = z.object({
   src: z.string().min(1),
   alt: z.string().min(1),
   title: z.string().optional(),
+  /** Tipo de foto de galería (docs/IMAGENES.md): uso en casa, origen de la materia prima o detalle del envase. */
+  kind: z.enum(['uso', 'origen', 'detalle']).optional(),
 });
 
 export const productSchema = z
@@ -20,7 +22,10 @@ export const productSchema = z
     /** Precio anterior (tachado). 0 o vacío = sin descuento. */
     originalPrice: z.preprocess((v) => (v === 0 || v === null || v === '' ? undefined : v), z.number().positive().optional()),
     productImages: z.object({
+      /** Producto solo, fondo transparente, encuadre único (fotos.mjs normalizar). Carrito, landing, ficha. */
       main: imageSchema,
+      /** Escena de la tarjeta: el producto real con su materia prima (fotos.mjs escena). Listados. */
+      card: imageSchema.optional(),
       mainDecorated: imageSchema.optional(),
       gallery: z.array(imageSchema).default([]),
       social: imageSchema.optional(),

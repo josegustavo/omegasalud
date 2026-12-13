@@ -7,7 +7,7 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import { fullName, getCategories, getLandingOf, groupVariants, getMainImage, getProductGallery, getProducts, getSocialImage, productUrl } from "../../lib/catalog";
+import { fullName, getCategories, getLandingOf, groupVariants, hasIllustrativeImages, getMainImage, getProductGallery, getProducts, getSocialImage, productUrl } from "../../lib/catalog";
 import { store } from "../../lib/store";
 
 // Una ruta por cada categoría del producto; la canónica es la de su primera categoría.
@@ -103,7 +103,10 @@ const jsonLd = {
                             <button
                                 class="w-20 h-20 rounded-lg border-2 border-transparent hover:border-primary overflow-hidden transition-all thumbnail"
                                 data-src={img.src}
+                                data-alt={img.alt}
+                                data-full={index > 0 ? "1" : "0"}
                                 title={img.title}
+                                aria-label={`Ver foto: ${img.alt}`}
                             >
                                 <OptimizedImage
                                     src={img.src}
@@ -118,6 +121,9 @@ const jsonLd = {
                         ))
                     }
                 </div>
+                {hasIllustrativeImages(product) && (
+                    <p class="text-xs text-base-content/60">Las fotos de uso, origen y ambiente son ilustrativas.</p>
+                )}
             </div>
 
             <!-- Product Info -->
@@ -342,7 +348,14 @@ const jsonLd = {
         thumb.addEventListener("click", () => {
             const src = (thumb as HTMLElement).dataset.src;
             if (src && mainImage) {
+                mainImage.removeAttribute("srcset");
                 mainImage.src = src;
+                mainImage.alt = (thumb as HTMLElement).dataset.alt ?? "";
+                // El producto solo va con margen; las fotos de uso, origen y escena llenan el cuadro.
+                const full = (thumb as HTMLElement).dataset.full === "1";
+                mainImage.classList.toggle("p-4", !full);
+                mainImage.classList.toggle("object-contain", !full);
+                mainImage.classList.toggle("object-cover", full);
                 // Update active state
                 thumbnails.forEach((t) => t.classList.remove("border-primary"));
                 thumb.classList.add("border-primary");

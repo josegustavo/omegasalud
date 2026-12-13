@@ -10,6 +10,16 @@ productImages:
     src: /images/uploads/aceite-coco-100ml-principal.png
     alt: Aceite de Coco Orgánico Olivos del Sur 100 ml - Vista frontal
     title: Aceite de Coco Orgánico Olivos del Sur 100 ml
+  card:
+    src: /images/uploads/aceite-coco-100ml-tarjeta.jpg
+    alt: Aceite de coco con un coco partido en dos salpicando
+  gallery:
+    - src: /images/uploads/coco-uso.jpg
+      alt: Plátano maduro frito en aceite de coco
+      kind: uso
+    - src: /images/uploads/coco-origen.jpg
+      alt: Racimo de cocos verdes en una palmera
+      kind: origen
   social:
     src: /images/uploads/aceite-coco-100ml-social.jpg
     alt: Aceite de Coco Orgánico Olivos del Sur 100 ml

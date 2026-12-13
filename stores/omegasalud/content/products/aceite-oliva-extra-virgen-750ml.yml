@@ -12,6 +12,16 @@ productImages:
     src: /images/uploads/aceite-oliva-extra-virgen-750ml-principal.png
     alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 750 ml - Vista frontal
     title: Aceite de Oliva Extra Virgen Premium Olivos del Sur 750 ml
+  card:
+    src: /images/uploads/aceite-oliva-extra-virgen-750ml-tarjeta.jpg
+    alt: Aceite de oliva extra virgen bajo una rama de olivo
+  gallery:
+    - src: /images/uploads/oliva-uso.jpg
+      alt: Aceite de oliva sobre un solterito
+      kind: uso
+    - src: /images/uploads/oliva-origen.jpg
+      alt: Olivar en un valle seco del sur
+      kind: origen
   social:
     src: /images/uploads/aceite-oliva-extra-virgen-750ml-social.jpg
     alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 750 ml
