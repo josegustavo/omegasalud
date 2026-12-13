@@ -21,6 +21,7 @@ export default defineConfig({
       // Secretos: se cargan con `cf deploy --secrets-file` o .dev.vars en local.
       EVOLUTION_API_TOKEN: bindings.secret(),
       ADMIN_TOKEN: bindings.secret(),
+      WHATSAPP_WEBHOOK_TOKEN: bindings.secret(),
     },
     triggers: [
       // Cada hora: cancela pedidos vencidos. 13:00 UTC (8:00 Lima): resumen diario.

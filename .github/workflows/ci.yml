@@ -24,3 +24,4 @@ jobs:
           STORE: ${{ matrix.store }}
           EVOLUTION_API_TOKEN: ci
           ADMIN_TOKEN: ci-token-not-used-0123456789
+          WHATSAPP_WEBHOOK_TOKEN: ci-token-not-used-0123456789

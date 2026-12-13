@@ -170,7 +170,13 @@ export const storeSchema = z.object({
       dailySummaryHourUtc: z.number().int().min(0).max(23).default(13),
     })
     .prefault({}),
-  messages: z.object({ orderConfirmation: z.string() }),
+  messages: z.object({
+    orderConfirmation: z.string(),
+    /** Segundo mensaje tras el pedido, a quien aún no mandó su ubicación. {name} */
+    askLocation: z.string(),
+    /** Segundo mensaje a quien ya la mandó antes. {name} {location} */
+    confirmLocation: z.string(),
+  }),
 });
 
 export type Product = z.infer<typeof productSchema> & { id: string };

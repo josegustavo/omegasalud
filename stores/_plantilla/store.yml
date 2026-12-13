@@ -75,3 +75,19 @@ messages:
     {items}
 
     Pronto nos pondremos en contacto contigo para coordinar la entrega y el pago.
+
+  # Segundo mensaje. Variables: {name}. A quien todavía no nos mandó su ubicación.
+  askLocation: |-
+    ¿A dónde te lo enviamos? 📍
+
+    Mándanos tu ubicación por aquí: toca el clip 📎 (o el +), luego *Ubicación* y *Enviar mi ubicación actual*. Si no estás en casa, escríbenos la dirección y una referencia.
+
+    La guardaremos para tu próximo pedido.
+
+  # Segundo mensaje. Variables: {name} {location}. A quien ya nos la mandó antes.
+  confirmLocation: |-
+    ¿Te lo enviamos a la misma dirección de la última vez? 📍
+
+    {location}
+
+    Si es otra, mándanos tu nueva ubicación por aquí.

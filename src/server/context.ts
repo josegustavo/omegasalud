@@ -7,6 +7,8 @@ import { getAllProducts } from '../lib/catalog';
 export interface StoreEnv extends WhatsappEnv {
   STORE_DB: DB;
   ADMIN_TOKEN?: string;
+  /** Clave con la que Evolution se identifica en /api/whatsapp. */
+  WHATSAPP_WEBHOOK_TOKEN?: string;
 }
 
 export const storeEnv = env as unknown as StoreEnv;
