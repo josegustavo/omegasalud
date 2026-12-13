@@ -1,6 +1,11 @@
-title: Coco, Aceites y Endulzantes
-description: Aceite de coco orgánico en cuatro tamaños, agave azul, miel y algarrobina. Envío gratis en zonas cercanas según tu compra.
-buttonText: Ver Aceites
-link: /categoria/aceites
-bgClass: bg-linear-to-br from-orange-100 via-amber-50 to-yellow-100
-image: /images/uploads/banner-2.png
+order: 2
+title: Dulzor natural
+description: Azúcar de coco, miel de abeja y jarabe de agave para tus desayunos y postres.
+buttonText: Ver endulzantes
+link: /categoria/endulzantes
+image: /images/uploads/hero-dulzor.webp
+tone: aqua
+products:
+  - { id: azucar-coco-500g, x: 39, size: 79, floor: 17 }
+  - { id: miel-abeja-olivos-500g, x: 68, size: 69, floor: 14 }
+  - { id: agave-azul-360g, x: 53, size: 59, floor: 8 }

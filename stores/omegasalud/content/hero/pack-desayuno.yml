@@ -1,6 +1,11 @@
-title: Aceites para tu Cocina
-description: Oliva, palta y coco de marcas peruanas, con entrega en tu casa.
-buttonText: Ver Aceites
-link: /categoria/aceites
-image: /images/uploads/aceites-1.png
-bgClass: bg-linear-to-br from-green-100 via-emerald-50 to-teal-100
+order: 3
+title: Aceite de oliva
+description: Compara variedades y tamaños para elegir el aceite que mejor va con tu cocina.
+buttonText: Explorar aceites de oliva
+link: /aceite-de-oliva
+image: /images/uploads/hero-oliva.webp
+tone: olive
+products:
+  - { id: aceite-oliva-extra-virgen-bioselva-1l, x: 50, size: 85, floor: 16 }
+  - { id: aceite-oliva-500ml, x: 65, size: 77, floor: 12 }
+  - { id: aceite-oliva-extra-virgen-250ml, x: 35, size: 66, floor: 9 }

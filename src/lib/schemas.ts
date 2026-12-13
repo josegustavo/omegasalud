@@ -95,6 +95,14 @@ export const categorySchema = z.object({
 });
 
 export const heroSchema = z.object({
+  tone: z.enum(['emerald', 'aqua', 'olive']).default('emerald'),
+  /** Centro horizontal (% del ancho), tamaño y margen inferior (% del alto de la escena). */
+  products: z.array(z.object({
+    id: z.string().min(1),
+    x: z.number().min(0).max(100),
+    size: z.number().positive().max(100),
+    floor: z.number().min(0).max(100),
+  }).refine(p => p.floor + p.size * 0.88 <= 100, 'El envase sobresale por arriba')).default([]),
   title: z.string(),
   description: z.string().default(''),
   buttonText: z.string().default('Ver más'),

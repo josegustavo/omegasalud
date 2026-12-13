@@ -1,6 +1,11 @@
-title: Naturalmente Saludable
-description: Descubre nuestra selección de productos naturales para tu bienestar. Aceites, agave, miel, sales y más, con envíos a Lima y provincias.
-buttonText: Ver Productos
+order: 1
+title: Naturalmente saludable
+description: Aceites, miel y más productos naturales que nuestra familia elige para tu mesa.
+buttonText: Ver productos
 link: "#products"
-bgClass: bg-linear-to-br from-primary/10 via-base-100 to-secondary/10
-image: /images/uploads/banner-1.png
+image: /images/uploads/hero-seleccion.webp
+tone: emerald
+products:
+  - { id: aceite-palta, x: 52, size: 84, floor: 17 }
+  - { id: miel-oxapampa-1kg, x: 36, size: 69, floor: 13 }
+  - { id: aceite-coco-200ml, x: 66, size: 52, floor: 10 }
