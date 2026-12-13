@@ -4,12 +4,17 @@ on:
   push:
     branches: [main]
 
+env:
+  CF_SEND_TELEMETRY: "false"
+
 jobs:
   test-build:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         store: [omegasalud]
+    env:
+      STORE: ${{ matrix.store }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -20,8 +25,50 @@ jobs:
       - run: npm test
       - name: Build ${{ matrix.store }}
         run: npm run build
+      - name: Validar el despliegue (sin subir nada)
+        run: npx cf deploy --prebuilt --dry-run
+
+  # Solo en main: migra D1 y despliega el Worker (omegasalud.net).
+  deploy:
+    needs: test-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-${{ matrix.store }}
+      cancel-in-progress: false
+    strategy:
+      matrix:
+        store: [omegasalud]
+    environment:
+      name: produccion
+      url: https://omegasalud.net
+    env:
+      STORE: ${{ matrix.store }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Migraciones de D1
+        run: npm run db:migrate
+      - name: Desplegar
         env:
-          STORE: ${{ matrix.store }}
-          EVOLUTION_API_TOKEN: ci
-          ADMIN_TOKEN: ci-token-not-used-0123456789
-          WHATSAPP_WEBHOOK_TOKEN: ci-token-not-used-0123456789
+          EVOLUTION_API_TOKEN: ${{ secrets.EVOLUTION_API_TOKEN }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          WHATSAPP_WEBHOOK_TOKEN: ${{ secrets.WHATSAPP_WEBHOOK_TOKEN }}
+        run: |
+          # Solo los nombres: cf toma los valores del entorno.
+          printf 'EVOLUTION_API_TOKEN=\nADMIN_TOKEN=\nWHATSAPP_WEBHOOK_TOKEN=\n' > "$RUNNER_TEMP/secrets.env"
+          npx cf deploy --prebuilt --secrets-file "$RUNNER_TEMP/secrets.env" \
+            --message "CI ${GITHUB_SHA::7}"
+      - name: Comprobar el dominio
+        run: |
+          for u in https://omegasalud.net/ https://www.omegasalud.net/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --retry 5 --retry-delay 5 --retry-all-errors "$u")
+            echo "$u -> $code"; test "$code" = 200
+          done
