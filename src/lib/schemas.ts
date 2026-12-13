@@ -185,6 +185,10 @@ export const storeSchema = z.object({
   name: z.string(),
   shortName: z.string(),
   tagline: z.string().default(''),
+  localDelivery: z.object({
+    freeFrom: z.number().nonnegative(),
+    fee: z.number().nonnegative(),
+  }).optional(),
   pickup: z.object({
     title: z.string().min(1),
     text: z.string().min(1),
@@ -243,6 +247,12 @@ export const storeSchema = z.object({
     .prefault({}),
   inventory: z
     .object({ lowStockThreshold: z.number().int().nonnegative().default(3) })
+    .prefault({}),
+  search: z
+    .object({
+      /** Palabras que significan lo mismo para quien busca: [[ajonjolí, sésamo], [kión, jengibre]]. */
+      synonyms: z.array(z.array(z.string().min(1)).min(2)).default([]),
+    })
     .prefault({}),
   notifications: z
     .object({

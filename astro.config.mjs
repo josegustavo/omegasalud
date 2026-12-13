@@ -27,7 +27,8 @@ export default defineConfig({
 
   build: { inlineStylesheets: 'auto' },
 
-  integrations: [sitemap()],
+  // /buscar es noindex: fuera del sitemap.
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/buscar') })],
 
   adapter: cloudflare({
     // Imágenes optimizadas a WebP en el build.

@@ -16,7 +16,7 @@ Las últimas doce presentaciones conservan sus fondos. Para los packs, Bioselva,
 
 ## Comportamiento y mantenimiento
 
-El inicio agrupa variantes en 36 tarjetas. En ProductCard la base ocupa un cuadrado del 75 % y se apoya sobre el fondo fijo. Al pasar el cursor o enfocar con teclado, el envase crece un 10 % en 300 ms. Con movimiento reducido conserva su tamaño. Los distintivos quedan arriba para no tapar etiquetas. La ficha y las redes mantienen versiones compuestas. El carrito y la repisa de la landing usan la base.
+El inicio agrupa variantes en 36 tarjetas. En ProductCard la base ocupa un cuadrado del 75 % y se apoya sobre el fondo fijo. Al pasar el cursor o enfocar con teclado, el envase crece un 10 % en 300 ms. Con movimiento reducido conserva su tamaño. Los distintivos de 12 px se apilan abajo a la izquierda. El inicio y las categorías muestran cuatro columnas desde 1280 px, tres desde 1024 px y dos desde 640 px. La ficha y las redes mantienen versiones compuestas. El carrito y la repisa de la landing usan la base.
 
 1. Para sustituir un envase, contrastar diseño, sellos, tapa, colores y contenido con el mismo formato. Revisar el recorte al 100 % sobre blanco, negro y color. Comparar también con el lote físico antes de vender, en especial el texto pequeño y las advertencias. Las reconstrucciones son ilustrativas.
 2. Ejecutar fotos.mjs normalizar con --desde y luego escena con el fondo de la tabla. El script reutiliza los archivos fondo-*.webp de uploads. Si recibe una escena nueva, genera un WebP identificado por su contenido. No borrar fondos usados por otras variantes.

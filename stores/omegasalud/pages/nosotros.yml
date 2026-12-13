@@ -1,53 +1,60 @@
-title: "Nosotros"
-subtitle: "Conoce nuestra historia y compromiso con tu bienestar"
-heroImage: "/images/uploads/nosotros-banner.png"
+title: Nosotros
+subtitle: Conoce nuestra historia y compromiso con tu bienestar
+heroImage: /images/uploads/nosotros-banner.png
 
-intro: "En **Omega Salud**, nos dedicamos a llevar bienestar a tu hogar a través de productos naturales de la más alta calidad. Creemos que la salud comienza con lo que consumimos, por eso seleccionamos cuidadosamente cada producto que ofrecemos."
+intro: Somos **Simón y Prudencia**, la familia detrás de **Omega Salud**. Elegimos para nuestra tienda los mismos productos naturales que llevamos a nuestra mesa. Te atendemos por WhatsApp y hacemos envíos a Lima y provincias.
 
 mission:
-  title: "Nuestra Misión"
-  content: "Fomentar un estilo de vida saludable ofreciendo alternativas naturales, libres de químicos y procesados. Trabajamos de la mano con productores locales comprometidos con la calidad y el respeto al medio ambiente, llevando lo mejor de la naturaleza directamente a tu mesa."
+  title: Nuestra Misión
+  content: Facilitar que más familias encuentren productos naturales de calidad. Trabajamos con productores locales y te ayudamos a elegir entre las distintas variedades y presentaciones.
 
 vision:
-  title: "Nuestra Visión"
-  content: "Ser el referente principal en productos naturales y saludables en Huaycán y Lima Este, reconocidos por nuestra calidad, servicio personalizado y compromiso genuino con el bienestar de nuestros clientes y sus familias."
+  title: Nuestra Visión
+  content: Queremos que las familias de todo el Perú puedan comprar productos naturales con la misma confianza con la que nos harían un encargo en persona.
 
 whyUs:
-  title: "¿Por qué elegirnos?"
+  title: ¿Por qué elegirnos?
   items:
-    - title: "Calidad Garantizada"
-      description: "Seleccionamos rigurosamente cada producto, trabajando solo con proveedores certificados que comparten nuestros estándares de calidad."
-      icon: "✓"
-    - title: "Atención Personalizada"
-      description: "Te asesoramos en tu compra vía WhatsApp. Resolvemos tus dudas y te ayudamos a elegir los productos ideales para ti y tu familia."
-      icon: "💬"
-    - title: "Entrega Rápida"
-      description: "Llevamos tu pedido lo más cerca a tu casa en Huaycán, Ate y zonas aledañas. ¡Incluso el mismo día en zonas seleccionadas!"
-      icon: "🚚"
-    - title: "Precios Justos"
-      description: "Ofrecemos productos de calidad premium a precios accesibles, porque creemos que cuidar tu salud no debería ser un lujo."
-      icon: "💰"
+    - title: Calidad seleccionada
+      description: Conocemos a nuestros proveedores y probamos cada producto antes de ofrecerlo.
+      icon: quality
+    - title: Atención personalizada
+      description: Si tienes dudas sobre un producto, escríbenos. Te contamos qué presentaciones tenemos y cuánto cuestan.
+      icon: chat
+    - title: Envíos a Lima y provincias
+      description: Envío gratis en zonas cercanas según el monto de tu compra. Para otros destinos, cotizamos por WhatsApp.
+      icon: truck
+    - title: Compra con confianza
+      description: Confirmamos contigo los productos, los precios y el costo de envío antes de preparar tu pedido.
+      icon: price
 
 history:
-  title: "Nuestra Historia"
-  image: "/images/uploads/nosotros-mercado.png"
-  content: |
-    Todo comenzó cuando Simón y Prudencia, por experiencias personales de salud, se dieron cuenta de la importancia de cuidar lo que consumían. Al buscar productos naturales de calidad en Huaycán, descubrieron que las opciones eran muy limitadas y conseguir algo tan simple como aceite de coco orgánico o miel pura requería viajar hasta el centro de Lima.
+  title: Nuestra Historia
+  image: /images/uploads/nosotros-mercado.png
+  content: |-
+    A raíz de algunas experiencias de salud que vivimos en familia, empezamos a prestar más atención a lo que comíamos. Nos costaba encontrar productos naturales de calidad cerca de casa, así que viajábamos al centro de Lima para comprar aceite de coco orgánico y miel pura.
 
-    Lo que empezó como compras para consumo propio, pronto se convirtió en pedidos para familiares y vecinos. "¿Me puedes traer stevia?", "¿Tienes más de ese vinagre de manzana?", eran preguntas cada vez más frecuentes. Así nació **Omega Salud**, un nombre que representa lo esencial para una vida plena y equilibrada.
+    «¿Me puedes traer stevia?» «¿Tienes más de ese vinagre de manzana?» Cada vez que íbamos a comprar para la casa, volvíamos con más encargos de familiares y vecinos.
 
-    Hoy seguimos siendo ese emprendimiento familiar que prioriza la calidad sobre la cantidad. Conocemos personalmente a nuestros proveedores, probamos cada producto antes de ofrecerlo, y tratamos a cada cliente como parte de nuestra familia.
+    Así nació **Omega Salud**. Para nosotros, ese nombre representa lo esencial para una vida plena y equilibrada.
+
+    Hoy seguimos trabajando en familia. Para nosotros, la calidad importa más que la cantidad. Conocemos personalmente a nuestros proveedores, probamos cada producto antes de ofrecerlo y te atendemos con el mismo cariño que a nuestra familia.
 
     **Gracias por confiar en nosotros. Gracias por ser parte de esta historia.**
+  imageAlt: El dueño de Omega Salud junto a la vitrina de productos naturales
 
 values:
-  title: "Nuestros Valores"
+  title: Nuestros Valores
   items:
-    - name: "Honestidad"
-      description: "Transparencia total en lo que vendemos y cómo lo vendemos."
-    - name: "Calidad"
-      description: "Solo ofrecemos productos que consumiríamos nosotros mismos."
-    - name: "Compromiso"
-      description: "Tu satisfacción es nuestra prioridad número uno."
-    - name: "Comunidad"
-      description: "Apoyamos a productores locales y el comercio justo."
+    - name: Honestidad
+      icon: honesty
+      description: Transparencia total en lo que vendemos y cómo lo vendemos.
+    - name: Calidad
+      icon: award
+      description: Solo ofrecemos productos que consumiríamos nosotros mismos.
+    - name: Compromiso
+      icon: heart
+      description: Tu satisfacción es nuestra prioridad número uno.
+    - name: Comunidad
+      icon: people
+      description: Apoyamos a productores locales y el comercio justo.

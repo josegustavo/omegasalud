@@ -9,6 +9,17 @@ import Footer from "../components/Footer.astro";
 import { store as siteConfig, storeWhatsappUrl } from "../lib/store";
 import nosotrosData from "@store/pages/nosotros.yml";
 
+const icons: Record<string, string> = {
+    honesty: "M12 3v17M5 6h14M7 21h10M5 6l-4 9h8ZM19 6l-4 9h8ZM1 15q4 5 8 0m6 0q4 5 8 0",
+    award: "M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM9 9l2 2 4-4M7 14l-2 8 7-3 7 3-2-8",
+    heart: "M12 21 4 13C-2 6 6-1 12 6c6-7 14 0 8 7ZM8 11l3 3 5-5",
+    people: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM5 21v-2a7 6 0 0 1 14 0v2M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M1 19v-1q0-4 4-4m18 5v-1q0-4-4-4",
+    quality: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6",
+    chat: "M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5ZM8 10h8m-8 4h5",
+    truck: "M5 17H2V5h12v12H9m5-9h4l4 5v4h-2m-4 0h-2M9 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm11 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z",
+    price: "M3 3h9l10 10-9 9L3 12ZM9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z",
+};
+
 // Simple markdown to HTML (for bold text)
 const renderMarkdown = (text: string) => {
     return text
@@ -26,12 +37,12 @@ const renderMarkdown = (text: string) => {
             <OptimizedImage
                 src={nosotrosData.heroImage}
                 alt={nosotrosData.title}
-                width={1920}
-                height={400}
+                width={1536}
+                height={672}
                 loading="eager"
                 class="w-full h-full object-cover"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+            <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
                 <div class="container mx-auto">
                     <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">{nosotrosData.title}</h1>
@@ -40,7 +51,7 @@ const renderMarkdown = (text: string) => {
             </div>
         </section>
 
-        <div class="container mx-auto px-4 py-12">
+        <div class="max-w-6xl mx-auto px-4 py-12">
             <!-- Intro -->
             <section class="max-w-3xl mx-auto mb-16">
                 <p class="text-xl leading-relaxed text-base-content/80" set:html={renderMarkdown(nosotrosData.intro)} />
@@ -64,9 +75,11 @@ const renderMarkdown = (text: string) => {
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {nosotrosData.whyUs.items.map((item: any) => (
                         <div class="bg-base-200 rounded-2xl p-6 text-center hover:shadow-lg transition-shadow">
-                            <span class="text-4xl mb-4 block">{item.icon}</span>
+                            <svg class="mx-auto mb-4 text-primary" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d={icons[item.icon]} />
+                            </svg>
                             <h3 class="text-lg font-bold mb-2">{item.title}</h3>
-                            <p class="text-sm text-base-content/60">{item.description}</p>
+                            <p class="text-sm text-base-content/80">{item.description}</p>
                         </div>
                     ))}
                 </div>
@@ -78,16 +91,16 @@ const renderMarkdown = (text: string) => {
                     <div>
                         <OptimizedImage
                             src={nosotrosData.history.image}
-                            alt={nosotrosData.history.title}
-                            width={600}
-                            height={400}
+                            alt={nosotrosData.history.imageAlt ?? nosotrosData.history.title}
+                            width={1344}
+                            height={768}
                             loading="lazy"
-                            class="w-full h-80 object-cover rounded-2xl shadow-lg"
+                            class="w-full aspect-[1.5] object-cover object-left rounded-2xl shadow-lg"
                         />
                     </div>
                     <div>
                         <h2 class="text-3xl font-bold mb-6">{nosotrosData.history.title}</h2>
-                        <div class="prose prose-lg text-base-content/70">
+                        <div class="space-y-4 text-lg leading-relaxed text-base-content/80">
                             <p set:html={renderMarkdown(nosotrosData.history.content)} />
                         </div>
                     </div>
@@ -101,10 +114,12 @@ const renderMarkdown = (text: string) => {
                     {nosotrosData.values.items.map((value: any) => (
                         <div class="text-center">
                             <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <span class="text-primary text-2xl font-bold">{value.name.charAt(0)}</span>
+                                <svg class="text-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d={icons[value.icon]} />
+                                </svg>
                             </div>
                             <h3 class="text-lg font-bold mb-2">{value.name}</h3>
-                            <p class="text-sm text-base-content/60">{value.description}</p>
+                            <p class="text-sm text-base-content/80">{value.description}</p>
                         </div>
                     ))}
                 </div>
@@ -113,7 +128,7 @@ const renderMarkdown = (text: string) => {
             <!-- CTA -->
             <section class="text-center mt-16">
                 <h2 class="text-2xl font-bold mb-4">¿Listo para comenzar tu camino hacia una vida más saludable?</h2>
-                <p class="text-base-content/60 mb-6">Explora nuestros productos o contáctanos por WhatsApp</p>
+                <p class="text-base-content/80 mb-6">Explora nuestros productos o contáctanos por WhatsApp</p>
                 <div class="flex flex-wrap justify-center gap-4">
                     <a href="/#products" class="btn btn-primary btn-lg rounded-full px-8">
                         Ver Productos

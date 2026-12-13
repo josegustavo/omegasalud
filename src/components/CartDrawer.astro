@@ -1,8 +1,11 @@
 ---
+import { toCents } from "../lib/money";
 import { store } from "../lib/store";
 import { whatsappUrl } from "../lib/phone";
 
 const { dialCode, mobilePattern, mobilePlaceholder, currencySymbol } = store.commerce;
+const delivery = store.localDelivery;
+const totalLabel = delivery ? "Productos" : "Total";
 const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
 ---
 
@@ -17,8 +20,8 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
     </div>
 
     <!-- Cart Content (Items + Form) -->
-    <div id="cart-content" class="flex flex-col flex-1 overflow-hidden">
-        <div id="cart-items" class="flex-1 overflow-y-auto space-y-4">
+    <div id="cart-content" class="flex flex-col flex-1 overflow-y-auto">
+        <div id="cart-items" class="min-h-32 flex-1 overflow-y-auto space-y-4">
             <!-- Cart items will be inserted here -->
         </div>
 
@@ -33,13 +36,22 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
                     </div>
                     <div>
                         <p class="font-bold text-emerald-800 text-sm">Pago y entrega</p>
-                        <p class="text-xs text-emerald-700 mt-0.5">Coordinamos por WhatsApp el costo del envío y la forma de pago según tu zona.</p>
+                        {delivery ? (
+                            <div class="text-sm text-emerald-800 mt-1 space-y-1">
+                                <p id="local-delivery" aria-live="polite"
+                                    data-free-from={toCents(delivery.freeFrom)}
+                                    data-fee={toCents(delivery.fee)}></p>
+                                <p class="text-xs">Para otras zonas, cotizamos por WhatsApp. Recojo gratis en tienda.</p>
+                            </div>
+                        ) : (
+                            <p class="text-xs text-emerald-700 mt-0.5">Coordinamos por WhatsApp el costo del envío y la forma de pago según tu zona.</p>
+                        )}
                     </div>
                 </div>
             </div>
 
             <div class="flex justify-between items-center mb-4">
-                <span class="text-lg font-bold">Total:</span>
+                <span class="text-lg font-bold">{totalLabel}:</span>
                 <span id="cart-total" class="text-2xl font-bold text-primary"
                     >{currencySymbol} 0.00</span
                 >
@@ -132,7 +144,7 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
                     <!-- Items will be inserted here -->
                 </div>
                 <div class="border-t border-base-300 mt-3 pt-3 flex justify-between font-bold">
-                    <span>Total:</span>
+                    <span>{totalLabel}:</span>
                     <span id="order-summary-total" class="text-primary">{currencySymbol} 0.00</span>
                 </div>
             </div>
@@ -196,7 +208,7 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
                     <!-- Items will be inserted here -->
                 </div>
                 <div class="border-t border-base-300 mt-3 pt-3 flex justify-between font-bold">
-                    <span>Total:</span>
+                    <span>{totalLabel}:</span>
                     <span id="fallback-summary-total" class="text-primary">{currencySymbol} 0.00</span>
                 </div>
             </div>
@@ -233,6 +245,7 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
     </div>
 
     <script>
+        import { formatMoney, toCents } from "../lib/money";
         import { cartItems } from "../store/cart";
         import type { CartItem } from "../store/cart";
 
@@ -249,6 +262,7 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
         const cartTitle = $("cart-title");
         const cartItemsContainer = $("cart-items");
         const cartContent = $("cart-content");
+        const localDelivery = $("local-delivery");
         const cartTotal = $("cart-total");
         const checkoutForm = $<HTMLFormElement>("checkout-form");
         const confirmationStep = $("confirmation-step");
@@ -293,12 +307,25 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
         function renderCart() {
             const items = [...cartItems.get()].sort((a, b) => a.name.localeCompare(b.name));
             if (!cartItemsContainer || !cartTotal) return;
+            const subtotal = items.reduce((sum, item) => sum + toCents(item.price) * item.quantity, 0);
+            cartTotal.textContent = formatMoney(subtotal, CURRENCY);
+            if (localDelivery) {
+                const minimum = Number(localDelivery.dataset.freeFrom);
+                const fee = Number(localDelivery.dataset.fee);
+                const remaining = minimum - subtotal;
+                const amount = (cents: number) => formatMoney(cents, CURRENCY).replace(/\.00$/, "");
+                if (remaining <= 0 || fee === 0) {
+                    localDelivery.textContent = "Envío gratis en zonas cercanas.";
+                } else if (!items.length) {
+                    localDelivery.textContent = `Envío gratis en zonas cercanas desde ${amount(minimum)}.`;
+                } else {
+                    localDelivery.textContent = `Envío en zonas cercanas: ${amount(fee)}. Agrega ${amount(remaining)} para llegar a ${amount(minimum)} y obtener envío gratis.`;
+                }
+            }
             if (items.length === 0) {
                 cartItemsContainer.innerHTML = '<p class="text-center text-base-content/60 py-8">Tu carrito está vacío</p>';
-                cartTotal.textContent = money(0);
                 return;
             }
-            cartTotal.textContent = money(items.reduce((s, i) => s + i.price * i.quantity, 0));
             cartItemsContainer.innerHTML = items
                 .map((item) => `
             <div class="flex items-center gap-4 p-4 bg-base-100 rounded-lg">

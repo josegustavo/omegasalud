@@ -46,7 +46,7 @@ const groups = groupVariants(await getProducts());
 					</div>
 					<div>
 						<p class="font-bold text-sm">Envío Gratis</p>
-						<p class="text-xs text-base-content/60">Huaycán y zonas cercanas</p>
+						<p class="text-xs text-base-content/60">En zonas cercanas según tu compra</p>
 					</div>
 				</div>
 				<div class="flex items-center gap-3 justify-center md:justify-start">
@@ -81,7 +81,7 @@ const groups = groupVariants(await getProducts());
 		<h2 class="text-3xl font-bold text-center mb-8 text-primary">
 			Nuestros Productos
 		</h2>
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
 			{
 				groups.map(({ product, variants }) => (
 					<div class="animate-item opacity-0">

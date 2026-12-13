@@ -1,0 +1,197 @@
+---
+/**
+ * Buscador. La página es estática; MiniSearch y el índice (/buscar.json) se cargan
+ * solo aquí y después del primer pintado, así el resto del sitio no paga nada.
+ */
+export const prerender = true;
+
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import MenuIcon from "../components/MenuIcon.astro";
+import { getCategories } from "../lib/catalog";
+import { store, storeWhatsappUrl } from "../lib/store";
+
+const categories = await getCategories();
+---
+
+<Layout title={`Buscar | ${store.name}`} description={`Busca productos en ${store.name}.`}>
+    <meta slot="head" name="robots" content="noindex, follow" />
+    <Navbar isTransparent={false} />
+
+    <main class="container mx-auto px-4 py-8 min-h-[80vh] max-w-5xl">
+        <h1 class="text-3xl font-bold text-primary mb-4">Buscar productos</h1>
+
+        <form
+            id="search-form"
+            action="/buscar"
+            method="get"
+            role="search"
+            data-synonyms={JSON.stringify(store.search.synonyms)}
+            data-currency={store.commerce.currencySymbol}
+            data-whatsapp={storeWhatsappUrl()}
+        >
+            <label class="input input-bordered input-lg w-full flex items-center gap-2">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"></path></svg>
+                <input
+                    id="search-input"
+                    type="search"
+                    name="q"
+                    class="grow"
+                    placeholder="Aceite de coco, miel, stevia…"
+                    autocomplete="off"
+                    enterkeyhint="search"
+                    aria-label="Buscar productos"
+                    autofocus
+                />
+            </label>
+        </form>
+
+        <p id="search-status" class="mt-4 text-base-content/70 min-h-6" aria-live="polite"></p>
+
+        <ul id="search-results" class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3"></ul>
+
+        <div id="search-empty" class="hidden mt-6 text-center">
+            <p class="text-lg mb-3">¿No encuentras lo que buscas? Pregúntanos, quizá lo conseguimos.</p>
+            <a id="search-whatsapp" href={storeWhatsappUrl()} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Preguntar por WhatsApp
+            </a>
+        </div>
+
+        <section id="search-categories" class="mt-10">
+            <h2 class="text-xl font-semibold mb-3">O mira por categoría</h2>
+            <ul class="flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                    <li>
+                        <a href={`/categoria/${cat.id}`} class="btn btn-outline btn-sm gap-2">
+                            <MenuIcon name={cat.id} /> {cat.name}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </main>
+
+    <Footer />
+</Layout>
+
+<script>
+    import type MiniSearch from "minisearch";
+    import { runSearch, searchConfig, type SearchDoc } from "../lib/search";
+    import { fetchAvailability } from "../store/availability";
+
+    const form = document.getElementById("search-form") as HTMLFormElement;
+    const input = document.getElementById("search-input") as HTMLInputElement;
+    const status = document.getElementById("search-status")!;
+    const list = document.getElementById("search-results")!;
+    const empty = document.getElementById("search-empty")!;
+    const whatsapp = document.getElementById("search-whatsapp") as HTMLAnchorElement;
+    const currency = form.dataset.currency ?? "";
+    const whatsappBase = form.dataset.whatsapp ?? "";
+
+    type Hit = SearchDoc & { score: number };
+    let index: Promise<MiniSearch<SearchDoc>> | null = null;
+
+    // Se arma una sola vez, al primer uso.
+    function getIndex() {
+        index ??= Promise.all([
+            import("minisearch"),
+            fetch("/buscar.json").then((r) => r.json() as Promise<SearchDoc[]>),
+        ]).then(([{ default: MiniSearch }, docs]) => {
+            const ms = new MiniSearch<SearchDoc>(searchConfig(JSON.parse(form.dataset.synonyms ?? "[]")));
+            ms.addAll(docs);
+            return ms;
+        });
+        return index;
+    }
+
+    function card(hit: Hit): HTMLLIElement {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = hit.url;
+        a.className = "flex items-center gap-3 p-2 rounded-xl border border-base-content/15 hover:border-primary/50 transition-colors bg-base-100";
+        const img = document.createElement("img");
+        img.src = hit.image;
+        img.alt = "";
+        img.width = 64;
+        img.height = 64;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.className = "w-16 h-16 rounded-lg object-cover shrink-0 bg-base-200";
+        const body = document.createElement("div");
+        body.className = "min-w-0";
+        const title = document.createElement("p");
+        title.className = "font-semibold leading-tight";
+        title.textContent = hit.brand && !hit.name.includes(hit.brand) ? `${hit.name} ${hit.brand}` : hit.name;
+        const meta = document.createElement("p");
+        meta.className = "text-sm text-base-content/70 truncate";
+        meta.textContent = hit.sizes;
+        const price = document.createElement("p");
+        price.className = "text-primary font-bold";
+        price.textContent = `${hit.from ? "Desde " : ""}${currency} ${hit.price.toFixed(2)}`;
+        const stock = document.createElement("span");
+        stock.className = "badge badge-sm badge-error ml-2 hidden";
+        stock.dataset.stockFor = hit.id;
+        stock.textContent = "Agotado";
+        price.append(stock);
+        body.append(title, meta, price);
+        a.append(img, body);
+        li.append(a);
+        return li;
+    }
+
+    let seq = 0;
+    async function show(query: string) {
+        const mine = ++seq;
+        const q = query.trim();
+        const url = new URL(location.href);
+        if (q) url.searchParams.set("q", q);
+        else url.searchParams.delete("q");
+        history.replaceState(null, "", url);
+
+        if (!q) {
+            list.replaceChildren();
+            status.textContent = "";
+            empty.classList.add("hidden");
+            return;
+        }
+        const hits = runSearch(await getIndex(), q) as unknown as Hit[];
+        if (mine !== seq) return; // llegó otra búsqueda mientras tanto
+
+        list.replaceChildren(...hits.slice(0, 30).map(card));
+        status.textContent = hits.length
+            ? `${hits.length} ${hits.length === 1 ? "producto" : "productos"} para «${q}»`
+            : `No encontramos «${q}».`;
+        empty.classList.toggle("hidden", hits.length > 0);
+        if (!hits.length && whatsappBase) {
+            const wa = new URL(whatsappBase);
+            wa.searchParams.set("text", `Hola, ¿tienen ${q}?`);
+            whatsapp.href = wa.toString();
+        }
+
+        const avail = await fetchAvailability();
+        for (const el of list.querySelectorAll<HTMLElement>("[data-stock-for]")) {
+            if (avail[el.dataset.stockFor!]?.status === "out") el.classList.remove("hidden");
+        }
+    }
+
+    let timer: ReturnType<typeof setTimeout>;
+    input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => show(input.value), 120);
+    });
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearTimeout(timer);
+        show(input.value);
+        input.blur(); // cierra el teclado en el celular
+    });
+    // Precarga al enfocar, por si el usuario aún no escribió.
+    input.addEventListener("focus", () => void getIndex(), { once: true });
+
+    const initial = new URLSearchParams(location.search).get("q") ?? "";
+    if (initial) {
+        input.value = initial;
+        show(initial);
+    }
+</script>
