@@ -7,20 +7,20 @@ ean: "7750262000036"
 price: 12.5
 order: 55
 productImages:
+  cardBackground: /images/uploads/fondo-vinagre-manzana-500ml.webp
   main:
-    src: /images/uploads/vinagre-manzana-500ml-producto-mxlaajld.png
+    src: /images/uploads/vinagre-manzana-500ml-producto-mxlu1uw8.png
     alt: Vinagre de Manzana Olivos del Sur 500 ml - Vista frontal
     title: Vinagre de Manzana Olivos del Sur 500 ml
-  cardBackground: /images/uploads/fondo-vinagre-manzana-500ml.webp
   card:
-    src: /images/uploads/vinagre-manzana-500ml-tarjeta-mxldllrm.jpg
+    src: /images/uploads/vinagre-manzana-500ml-tarjeta-mxlu1v99.jpg
     alt: Vinagre de Manzana Olivos del Sur 500 ml
   gallery:
     - src: /images/uploads/manzana-salsa.jpg
       alt: Salsa criolla junto a un plato de vinagre de manzana
       kind: uso
   social:
-    src: /images/uploads/vinagre-manzana-500ml-social-mxldllrm.jpg
+    src: /images/uploads/vinagre-manzana-500ml-social-mxlu1v99.jpg
     alt: Vinagre de Manzana Olivos del Sur 500 ml
 categories:
   - vinagres

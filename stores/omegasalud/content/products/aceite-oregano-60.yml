@@ -6,16 +6,16 @@ container: plástico
 price: 95
 order: 72
 productImages:
+  cardBackground: /images/uploads/fondo-aceite-oregano-60.webp
   main:
-    src: /images/uploads/aceite-oregano-60-principal.png
+    src: /images/uploads/aceite-oregano-60-producto-mxlu1u4s.png
     alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas - Vista frontal
     title: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
-  cardBackground: /images/uploads/fondo-aceite-oregano-60.webp
   card:
-    src: /images/uploads/aceite-oregano-60-tarjeta-mxldl9pa.jpg
+    src: /images/uploads/aceite-oregano-60-tarjeta-mxlu1uir.jpg
     alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
   social:
-    src: /images/uploads/aceite-oregano-60-social-mxldl9pa.jpg
+    src: /images/uploads/aceite-oregano-60-social-mxlu1uir.jpg
     alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
 categories:
   - suplementos

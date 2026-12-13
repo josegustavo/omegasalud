@@ -6,20 +6,20 @@ container: vidrio
 price: 48.5
 order: 17
 productImages:
+  cardBackground: /images/uploads/fondo-oils-sacha.webp
   main:
-    src: /images/uploads/aceite-sacha-inchi-250ml-principal.png
+    src: /images/uploads/aceite-sacha-inchi-250ml-producto-mxlu1w8b.png
     alt: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml - Vista frontal
     title: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml
-  cardBackground: /images/uploads/fondo-oils-sacha.webp
   card:
-    src: /images/uploads/aceite-sacha-inchi-250ml-tarjeta-mxld4ow1.jpg
+    src: /images/uploads/aceite-sacha-inchi-250ml-tarjeta-mxlu1wm9.jpg
     alt: Aceite de sacha inchi Olivos del Sur entre frutos verdes en forma de estrella
   gallery:
     - src: /images/uploads/sacha-inchi-crema.jpg
       alt: Crema de zapallo con queso fresco y un hilo de aceite de sacha inchi
       kind: uso
   social:
-    src: /images/uploads/aceite-sacha-inchi-250ml-social-mxld4ow1.jpg
+    src: /images/uploads/aceite-sacha-inchi-250ml-social-mxlu1wm9.jpg
     alt: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml
 categories:
   - aceites

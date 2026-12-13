@@ -7,16 +7,16 @@ ean: "810014673509"
 price: 105.5
 order: 70
 productImages:
+  cardBackground: /images/uploads/fondo-citrato-potasio-magnesio-240.webp
   main:
-    src: /images/uploads/citrato-potasio-magnesio-240-principal.png
+    src: /images/uploads/citrato-potasio-magnesio-240-producto-mxlu1tfw.png
     alt: Citrato de Potasio y Magnesio Nutricost 240 cápsulas - Vista frontal
     title: Citrato de Potasio y Magnesio Nutricost 240 cápsulas
-  cardBackground: /images/uploads/fondo-citrato-potasio-magnesio-240.webp
   card:
-    src: /images/uploads/citrato-potasio-magnesio-240-tarjeta-mxldlc8c.jpg
+    src: /images/uploads/citrato-potasio-magnesio-240-tarjeta-mxlu1tpr.jpg
     alt: Citrato de Potasio y Magnesio Nutricost 240 cápsulas
   social:
-    src: /images/uploads/citrato-potasio-magnesio-240-social-mxldlc8c.jpg
+    src: /images/uploads/citrato-potasio-magnesio-240-social-mxlu1tpr.jpg
     alt: Citrato de Potasio y Magnesio Nutricost 240 cápsulas
 categories:
   - suplementos
