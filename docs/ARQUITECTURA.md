@@ -66,6 +66,11 @@ página común `src/pages/[landing].astro`, lógica probada en `src/lib/landing.
 El build falla si una landing apunta a un producto que no existe o recomienda uno oculto. Movimiento con `motion`
 (scroll y entradas) y CSS; con «reducir movimiento» se muestra todo quieto.
 
+## Hoja de Google
+
+`scripts/hoja.mjs` une la hoja «Stock y precios» con la tienda: exporta el catálogo y aplica precios, visibilidad y stock
+con vista previa. La hoja es para capturar datos; la verdad sigue en los YAML (catálogo) y en D1 (stock). El costo vive solo en la hoja.
+
 ## Stock
 
 - Solo controlan stock los productos con fila en `inventory` (la primera entrada o ajuste la crea).

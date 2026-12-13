@@ -38,7 +38,8 @@ No inventes precio ni datos: si no hay fuente, déjalo fuera y avisa al usuario.
 
 **Imágenes:** cada producto lleva producto solo (`main`), escena para la tarjeta (`card`), y en la galería una foto de
 uso y otra de origen (`kind: uso | origen`). Reglas e ideas por producto en `docs/IMAGENES.md`; instrucciones para
-ChatGPT en `IMAGENES-PROMPTS.md`. La etiqueta nunca la dibuja la IA: el producto real se pega con `fotos.mjs escena`.
+ChatGPT en `IMAGENES-PROMPTS.md`. La foto base la rehace ChatGPT desde la foto real y se revisa la etiqueta;
+en la escena no se redibuja: se pega esa foto base con `fotos.mjs escena`.
 
 Para redactar productos nuevos sigue `docs/GUIA-CONTENIDO-PRODUCTOS.md`.
 
@@ -69,6 +70,20 @@ Para un grupo de productos que merece su propia página (p. ej. `/aceite-de-oliv
   pidiéndole que use su herramienta de imágenes (image_gen), sin texto, logos ni envases inventados. Guárdalas como
   `landing-<tema>-<nombre>.jpg` (o `.png` si llevan transparencia) en `public/images/uploads/`.
 - Nada de afirmaciones de salud ni datos sin fuente: lo técnico sale de la etiqueta o de una norma (p. ej. Codex Alimentarius).
+
+## Hoja de Google «Stock y precios»
+
+El usuario llena ahí costo, stock contado, precio nuevo, vencimiento y «¿Vender?». Su id está en `stores/<t>/.admin.env` (`SHEET_ID`).
+Cuando pida «sincroniza la hoja»:
+1. Lee la pestaña `Productos!A1:R` completa con el conector de Google Sheets y guarda la respuesta (`{"values": […]}`) en un
+   archivo temporal **fuera del repo**. Lee también `Sin precio`: lo que ya tenga precio se crea como producto nuevo.
+2. `npm run hoja -- aplicar <archivo>` muestra los cambios sin tocar nada. Enséñaselos al usuario y pide el sí.
+3. `npm run hoja -- aplicar <archivo> --confirmar`. Precios y visibilidad van a los YAML (build, commit, despliegue);
+   el stock se ajusta en vivo. Si un producto es nuevo, despliega antes de cargar su stock.
+4. Vacía en la hoja «Stock contado» y «Precio nuevo» de lo aplicado y actualiza «Precio en la web» y «Estado».
+   Un conteo viejo aplicado dos veces borraría las ventas del medio.
+
+El costo nunca se copia al repositorio, a la web ni a un commit.
 
 ## Stock y pedidos (en vivo, NO van a git)
 

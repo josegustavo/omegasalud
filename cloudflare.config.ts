@@ -6,6 +6,8 @@ import * as entrypoint from './src/worker.ts' with { type: 'cf-worker' };
 /** Datos de despliegue de cada tienda: stores/<tienda>/cloudflare.json */
 const store = JSON.parse(readFileSync(`${storeDirAbs}cloudflare.json`, 'utf8')) as {
   workerName: string;
+  domains?: string[];
+  prelaunch?: boolean;
   d1: { id?: string; name: string };
   vars?: Record<string, string>;
 };
@@ -13,9 +15,14 @@ const store = JSON.parse(readFileSync(`${storeDirAbs}cloudflare.json`, 'utf8')) 
 export default defineConfig({
   worker: {
     name: store.workerName,
+    domains: store.domains,
+    workersDev: true, // URL de la API de administración
+    previewUrls: false,
+    assets: { runWorkerFirst: store.prelaunch === true },
     compatibilityDate: '2026-12-01',
     entrypoint,
     env: {
+      PRELAUNCH: bindings.text(store.prelaunch ? '1' : '0'),
       STORE_DB: bindings.d1(store.d1),
       ...Object.fromEntries(Object.entries(store.vars ?? {}).map(([k, v]) => [k, bindings.text(v)])),
       // Secretos: se cargan con `cf deploy --secrets-file` o .dev.vars en local.
@@ -23,7 +30,7 @@ export default defineConfig({
       ADMIN_TOKEN: bindings.secret(),
       WHATSAPP_WEBHOOK_TOKEN: bindings.secret(),
     },
-    triggers: [
+    triggers: store.prelaunch ? [] : [
       // Cada hora: cancela pedidos vencidos. 13:00 UTC (8:00 Lima): resumen diario.
       triggers.scheduled({ schedule: '0 * * * *' }),
     ],

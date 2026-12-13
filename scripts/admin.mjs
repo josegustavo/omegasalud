@@ -89,6 +89,10 @@ const [cmd, sub, ...rest] = process.argv.slice(2);
 
 switch (cmd) {
   case 'stock': {
+    if (sub === 'json') {
+      console.log(JSON.stringify(await api('GET', 'stock')));
+      break;
+    }
     if (!sub) {
       const { products, defaultLowThreshold } = await api('GET', 'stock');
       const label = { available: 'ok', low: 'BAJO', out: 'AGOTADO', untracked: 'sin control' };

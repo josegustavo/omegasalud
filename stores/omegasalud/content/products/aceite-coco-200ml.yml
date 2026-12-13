@@ -12,7 +12,7 @@ productImages:
     alt: Aceite de Coco Orgánico Olivos del Sur 200 ml - Vista frontal
     title: Aceite de Coco Orgánico Olivos del Sur 200 ml
   card:
-    src: /images/uploads/aceite-coco-200ml-tarjeta.jpg
+    src: /images/uploads/aceite-coco-200ml-tarjeta-mxlab5bs.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
   gallery:
     - src: /images/uploads/coco-uso.jpg
@@ -22,7 +22,7 @@ productImages:
       alt: Racimo de cocos verdes en una palmera
       kind: origen
   social:
-    src: /images/uploads/aceite-coco-200ml-social.jpg
+    src: /images/uploads/aceite-coco-200ml-social-mxlab5bs.jpg
     alt: Aceite de Coco Orgánico Olivos del Sur 200 ml
 categories:
   - aceites

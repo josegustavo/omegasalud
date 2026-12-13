@@ -11,7 +11,7 @@
  * «preparar» usa el motor de visión de macOS (necesita swift).
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,6 +74,7 @@ async function encuadrar(png) {
 
 async function guardar(base, principal, social) {
   await sharp(base).png({ palette: true, quality: 90, effort: 9 }).toFile(principal);
+  if (!social) return console.log(principal);
   const fondo = sharp(base).flatten({ background: '#fffaf0' });
   await (social.endsWith('.png') ? fondo.png() : fondo.jpeg({ quality: 82, mozjpeg: true })).toFile(social);
   console.log(principal);
@@ -93,7 +94,7 @@ function fotosDe(id) {
   const social = y.match(/^  social:\n    src: (\S+)/m)?.[1];
   if (!main?.endsWith('.png')) return null;
   const up = (s) => `${store}/public${s}`;
-  return { main: up(main), social: up(social ?? main.replace(/(-principal)?\.png$/, '-social.jpg')) };
+  return { main: up(main), social: /^  card:/m.test(y) ? null : up(social ?? main.replace(/(-principal)?\.png$/, '-social.jpg')) };
 }
 
 async function normalizar(a) {
@@ -105,7 +106,13 @@ async function normalizar(a) {
   for (const id of ids) {
     const f = fotosDe(id);
     if (!f) { console.log('sin PNG principal:', id); continue; }
-    await guardar(await encuadrar(desde ?? readFileSync(f.main)), f.main, f.social);
+    const base = await encuadrar(desde ?? readFileSync(f.main));
+    if (!desde) { await guardar(base, f.main, f.social); continue; }
+    // Foto nueva: nombre nuevo (`<id>-producto-<fecha>.png`) para que ninguna caché siga mostrando la anterior.
+    const nombre = `/images/uploads/${id}-producto-${Date.now().toString(36)}.png`;
+    const yml = `${store}/content/products/${id}.yml`;
+    await guardar(base, `${store}/public${nombre}`, f.social);
+    writeFileSync(yml, readFileSync(yml, 'utf8').replace(/^(  main:\n    src: )\S+/m, `$1${nombre}`));
   }
 }
 
@@ -128,10 +135,21 @@ async function escena([id, fondo]) {
     { input: await sharp(contacto).blur(6).png().toBuffer(), left, top: Math.round(S * piso - 22) },
     { input: prod, left, top },
   ]).toBuffer();
-  const up = `${store}/public/images/uploads/${id}`;
-  await sharp(base).jpeg({ quality: 86, mozjpeg: true }).toFile(`${up}-tarjeta.jpg`);
-  await sharp(base).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 84, mozjpeg: true }).toFile(`${up}-social.jpg`);
-  console.log(`${up}-tarjeta.jpg`);
+  // Nombre nuevo en cada versión: ninguna caché (navegador, servidor, WhatsApp) sigue mostrando la anterior.
+  const v = Date.now().toString(36);
+  const tarjeta = `/images/uploads/${id}-tarjeta-${v}.jpg`, social = `/images/uploads/${id}-social-${v}.jpg`;
+  await sharp(base).jpeg({ quality: 86, mozjpeg: true }).toFile(`${store}/public${tarjeta}`);
+  await sharp(base).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 84, mozjpeg: true }).toFile(`${store}/public${social}`);
+  const yml = `${store}/content/products/${id}.yml`;
+  let y = readFileSync(yml, 'utf8');
+  const antes = [...y.matchAll(/^  (?:card|social):\n    src: (\S+)/gm)].map((m) => m[1]);
+  y = y.replace(/^(  card:\n    src: )\S+/m, `$1${tarjeta}`).replace(/^(  social:\n    src: )\S+/m, `$1${social}`);
+  if (!/^  card:/m.test(y)) y = y.replace(/^(  main:\n(?:    .*\n)+)/m, `$1  card:\n    src: ${tarjeta}\n    alt: ${id}\n`);
+  writeFileSync(yml, y);
+  // Borra las versiones anteriores que ya no usa ningún producto.
+  const todos = readdirSync(`${store}/content/products`).map((f) => readFileSync(`${store}/content/products/${f}`, 'utf8')).join('\n');
+  for (const viejo of antes) if (/^\/images\/uploads\/[\w.-]+\.(jpg|png|webp)$/i.test(viejo) && !todos.includes(viejo)) rmSync(`${store}/public${viejo}`, { force: true });
+  console.log(`${store}/public${tarjeta}`);
 }
 
 async function foto([src, nombre]) {

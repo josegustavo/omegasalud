@@ -11,7 +11,7 @@ productImages:
     alt: Aceite de Coco Orgánico Olivos del Sur 850 ml - Vista frontal
     title: Aceite de Coco Orgánico Olivos del Sur 850 ml
   card:
-    src: /images/uploads/aceite-coco-tarjeta.jpg
+    src: /images/uploads/aceite-coco-tarjeta-mxlab612.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
   gallery:
     - src: /images/uploads/coco-uso.jpg
@@ -21,7 +21,7 @@ productImages:
       alt: Racimo de cocos verdes en una palmera
       kind: origen
   social:
-    src: /images/uploads/aceite-coco-social.jpg
+    src: /images/uploads/aceite-coco-social-mxlab612.jpg
     alt: Aceite de coco con un coco partido en dos salpicando
 categories:
   - aceites

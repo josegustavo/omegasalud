@@ -11,6 +11,7 @@
     "deploy": "astro build && cf deploy --prebuilt --secrets-file .secrets",
     "db:migrate": "node scripts/db-migrate.mjs",
     "admin": "node scripts/admin.mjs",
+    "hoja": "node scripts/hoja.mjs",
     "precios": "node scripts/precios.mjs",
     "nueva-tienda": "node scripts/nueva-tienda.mjs"
   },

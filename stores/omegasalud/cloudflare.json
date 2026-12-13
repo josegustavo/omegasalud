@@ -1,5 +1,7 @@
 {
   "workerName": "omegasalud",
+  "domains": ["omegasalud.net", "www.omegasalud.net"],
+  "prelaunch": true,
   "d1": { "id": "848dca4e-6765-47e1-bb60-88aef1a9adcd", "name": "omegasalud" },
   "vars": {
     "EVOLUTION_API_URL": "https://evolution.matdiama.org",

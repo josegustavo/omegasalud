@@ -7,7 +7,7 @@ price: 34.5
 order: 14
 productImages:
   main:
-    src: /images/uploads/aceite-oliva-extra-virgen-pack-6-principal.png
+    src: /images/uploads/aceite-oliva-extra-virgen-pack-6-producto-mxlaae27.png
     alt: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml - Vista frontal
     title: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml
   social:
@@ -37,3 +37,5 @@ reference:
   url: https://olivosdelsur.com/producto/aceite-de-oliva-extra-virgen-60-ml-botella-de-pet/
   price: 29.93
   checked: 2026-12-12
+  # La web del fabricante lo llama «60 ml» (sin «six pack») y muestra una sola botella: confirmar si S/ 29.93 es por 6.
+  confirm: true

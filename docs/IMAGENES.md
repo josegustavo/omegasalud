@@ -16,11 +16,12 @@ Actualizado: 2026-12-12. Vale para todas las tiendas; cada tienda elige sus colo
 
 ## Reglas que no se rompen
 
-1. **La etiqueta nunca la dibuja la IA.** El producto de la escena es siempre la foto real (`main`) pegada por código
-   (`fotos.mjs escena`). La IA solo hace el fondo con el hueco vacío. Así el envase, el texto y el tamaño son los verdaderos.
-2. **Producto solo con un encuadre único**: 1000×1000, transparente, centrado, apoyado a 40 px del borde y máx. 880 px
-   (`fotos.mjs normalizar`). Si la foto del fabricante es de otro diseño o está borrosa, ChatGPT la rehace desde la foto
-   real del puesto y se revisan con zoom marca, tamaño, acidez y sellos.
+1. **Foto base de calidad para todos.** ChatGPT rehace el producto solo a partir de la mejor foto real (la del fabricante
+   si es el mismo diseño que vendemos; si no, la del puesto): de frente, nítido, sin accesorios, fondo transparente.
+   Se compara con la referencia, con zoom: marca, nombre, tamaño, acidez, sellos y colores. Si algo cambió, se repite.
+   Después, `fotos.mjs normalizar`: 1000×1000, centrado, apoyado a 40 px del borde y máx. 880 px.
+2. **La escena no redibuja el producto.** La IA hace solo el fondo con el hueco vacío y el código pega encima la foto base
+   ya revisada (`fotos.mjs escena`). Así la etiqueta se revisa una sola vez y es la misma en todo el sitio.
 3. **Lima, no catálogo genérico.** Platos, pan, utensilios y casas de Lima (pan francés, táper, choclo, queso fresco,
    aderezo). Nada de baguette, ciabatta ni cocina europea.
 4. **Origen sin inventar.** Un lugar concreto solo si está en la etiqueta o en la web del fabricante (Maras, Oxapampa,

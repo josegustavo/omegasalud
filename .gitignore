@@ -22,5 +22,8 @@ npm-debug.log*
 .DS_Store
 .idea/
 
+# Borrador interno con datos personales y cifras del negocio
+/docs/lanzamiento.md
+
 # respaldos locales de la base (datos de clientes)
 backups/

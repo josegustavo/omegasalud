@@ -5,11 +5,11 @@ price: 39
 order: 18
 productImages:
   main:
-    src: /images/uploads/miel-oxapampa-1kg-principal.png
+    src: /images/uploads/miel-oxapampa-1kg-producto-mxlaaibz.png
     alt: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg - Vista frontal
     title: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg
   card:
-    src: /images/uploads/miel-oxapampa-1kg-tarjeta.jpg
+    src: /images/uploads/miel-oxapampa-1kg-tarjeta-mxlab6d5.jpg
     alt: Frasco de miel con un panal goteando miel
   gallery:
     - src: /images/uploads/miel-uso.jpg
@@ -19,7 +19,7 @@ productImages:
       alt: Colmenas en un cerro verde de Oxapampa
       kind: origen
   social:
-    src: /images/uploads/miel-oxapampa-1kg-social.jpg
+    src: /images/uploads/miel-oxapampa-1kg-social-mxlab6d5.jpg
     alt: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg
 categories:
   - miel
