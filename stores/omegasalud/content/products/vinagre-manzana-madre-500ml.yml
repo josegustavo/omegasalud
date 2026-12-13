@@ -1,0 +1,43 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Vinagre de Sidra de Manzana con la Madre
+brand: Olivos del Sur
+presentation: Botella de vidrio 500 ml
+variantId: vinagre-madre
+variantName: 500 ml
+container: vidrio
+ean: "7750262002276"
+price: 12.5
+order: 55
+productImages:
+  main:
+    src: /images/uploads/vinagre-manzana-madre-500ml-principal.png
+    alt: Vinagre de Sidra de Manzana con la Madre Olivos del Sur 500 ml - Vista frontal
+    title: Vinagre de Sidra de Manzana con la Madre Olivos del Sur 500 ml
+  social:
+    src: /images/uploads/vinagre-manzana-madre-500ml-social.jpg
+    alt: Vinagre de Sidra de Manzana con la Madre Olivos del Sur 500 ml
+categories:
+  - vinagres
+  - condimentos
+tags: []
+description: Vinagre de sidra de manzana con la madre Olivos del Sur de 500 ml. Artesanal, sin filtrar ni pasteurizar.
+properties:
+  - con la madre
+  - artesanal y sin filtrar
+  - no pasteurizado
+  - 5 % de acidez
+  - botella de vidrio 500 ml
+usage: |
+  ## En tu cocina
+
+  - **Vinagretas y marinados:** con aceite de oliva y hierbas.
+  - Agita antes de usar: el sedimento es la madre. No lo tomes puro.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/vinagre-de-manzana-artesanal-x-500-ml/
+  price: 10.45
+  checked: 2026-12-12
+  market: 14.9
+  marketUrl: https://www.metro.pe/vinagre-de-sidra-de-manzana-con-madre-olivos-del-sur-500g-1063302/p

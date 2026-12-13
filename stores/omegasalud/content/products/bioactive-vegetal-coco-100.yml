@@ -1,0 +1,38 @@
+name: Bioactive Vegetal de Coco Maxx
+brand: Natural Maxx
+presentation: Frasco 100 cápsulas de 250 mg
+variantName: 100 cápsulas
+price: 86.5
+order: 71
+productImages:
+  main:
+    src: /images/uploads/bioactive-vegetal-coco-100-principal.png
+    alt: Bioactive Vegetal de Coco Maxx Natural Maxx 100 cápsulas - Vista frontal
+    title: Bioactive Vegetal de Coco Maxx Natural Maxx 100 cápsulas
+  social:
+    src: /images/uploads/bioactive-vegetal-coco-100-social.jpg
+    alt: Bioactive Vegetal de Coco Maxx Natural Maxx 100 cápsulas
+categories:
+  - suplementos
+tags: []
+description: Bioactive Vegetal de Coco Maxx de Natural Maxx, 100 cápsulas de 250 mg. Mezcla en polvo a base de harina de coco.
+properties:
+  - mezcla a base de harina de coco
+  - 100 cápsulas de 250 mg
+  - hecho en Perú
+usage: |
+  ## Modo de uso
+
+  - Sigue la dosis que indica la etiqueta. No la superes.
+
+  ## Precauciones
+
+  - Es un complemento: no reemplaza una alimentación variada ni un tratamiento médico.
+  - Si tomas medicinas, consulta antes a tu médico y sepáralas al menos 2 horas.
+  - No recomendado en embarazo, lactancia ni niños sin indicación médica.
+reference:
+  source: Natural Maxx
+  type: fabricante
+  url: https://naturalmaxx.com.pe/tienda/mezclas-instantaneas/carbon-active-coco-maxx/
+  price: 75
+  checked: 2026-12-12

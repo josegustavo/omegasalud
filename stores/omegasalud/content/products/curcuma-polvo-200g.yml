@@ -1,0 +1,39 @@
+name: Cúrcuma en Polvo
+brand: Nutrimix
+presentation: Bolsa con cierre 200 g
+variantName: 200 g
+container: bolsa
+price: 8.9
+order: 54
+productImages:
+  main:
+    src: /images/uploads/curcuma-polvo-200g-principal.png
+    alt: Cúrcuma en Polvo Nutrimix 200 g - Vista frontal
+    title: Cúrcuma en Polvo Nutrimix 200 g
+  social:
+    src: /images/uploads/curcuma-polvo-200g-social.jpg
+    alt: Cúrcuma en Polvo Nutrimix 200 g
+categories:
+  - condimentos
+tags:
+  - Vegano
+description: Cúrcuma en polvo deshidratada Nutrimix de 200 g. Da color y sabor a arroces, guisos y bebidas.
+properties:
+  - cúrcuma deshidratada en polvo
+  - bolsa con cierre
+  - contenido neto 200 g
+usage: |
+  ## En tu cocina
+
+  - **Arroces y guisos:** media cucharadita da color y sabor.
+  - **Bebidas calientes:** una pizca en leche o infusiones, con miel o panela.
+
+  ## Conservación
+
+  - Guárdala bien cerrada y usa una cuchara seca. Puede manchar telas y superficies claras.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/harina-de-curcuma-bolsa-200gr/
+  price: 7.5
+  checked: 2026-12-12

@@ -1,0 +1,36 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Jengibre (Kión) en Polvo
+brand: Nutrimix
+presentation: Bolsa con cierre 100 g
+variantName: 100 g
+container: bolsa
+price: 8.5
+order: 54
+productImages:
+  main:
+    src: /images/uploads/jengibre-polvo-100g-principal.png
+    alt: Jengibre (Kión) en Polvo Nutrimix 100 g - Vista frontal
+    title: Jengibre (Kión) en Polvo Nutrimix 100 g
+  social:
+    src: /images/uploads/jengibre-polvo-100g-social.jpg
+    alt: Jengibre (Kión) en Polvo Nutrimix 100 g
+categories:
+  - condimentos
+tags:
+  - Vegano
+description: Jengibre o kión en polvo Nutrimix de 100 g. Para infusiones, saltados, marinados y galletas.
+properties:
+  - kión en polvo
+  - bolsa de 100 g
+usage: |
+  ## En tu cocina
+
+  - **Infusiones:** media cucharadita con limón y miel.
+  - **Saltados y marinados:** con ajo y sillao.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/harina-de-kion-bolsa-50gr/
+  price: 7.2
+  checked: 2026-12-12

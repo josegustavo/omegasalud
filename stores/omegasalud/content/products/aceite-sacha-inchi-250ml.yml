@@ -1,0 +1,42 @@
+name: Aceite de Sacha Inchi Extra Virgen
+brand: Olivos del Sur
+presentation: Botella de vidrio 250 ml
+variantName: 250 ml
+container: vidrio
+price: 48.5
+order: 17
+productImages:
+  main:
+    src: /images/uploads/aceite-sacha-inchi-250ml-principal.png
+    alt: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml - Vista frontal
+    title: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml
+  social:
+    src: /images/uploads/aceite-sacha-inchi-250ml-social.jpg
+    alt: Aceite de Sacha Inchi Extra Virgen Olivos del Sur 250 ml
+categories:
+  - aceites
+tags: []
+description: Aceite de sacha inchi extra virgen Olivos del Sur de 250 ml. Primera prensada en frío y 48 % de omega 3. Úsalo en crudo.
+properties:
+  - sacha inchi extra virgen
+  - 48 % de omega 3, según la etiqueta
+  - primera prensada en frío
+  - botella de vidrio
+  - contenido neto 250 ml
+usage: |
+  ## Úsalo en frío
+
+  - **Ensaladas:** 1 cucharada con limón y sal.
+  - **Jugos y cremas:** un chorrito al servir.
+  - No lo uses para freír: pierde su sabor y sus cualidades con el calor.
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: El Granero de Lima
+  type: tienda
+  url: https://elgranerodelima.pe/producto/aceite-de-sacha-inchi-extra-virgen-250-ml-olivos-del-sur/
+  price: 48.5
+  checked: 2026-12-12
+  confirm: true

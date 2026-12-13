@@ -1,0 +1,40 @@
+name: Aceite de Oliva Virgen
+brand: Olivos del Sur
+presentation: Botella de vidrio 500 ml
+variantName: 500 ml
+container: vidrio
+price: 35.9
+order: 13
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-virgen-500ml-principal.png
+    alt: Aceite de Oliva Virgen Olivos del Sur 500 ml - Vista frontal
+    title: Aceite de Oliva Virgen Olivos del Sur 500 ml
+  social:
+    src: /images/uploads/aceite-oliva-virgen-500ml-social.jpg
+    alt: Aceite de Oliva Virgen Olivos del Sur 500 ml
+categories:
+  - aceites
+tags: []
+description: Aceite de oliva virgen Olivos del Sur de 500 ml en vidrio. Primera prensada en frío, para ensaladas y platos fríos.
+properties:
+  - aceite de oliva virgen
+  - primera prensada en frío
+  - acidez menor a 2 %, según la etiqueta
+  - producto peruano
+  - contenido neto 500 ml
+usage: |
+  ## En tu mesa
+
+  - **En crudo:** sobre ensaladas, pan, quesos y platos fríos.
+  - **Toque final:** un chorrito sobre sopas, pastas o pescados ya servidos.
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-oliva-virgen-500ml/
+  price: 31.22
+  checked: 2026-12-12

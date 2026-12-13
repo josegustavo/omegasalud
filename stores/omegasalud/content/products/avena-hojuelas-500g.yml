@@ -1,0 +1,36 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Hojuelas de Avena Integral
+brand: Nutrimix
+presentation: Bolsa 500 g
+variantName: 500 g
+container: bolsa
+price: 11.5
+order: 48
+productImages:
+  main:
+    src: /images/uploads/avena-hojuelas-500g-principal.png
+    alt: Hojuelas de Avena Integral Nutrimix 500 g - Vista frontal
+    title: Hojuelas de Avena Integral Nutrimix 500 g
+  social:
+    src: /images/uploads/avena-hojuelas-500g-social.jpg
+    alt: Hojuelas de Avena Integral Nutrimix 500 g
+categories:
+  - cereales
+tags:
+  - Vegano
+description: Hojuelas de avena integral Nutrimix de 500 g. Para el desayuno, batidos y repostería.
+properties:
+  - avena integral en hojuelas
+  - bolsa de 500 g
+usage: |
+  ## Para tu desayuno
+
+  - Con leche, yogurt o fruta picada.
+  - **Panqueques:** licúa media taza con 1 huevo y 1 plátano.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/hojuelas-de-avena-bolsa-500gr/
+  price: 9.5
+  checked: 2026-12-12

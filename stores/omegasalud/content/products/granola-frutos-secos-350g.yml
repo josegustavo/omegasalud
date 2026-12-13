@@ -1,0 +1,37 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Granola con Frutos Secos y Miel
+brand: Nutrimix
+presentation: Bolsa con cierre 350 g
+variantName: 350 g
+container: bolsa
+price: 11.5
+order: 47
+productImages:
+  main:
+    src: /images/uploads/granola-frutos-secos-350g-principal.png
+    alt: Granola con Frutos Secos y Miel Nutrimix 350 g - Vista frontal
+    title: Granola con Frutos Secos y Miel Nutrimix 350 g
+  social:
+    src: /images/uploads/granola-frutos-secos-350g-social.jpg
+    alt: Granola con Frutos Secos y Miel Nutrimix 350 g
+categories:
+  - cereales
+tags: []
+description: Granola Nutrimix con frutos secos y miel de abeja, 350 g. Con leche, yogurt, fruta o como snack.
+properties:
+  - con frutos secos
+  - con miel de abeja
+  - bolsa de 350 g
+  - "puede contener alérgenos: revisa la etiqueta"
+usage: |
+  ## Para tu desayuno
+
+  - Con leche, yogurt o fruta picada.
+  - **Panqueques:** licúa media taza con 1 huevo y 1 plátano.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/granola-con-frutos-secos-y-miel-de-abeja-bolsa-350gr/
+  price: 9.5
+  checked: 2026-12-12

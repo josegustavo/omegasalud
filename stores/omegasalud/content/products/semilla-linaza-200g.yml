@@ -1,0 +1,37 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Semilla de Linaza
+brand: Nutrimix
+presentation: Bolsa con cierre 200 g
+variantName: 200 g
+container: bolsa
+price: 8.9
+order: 46
+productImages:
+  main:
+    src: /images/uploads/semilla-linaza-200g-principal.png
+    alt: Semilla de Linaza Nutrimix 200 g - Vista frontal
+    title: Semilla de Linaza Nutrimix 200 g
+  social:
+    src: /images/uploads/semilla-linaza-200g-social.jpg
+    alt: Semilla de Linaza Nutrimix 200 g
+categories:
+  - cereales
+tags:
+  - Vegano
+description: Semilla de linaza Nutrimix de 200 g. Para jugos, avena, emolientes y panes caseros.
+properties:
+  - semilla entera de linaza
+  - bolsa de 200 g
+usage: |
+  ## Cómo usarlas
+
+  - **Bebidas:** 1 cucharada en jugo, agua o yogurt; deja reposar 10 minutos.
+  - **Panes y granola:** agrégalas a la masa o a tu mezcla.
+  - Acompáñalas con suficiente agua.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/semilla-de-linaza-bolsa-200gr/
+  price: 7.5
+  checked: 2026-12-12

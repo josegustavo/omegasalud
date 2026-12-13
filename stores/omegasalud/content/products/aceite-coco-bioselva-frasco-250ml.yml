@@ -1,0 +1,44 @@
+name: Aceite de Coco Orgánico Bioselva
+brand: Bioselva
+presentation: Frasco de vidrio 250 ml
+variantId: aceite-coco-bioselva
+variantName: 250 ml vidrio
+container: vidrio
+ean: "7750478400019"
+price: 24.5
+order: 11
+productImages:
+  main:
+    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-principal.png
+    alt: Aceite de Coco Orgánico Bioselva 250 ml vidrio - Vista frontal
+    title: Aceite de Coco Orgánico Bioselva 250 ml vidrio
+  social:
+    src: /images/uploads/aceite-coco-bioselva-frasco-250ml-social.jpg
+    alt: Aceite de Coco Orgánico Bioselva 250 ml vidrio
+categories:
+  - aceites
+tags:
+  - Orgánico
+  - Vegano
+description: Aceite de coco extra virgen 100 % orgánico Bioselva, peruano, en frasco de vidrio de 250 ml.
+properties:
+  - extra virgen y orgánico certificado
+  - producto peruano
+  - frasco de vidrio
+  - contenido neto 250 ml
+usage: |
+  ## En tu cocina
+
+  - **Saltear y hornear:** úsalo en lugar de mantequilla o aceite.
+  - **Repostería:** derrítelo a baño maría antes de mezclarlo.
+
+  ## Conservación
+
+  - **Es normal que cambie:** con frío se pone blanco y sólido; con calor vuelve a ser líquido.
+  - Guárdalo tapado, en un lugar fresco.
+reference:
+  source: Flora y Fauna
+  type: tienda
+  url: https://www.florayfauna.pe/aceite-coco-frasc-vidr-250mlbioselva/p
+  price: 24.49
+  checked: 2026-12-12

@@ -1,0 +1,40 @@
+name: Azúcar de Coco Orgánica
+brand: Bioselva
+presentation: Bolsa con cierre 500 g
+variantName: 500 g
+container: bolsa
+price: 28
+order: 21
+productImages:
+  main:
+    src: /images/uploads/azucar-coco-500g-principal.png
+    alt: Azúcar de Coco Orgánica Bioselva 500 g - Vista frontal
+    title: Azúcar de Coco Orgánica Bioselva 500 g
+  social:
+    src: /images/uploads/azucar-coco-500g-social.jpg
+    alt: Azúcar de Coco Orgánica Bioselva 500 g
+categories:
+  - endulzantes
+tags:
+  - Orgánico
+  - Vegano
+description: Azúcar de coco orgánica Bioselva de 500 g, sin refinar y sin gluten. Reemplaza al azúcar común en la misma medida.
+properties:
+  - orgánica certificada (USDA)
+  - sin refinar
+  - sin gluten
+  - bolsa con cierre
+  - contenido neto 500 g
+usage: |
+  ## Cómo usarla
+
+  - **Bebidas y postres:** en la misma cantidad que el azúcar común. Da un sabor suave a caramelo.
+  - **Repostería:** queques y galletas salen más dorados.
+
+  Es azúcar: si tienes diabetes, consulta a tu médico antes de consumirla.
+reference:
+  source: Biodelio
+  type: tienda
+  url: https://www.biodeliorganico.pe/producto/azucar-de-coco-500gr-bioselva
+  price: 28
+  checked: 2026-12-12

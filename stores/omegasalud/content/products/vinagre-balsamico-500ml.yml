@@ -1,0 +1,39 @@
+name: Vinagre Balsámico
+brand: Olivos del Sur
+presentation: Botella de vidrio 500 ml
+variantName: 500 ml
+container: vidrio
+ean: "7750262003549"
+price: 14.5
+order: 56
+productImages:
+  main:
+    src: /images/uploads/vinagre-balsamico-500ml-principal.png
+    alt: Vinagre Balsámico Olivos del Sur 500 ml - Vista frontal
+    title: Vinagre Balsámico Olivos del Sur 500 ml
+  social:
+    src: /images/uploads/vinagre-balsamico-500ml-social.jpg
+    alt: Vinagre Balsámico Olivos del Sur 500 ml
+categories:
+  - vinagres
+  - condimentos
+tags: []
+description: Vinagre balsámico Olivos del Sur de 500 ml en vidrio. Perfecto para ensaladas, carnes y verduras asadas.
+properties:
+  - vinagre balsámico
+  - para ensaladas y carnes
+  - botella de vidrio
+  - contenido neto 500 ml
+usage: |
+  ## En tu cocina
+
+  - **Ensaladas:** con aceite de oliva extra virgen y una pizca de sal.
+  - **Reducción:** hierve a fuego bajo con un poco de panela hasta que espese, y úsala sobre carnes o fresas.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/vinagre-balsamico-500-ml-botella-de-vidrio/
+  price: 12.35
+  checked: 2026-12-12
+  market: 15.9
+  marketUrl: https://www.metro.pe/vinagre-bals-mico-olivos-del-sur-500ml-1034268/p

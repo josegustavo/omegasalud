@@ -1,0 +1,37 @@
+name: Stevia Líquida
+brand: La Boliviana
+presentation: Botella de plástico 100 ml
+variantName: 100 ml
+container: plástico
+ean: "7753860000774"
+price: 22.5
+order: 24
+productImages:
+  main:
+    src: /images/uploads/stevia-boliviana-liquida-100ml-principal.png
+    alt: Stevia Líquida La Boliviana 100 ml - Vista frontal
+    title: Stevia Líquida La Boliviana 100 ml
+  social:
+    src: /images/uploads/stevia-boliviana-liquida-100ml-social.jpg
+    alt: Stevia Líquida La Boliviana 100 ml
+categories:
+  - endulzantes
+tags:
+  - Sin Azúcar
+description: Endulzante líquido con stevia La Boliviana de 100 ml, con cuentagotas y sin maltodextrina. Para bebidas frías o calientes.
+properties:
+  - endulzante líquido con stevia
+  - sin maltodextrina
+  - con cuentagotas
+  - contenido neto 100 ml
+usage: |
+  ## Cómo usarla
+
+  - **Bebidas:** unas gotas por taza; prueba y ajusta.
+  - **Postres fríos:** gelatinas, yogurt y batidos.
+reference:
+  source: Tottus
+  type: tienda
+  url: https://www.tottus.com.pe/tottus-pe/articulo/122324169/stevia-liquida-la-boliviana-botella-100-ml/122324288
+  price: 22.5
+  checked: 2026-12-12

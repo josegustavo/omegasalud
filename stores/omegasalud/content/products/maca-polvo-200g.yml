@@ -1,0 +1,38 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Maca en Polvo
+brand: Nutrimix
+presentation: Bolsa con cierre 200 g
+variantName: 200 g
+container: bolsa
+price: 12.5
+order: 49
+productImages:
+  main:
+    src: /images/uploads/maca-polvo-200g-principal.png
+    alt: Maca en Polvo Nutrimix 200 g - Vista frontal
+    title: Maca en Polvo Nutrimix 200 g
+  social:
+    src: /images/uploads/maca-polvo-200g-social.jpg
+    alt: Maca en Polvo Nutrimix 200 g
+categories:
+  - cereales
+tags:
+  - Vegano
+description: Maca en polvo instantánea Nutrimix de 200 g. Para mezclar con jugos, avena, yogurt y postres.
+properties:
+  - maca en polvo gelatinizada
+  - instantánea
+  - bolsa de 200 g
+usage: |
+  ## Cómo usarla
+
+  - **Batidos y avena:** 1 cucharadita por vaso o plato.
+  - **Repostería:** reemplaza 2 cucharadas de harina en tus queques.
+  - En embarazo o si tomas medicinas, consulta antes a tu médico.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/harina-de-maca-bolsa-200gr/
+  price: 10.8
+  checked: 2026-12-12

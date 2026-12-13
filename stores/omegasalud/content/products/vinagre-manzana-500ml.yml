@@ -1,0 +1,42 @@
+name: Vinagre de Manzana
+brand: Olivos del Sur
+presentation: Botella de vidrio 500 ml
+variantName: 500 ml
+container: vidrio
+ean: "7750262000036"
+price: 12.5
+order: 55
+productImages:
+  main:
+    src: /images/uploads/vinagre-manzana-500ml-principal.png
+    alt: Vinagre de Manzana Olivos del Sur 500 ml - Vista frontal
+    title: Vinagre de Manzana Olivos del Sur 500 ml
+  social:
+    src: /images/uploads/vinagre-manzana-500ml-social.jpg
+    alt: Vinagre de Manzana Olivos del Sur 500 ml
+categories:
+  - vinagres
+  - condimentos
+tags: []
+description: Vinagre de manzana Olivos del Sur de 500 ml en vidrio. Sabor suave para ensaladas, encurtidos y marinados.
+properties:
+  - vinagre de manzana
+  - sabor suave
+  - botella de vidrio
+  - contenido neto 500 ml
+usage: |
+  ## En tu cocina
+
+  - **Vinagreta:** 1 parte de vinagre por 3 de aceite de oliva, sal y pimienta.
+  - **Encurtidos:** cebolla, zanahoria o pepinillo en rodajas.
+  - **Marinados:** con ajo y hierbas, 30 minutos antes de cocinar.
+
+  No lo tomes puro: es ácido y puede irritar.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/vinagre-de-manzana-500-ml/
+  price: 10.45
+  checked: 2026-12-12
+  market: 16.5
+  marketUrl: https://www.metro.pe/vinagre-de-manzana-olivos-del-sur-botella-500-ml-2/p

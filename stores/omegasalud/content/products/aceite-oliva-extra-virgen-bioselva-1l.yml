@@ -1,0 +1,41 @@
+name: Aceite de Oliva Extra Virgen
+brand: Bioselva
+presentation: Botella de vidrio 1 L
+variantName: 1 L
+container: vidrio
+price: 63
+order: 14
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-principal.png
+    alt: Aceite de Oliva Extra Virgen Bioselva 1 L - Vista frontal
+    title: Aceite de Oliva Extra Virgen Bioselva 1 L
+  social:
+    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-social.jpg
+    alt: Aceite de Oliva Extra Virgen Bioselva 1 L
+categories:
+  - aceites
+tags: []
+description: Aceite de oliva extra virgen Bioselva de 1 litro, del valle de Yauca, Perú. Prensado en frío, ideal en crudo.
+properties:
+  - aceite de oliva extra virgen
+  - valle de Yauca, Perú
+  - prensado en frío
+  - acidez 0.4 %, según la etiqueta
+  - contenido neto 1000 ml
+usage: |
+  ## En tu mesa
+
+  - **En crudo:** sobre ensaladas, pan, quesos y platos fríos.
+  - **Toque final:** un chorrito sobre sopas, pastas o pescados ya servidos.
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: Biodelio
+  type: tienda
+  url: https://biodeliorganico.pe/producto/aceite-de-oliva-extra-virgen-1l-bioselva
+  price: 63
+  checked: 2026-12-12
+  confirm: true

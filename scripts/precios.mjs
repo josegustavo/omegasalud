@@ -4,6 +4,7 @@
  *
  *   npm run precios                 tabla con margen y precio sugerido
  *   npm run precios -- --consultar  además compara precio, tamaño y envase con la web de origen (tiendas WooCommerce)
+ *   npm run precios -- --ocultos    fichas listas pero ocultas (recomendados y por confirmar)
  *
  * Solo informa: los precios se cambian en stores/<tienda>/content/products/.
  */
@@ -14,6 +15,7 @@ const STORE = process.env.STORE || 'omegasalud';
 const dir = `stores/${STORE}/content/products`;
 const markup = parse(readFileSync(`stores/${STORE}/store.yml`, 'utf8')).pricing?.markup ?? 0.15;
 const consultar = process.argv.includes('--consultar');
+const ocultos = process.argv.includes('--ocultos');
 
 /** Sube al siguiente .50 o .90. Trabaja en céntimos. */
 const redondear = (soles) => {
@@ -23,7 +25,8 @@ const redondear = (soles) => {
 };
 
 function sugerido(r) {
-  if (r.type === 'tienda') return r.price; // ya es precio al público
+  // Precio de tienda: ya es al público; solo se redondean los céntimos raros (14.32 → 14.50).
+  if (r.type === 'tienda') return [0, 50, 90].includes(Math.round(r.price * 100) % 100) ? r.price : redondear(r.price);
   const p = redondear(r.price * (1 + markup));
   // No pasar del supermercado, pero dejando al menos 5 % sobre el fabricante.
   if (!r.market || r.market >= p) return p;
@@ -48,7 +51,7 @@ async function origen(url) {
 const filas = [];
 for (const f of readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) {
   const p = parse(readFileSync(`${dir}/${f}`, 'utf8'));
-  if (p.active === false) continue;
+  if ((p.active === false) !== ocultos || (ocultos && !p.reference)) continue;
   const r = p.reference;
   const fila = { producto: f.replace(/\.ya?ml$/, ''), venta: p.price.toFixed(2) };
   if (r) {

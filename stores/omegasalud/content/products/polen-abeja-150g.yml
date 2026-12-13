@@ -1,0 +1,37 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Polen de Abeja
+brand: Nutrimix
+presentation: Frasco 150 g
+variantName: 150 g
+price: 23.5
+order: 19
+productImages:
+  main:
+    src: /images/uploads/polen-abeja-150g-principal.png
+    alt: Polen de Abeja Nutrimix 150 g - Vista frontal
+    title: Polen de Abeja Nutrimix 150 g
+  social:
+    src: /images/uploads/polen-abeja-150g-social.jpg
+    alt: Polen de Abeja Nutrimix 150 g
+categories:
+  - miel
+tags: []
+description: Polen de abeja Nutrimix de 150 g. Para agregar a jugos, yogurt, ensaladas de fruta y batidos.
+properties:
+  - polen de abeja en granos
+  - contenido neto 150 g
+usage: |
+  ## Cómo usarlo
+
+  - Espolvorea 1 cucharadita sobre yogurt, fruta o jugos.
+
+  ## Precauciones
+
+  - No lo consumas si eres alérgico al polen o a productos de abeja. No dar a niños pequeños sin consultar al pediatra.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/polen-pote-150gr/
+  price: 20.3
+  checked: 2026-12-12

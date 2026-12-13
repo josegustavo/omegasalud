@@ -1,0 +1,44 @@
+name: Aceite de Coco Orgánico Bioselva
+brand: Bioselva
+presentation: Bolsa con tapa 250 ml
+variantId: aceite-coco-bioselva
+variantName: 250 ml bolsa
+container: bolsa
+ean: "7750478400057"
+price: 23.5
+order: 11
+productImages:
+  main:
+    src: /images/uploads/aceite-coco-bioselva-bolsa-250ml-principal.png
+    alt: Aceite de Coco Orgánico Bioselva 250 ml bolsa - Vista frontal
+    title: Aceite de Coco Orgánico Bioselva 250 ml bolsa
+  social:
+    src: /images/uploads/aceite-coco-bioselva-bolsa-250ml-social.jpg
+    alt: Aceite de Coco Orgánico Bioselva 250 ml bolsa
+categories:
+  - aceites
+tags:
+  - Orgánico
+  - Vegano
+description: Aceite de coco 100 % orgánico Bioselva, peruano, en bolsa con tapa de 250 ml. Fácil de servir y de llevar.
+properties:
+  - orgánico certificado (USDA y Unión Europea)
+  - producto peruano
+  - bolsa con tapa rosca
+  - contenido neto 250 ml
+usage: |
+  ## En tu cocina
+
+  - **Saltear y hornear:** úsalo en lugar de mantequilla o aceite.
+  - **Repostería:** derrítelo a baño maría antes de mezclarlo.
+
+  ## Conservación
+
+  - **Es normal que cambie:** con frío se pone blanco y sólido; con calor vuelve a ser líquido.
+  - Guárdalo tapado, en un lugar fresco.
+reference:
+  source: Flora y Fauna
+  type: tienda
+  url: https://www.florayfauna.pe/aceite-coco-doypack-250mlbioselva/p
+  price: 23.31
+  checked: 2026-12-12

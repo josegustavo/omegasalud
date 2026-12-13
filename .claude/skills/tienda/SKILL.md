@@ -30,6 +30,8 @@ listados sale una sola tarjeta con los tamaños; el pedido y el stock van por pr
 **Precios:** guarda siempre `reference` (fuente, url, precio, fecha `checked`, y `market` si lo vende un supermercado).
 `npm run precios` sugiere el precio (fabricante + `pricing.markup` de store.yml, con tope del supermercado) y
 `npm run precios -- --consultar` avisa si cambió en origen. No pongas `originalPrice` si nunca se vendió a ese precio.
+Recomendados y por confirmar: ficha completa con `active: false` y un comentario arriba que diga por qué; `npm run precios -- --ocultos`
+los lista. Para ponerlos a la venta, quita `active: false` y registra la entrada de stock.
 No inventes precio ni datos: si no hay fuente, déjalo fuera y avisa al usuario.
 
 **Productos desde fotos** (del puesto, de un proveedor): sigue `PRODUCTOS-DESDE-FOTOS.md`, en esta misma carpeta, paso a paso.

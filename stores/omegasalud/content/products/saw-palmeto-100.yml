@@ -1,0 +1,39 @@
+# REVISAR ANTES DE VENDER: el nombre dice «Saw Palm-etto», pero la etiqueta de la foto declara una mezcla de harinas
+# de alcachofa, boldo, camu camu, sábila, huamanpinta, cola de caballo, llantén, matico, uña de gato y achiote (sin saw palmetto).
+active: false
+name: Saw Palm-etto Mezcla de Harinas
+brand: Natural Maxx
+presentation: Frasco 100 cápsulas de 300 mg
+variantName: 100 cápsulas
+price: 30
+order: 73
+productImages:
+  main:
+    src: /images/uploads/saw-palmeto-100-principal.png
+    alt: Saw Palm-etto Mezcla de Harinas Natural Maxx 100 cápsulas - Vista frontal
+    title: Saw Palm-etto Mezcla de Harinas Natural Maxx 100 cápsulas
+  social:
+    src: /images/uploads/saw-palmeto-100-social.jpg
+    alt: Saw Palm-etto Mezcla de Harinas Natural Maxx 100 cápsulas
+categories:
+  - suplementos
+tags: []
+description: "Mezcla de harinas vegetales Natural Maxx en 100 cápsulas de 300 mg: alcachofa, boldo, camu camu, uña de gato y más."
+properties:
+  - mezcla de harinas vegetales
+  - 100 cápsulas de 300 mg
+  - hecho en Perú
+usage: |
+  ## Modo de uso
+
+  - Sigue la dosis que indica la etiqueta. No la superes.
+
+  ## Precauciones
+
+  - Es un complemento: no reemplaza una alimentación variada ni un tratamiento médico.
+reference:
+  source: Laboratorios Fitogreen
+  type: tienda
+  url: https://laboratoriosfitogreen.com/producto/saw-palmeto-2/
+  price: 30
+  checked: 2026-12-12

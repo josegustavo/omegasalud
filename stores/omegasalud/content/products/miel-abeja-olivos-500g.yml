@@ -1,0 +1,40 @@
+name: Miel de Abeja
+brand: Olivos del Sur
+presentation: Botella de plástico 500 g
+variantName: 500 g
+container: plástico
+price: 19.9
+order: 19
+productImages:
+  main:
+    src: /images/uploads/miel-abeja-olivos-500g-principal.png
+    alt: Miel de Abeja Olivos del Sur 500 g - Vista frontal
+    title: Miel de Abeja Olivos del Sur 500 g
+  social:
+    src: /images/uploads/miel-abeja-olivos-500g-social.jpg
+    alt: Miel de Abeja Olivos del Sur 500 g
+categories:
+  - miel
+  - endulzantes
+tags: []
+description: Miel de abeja Olivos del Sur en botella dosificadora de 500 g. Práctica para endulzar bebidas, panqueques y postres.
+properties:
+  - miel de abeja
+  - botella dosificadora
+  - contenido neto 500 g
+usage: |
+  ## En tu mesa
+
+  - **Bebidas:** 1 cucharadita en té, emoliente o limonada.
+  - **Desayuno:** sobre pan, fruta, avena o yogurt.
+
+  ## Buen uso
+
+  - **Si se cristaliza:** es normal. Coloca el envase en agua tibia hasta que vuelva a ser líquida.
+  - **No dar miel a niños menores de 1 año.**
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/miel-de-abeja-500-gr/
+  price: 17.17
+  checked: 2026-12-12

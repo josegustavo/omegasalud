@@ -1,0 +1,41 @@
+name: Aceite de Orégano en Cápsulas
+brand: Oragel
+presentation: Frasco de plástico 60 cápsulas blandas
+variantName: 60 cápsulas
+container: plástico
+price: 95
+order: 72
+productImages:
+  main:
+    src: /images/uploads/aceite-oregano-60-principal.png
+    alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas - Vista frontal
+    title: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
+  social:
+    src: /images/uploads/aceite-oregano-60-social.jpg
+    alt: Aceite de Orégano en Cápsulas Oragel 60 cápsulas
+categories:
+  - suplementos
+tags: []
+description: Aceite de orégano Oragel en 60 cápsulas blandas, con 80 % de carvacrol según la etiqueta. Suplemento dietético.
+properties:
+  - aceite de orégano en cápsulas blandas
+  - 80 % de carvacrol, según la etiqueta
+  - 60 cápsulas
+  - suplemento dietético
+usage: |
+  ## Modo de uso
+
+  - Sigue la dosis que indica la etiqueta. No la superes.
+
+  ## Precauciones
+
+  - Es un complemento: no reemplaza una alimentación variada ni un tratamiento médico.
+  - No recomendado en embarazo, lactancia ni niños.
+  - Consulta a tu médico si tomas anticoagulantes o medicinas para la diabetes.
+reference:
+  source: Mundo Natural
+  type: tienda
+  url: https://mundonatural.com.pe/product/aceite-de-oregano-capsulas-80-carvacrol/
+  price: 95
+  checked: 2026-12-12
+  confirm: true

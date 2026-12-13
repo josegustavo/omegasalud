@@ -53,7 +53,7 @@ en `orders.autoCancelHours` (72 h) se cancelan solos.
 ## Catálogo: presentaciones y precios
 
 - Cada tamaño es un producto propio (precio, stock, EAN y URL); `variantId` los une. Los listados muestran una
-  tarjeta por grupo y el pedido guarda el nombre con su tamaño: «Aceite de Coco Orgánico (350 ml)».
+  tarjeta por grupo y el pedido guarda el nombre con su tamaño: «Aceite de Coco Orgánico Olivos del Sur (350 ml)».
 - El envase (`container`) distingue productos: 1 L en vidrio y 1 L en plástico tienen precios distintos. El build falla
   si dos variantes de un grupo se muestran con el mismo texto.
 - `reference` guarda de dónde salió cada precio. No se muestra en la web. `npm run precios` compara y sugiere

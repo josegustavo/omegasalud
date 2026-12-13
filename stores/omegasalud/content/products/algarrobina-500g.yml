@@ -1,0 +1,40 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Algarrobina
+brand: Olivos del Sur
+presentation: Botella de plástico 500 g
+variantName: 500 g
+container: plástico
+ean: "7750262979295"
+price: 18.9
+order: 22
+productImages:
+  main:
+    src: /images/uploads/algarrobina-500g-principal.png
+    alt: Algarrobina Olivos del Sur 500 g - Vista frontal
+    title: Algarrobina Olivos del Sur 500 g
+  social:
+    src: /images/uploads/algarrobina-500g-social.jpg
+    alt: Algarrobina Olivos del Sur 500 g
+categories:
+  - endulzantes
+tags:
+  - Vegano
+description: Algarrobina Olivos del Sur de 500 g en botella dosificadora. Para jugos, avena, repostería y coctelería.
+properties:
+  - botella dosificadora
+  - alto en azúcar (octógono)
+  - contenido neto 500 g
+usage: |
+  ## Cómo usarla
+
+  - **Batidos:** 1 cucharada con leche y plátano.
+  - **Postres:** un chorrito sobre helado o panqueques.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/algarrobina-500-gr/
+  price: 16.15
+  checked: 2026-12-12
+  market: 22.3
+  marketUrl: https://www.plazavea.com.pe/algarrobina-olivos-del-sur-botella-500ml/p

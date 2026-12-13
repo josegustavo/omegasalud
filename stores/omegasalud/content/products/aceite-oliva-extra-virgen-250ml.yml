@@ -1,0 +1,45 @@
+name: Aceite de Oliva Extra Virgen Premium
+brand: Olivos del Sur
+presentation: Botella de vidrio 250 ml
+variantId: aceite-oliva-ev-premium
+variantName: 250 ml
+container: vidrio
+ean: "7750262000210"
+price: 24.5
+order: 14
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-extra-virgen-250ml-principal.png
+    alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 250 ml - Vista frontal
+    title: Aceite de Oliva Extra Virgen Premium Olivos del Sur 250 ml
+  social:
+    src: /images/uploads/aceite-oliva-extra-virgen-250ml-social.jpg
+    alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 250 ml
+categories:
+  - aceites
+tags:
+  - Premium
+description: Aceite de oliva extra virgen Premium Olivos del Sur de 250 ml en vidrio. Primera prensada en frío, para usar en crudo.
+properties:
+  - aceite de oliva extra virgen
+  - primera prensada en frío
+  - acidez menor a 0.5 %, según la etiqueta
+  - producto peruano
+  - contenido neto 250 ml
+usage: |
+  ## En tu mesa
+
+  - **En crudo:** sobre ensaladas, pan, quesos y platos fríos.
+  - **Toque final:** un chorrito sobre sopas, pastas o pescados ya servidos.
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-oliva-extra-virgen-250-ml-premium/
+  price: 21.15
+  checked: 2026-12-12
+  market: 29.4
+  marketUrl: https://www.wong.pe/aceite-de-oliva-extra-virgen-olivos-del-sur-250ml-1022400/p

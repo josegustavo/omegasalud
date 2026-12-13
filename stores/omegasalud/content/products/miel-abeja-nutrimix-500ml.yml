@@ -1,0 +1,40 @@
+name: Miel de Abeja
+brand: Nutrimix
+presentation: Frasco de vidrio 500 ml
+variantName: 500 ml
+container: vidrio
+price: 37.5
+order: 19
+productImages:
+  main:
+    src: /images/uploads/miel-abeja-nutrimix-500ml-principal.png
+    alt: Miel de Abeja Nutrimix 500 ml - Vista frontal
+    title: Miel de Abeja Nutrimix 500 ml
+  social:
+    src: /images/uploads/miel-abeja-nutrimix-500ml-social.jpg
+    alt: Miel de Abeja Nutrimix 500 ml
+categories:
+  - miel
+  - endulzantes
+tags: []
+description: Miel de abeja Nutrimix en frasco de vidrio de 500 ml. Para endulzar jugos, yogurt, avena y postres.
+properties:
+  - miel de abeja
+  - frasco de vidrio
+  - contenido neto 500 ml
+usage: |
+  ## En tu mesa
+
+  - **Bebidas:** 1 cucharadita en té, emoliente o limonada.
+  - **Desayuno:** sobre pan, fruta, avena o yogurt.
+
+  ## Buen uso
+
+  - **Si se cristaliza:** es normal. Coloca el envase en agua tibia hasta que vuelva a ser líquida.
+  - **No dar miel a niños menores de 1 año.**
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/miel-abeja-pote-500ml/
+  price: 32.4
+  checked: 2026-12-12

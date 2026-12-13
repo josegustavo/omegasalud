@@ -1,0 +1,38 @@
+name: Stevia Líquida Steviasa Orgánica
+brand: Stevia Coronel
+presentation: Gotero de plástico 30 ml
+variantName: 30 ml
+container: plástico
+ean: "7754323000058"
+price: 14.5
+order: 23
+productImages:
+  main:
+    src: /images/uploads/stevia-coronel-steviasa-30ml-principal.png
+    alt: Stevia Líquida Steviasa Orgánica Stevia Coronel 30 ml - Vista frontal
+    title: Stevia Líquida Steviasa Orgánica Stevia Coronel 30 ml
+  social:
+    src: /images/uploads/stevia-coronel-steviasa-30ml-social.jpg
+    alt: Stevia Líquida Steviasa Orgánica Stevia Coronel 30 ml
+categories:
+  - endulzantes
+tags:
+  - Orgánico
+  - Sin Azúcar
+description: Stevia líquida orgánica Steviasa de Stevia Coronel en gotero de 30 ml. Endulza tu café, té o jugo con unas gotas.
+properties:
+  - endulzante líquido de stevia
+  - orgánico certificado
+  - gotero práctico para llevar
+  - contenido neto 30 ml
+usage: |
+  ## Cómo usarla
+
+  - **Bebidas:** empieza con pocas gotas por taza y ajusta a tu gusto.
+  - Agita antes de usar y guárdala bien cerrada.
+reference:
+  source: Flora y Fauna
+  type: tienda
+  url: https://www.florayfauna.pe/steviasa-org-gotero-30gstevia-coronel/p
+  price: 14.32
+  checked: 2026-12-12

@@ -1,9 +1,9 @@
-# POR CONFIRMAR: se ve borroso en la repisa baja de la foto 3 (etiqueta negra y blanca). Puede ser 250 ml. Activar al confirmar.
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
 active: false
 name: Aceite de Oliva Extra Virgen Premium
 brand: Olivos del Sur
 presentation: Botella de vidrio 750 ml
-variantName: 750 ml vidrio
+variantName: 750 ml
 container: vidrio
 price: 51.5
 order: 14
@@ -36,3 +36,7 @@ reference:
   url: https://olivosdelsur.com/producto/aceite-de-oliva-extra-virgen-750-ml-premium/
   price: 44.49
   checked: 2026-12-12
+  market: 69.9
+  marketUrl: https://www.wong.pe/aceite-de-oliva-extra-virgen-olivos-del-sur-750ml-1022399/p
+variantId: aceite-oliva-ev-premium
+ean: "7750262000678"

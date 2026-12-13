@@ -1,0 +1,40 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Panela Granulada
+brand: Nutrimix
+presentation: Bolsa 1 kg
+variantId: panela
+variantName: 1 kg
+container: bolsa
+price: 17.5
+order: 21
+productImages:
+  main:
+    src: /images/uploads/panela-1kg-principal.png
+    alt: Panela Granulada Nutrimix 1 kg - Vista frontal
+    title: Panela Granulada Nutrimix 1 kg
+  social:
+    src: /images/uploads/panela-1kg-social.jpg
+    alt: Panela Granulada Nutrimix 1 kg
+categories:
+  - endulzantes
+tags:
+  - Vegano
+description: Panela Nutrimix de 1 kg, azúcar integral de caña. Para bebidas, postres y repostería.
+properties:
+  - azúcar integral de caña
+  - para bebidas y repostería
+  - bolsa de 1 kg
+usage: |
+  ## Cómo usarla
+
+  - **Bebidas:** café, emoliente y limonada, en lugar del azúcar.
+  - **Repostería:** queques, galletas y mazamorras con sabor a caramelo.
+
+  Es azúcar integral de caña: si tienes diabetes, consulta a tu médico.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/panela-bolsa-1kg/
+  price: 14.9
+  checked: 2026-12-12

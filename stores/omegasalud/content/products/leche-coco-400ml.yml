@@ -1,0 +1,40 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Leche de Coco Orgánica
+brand: Olivos del Sur
+presentation: Lata 400 ml
+variantName: 400 ml
+container: lata
+price: 7.9
+order: 36
+productImages:
+  main:
+    src: /images/uploads/leche-coco-400ml-principal.png
+    alt: Leche de Coco Orgánica Olivos del Sur 400 ml - Vista frontal
+    title: Leche de Coco Orgánica Olivos del Sur 400 ml
+  social:
+    src: /images/uploads/leche-coco-400ml-social.jpg
+    alt: Leche de Coco Orgánica Olivos del Sur 400 ml
+categories:
+  - conservas
+tags:
+  - Orgánico
+  - Vegano
+description: Leche de coco orgánica Olivos del Sur en lata de 400 ml. Da cremosidad a postres, currys y bebidas.
+properties:
+  - orgánica, según la etiqueta
+  - sin azúcar añadida
+  - alto en grasas saturadas (octógono)
+  - contenido neto 400 ml
+usage: |
+  ## En tu cocina
+
+  - **Postres:** arroz con leche, flanes y helados.
+  - **Salados:** curry, sopas y pescados.
+  - Agita la lata antes de abrir. Lo que sobre, refrigéralo en otro recipiente.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/leche-de-coco-400-ml-peso-200g/
+  price: 6.65
+  checked: 2026-12-12

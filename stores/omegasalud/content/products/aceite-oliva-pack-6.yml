@@ -1,0 +1,40 @@
+name: Aceite de Oliva
+brand: Olivos del Sur
+presentation: Six pack de 6 botellas de plástico de 60 ml
+variantId: aceite-oliva
+variantName: pack 6 x 60 ml
+container: plástico
+price: 34.5
+order: 15
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-pack-6-principal.png
+    alt: Aceite de Oliva Olivos del Sur pack 6 x 60 ml - Vista frontal
+    title: Aceite de Oliva Olivos del Sur pack 6 x 60 ml
+  social:
+    src: /images/uploads/aceite-oliva-pack-6-social.jpg
+    alt: Aceite de Oliva Olivos del Sur pack 6 x 60 ml
+categories:
+  - aceites
+tags: []
+description: "Six pack de aceite de oliva Olivos del Sur: 6 botellitas de 60 ml para la lonchera, el viaje o la oficina."
+properties:
+  - 6 botellas de 60 ml
+  - para cocinar y aderezar
+  - botella de plástico con tapa dosificadora
+  - producto peruano
+usage: |
+  ## En tu cocina
+
+  - **Guisos y aderezos:** base para tus sofritos de ajo y cebolla.
+  - **Al horno:** una cucharada para dorar papas, verduras o pollo.
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/sic-pack-de-aceite-de-oliva-60-ml-botella-de-pet/
+  price: 29.93
+  checked: 2026-12-12

@@ -1,0 +1,39 @@
+name: Aceite de Oliva Extra Virgen
+brand: Tres Olivos
+presentation: Botella de plástico 1 L
+variantName: 1 L
+container: plástico
+price: 54.9
+order: 14
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-principal.png
+    alt: Aceite de Oliva Extra Virgen Tres Olivos 1 L - Vista frontal
+    title: Aceite de Oliva Extra Virgen Tres Olivos 1 L
+  social:
+    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-social.jpg
+    alt: Aceite de Oliva Extra Virgen Tres Olivos 1 L
+categories:
+  - aceites
+tags: []
+description: Aceite de oliva extra virgen Tres Olivos de 1 litro. Primer prensado en frío, para ensaladas y todo tipo de platos.
+properties:
+  - aceite de oliva extra virgen
+  - primer prensado en frío
+  - acidez menor a 0.8 %, según la etiqueta
+  - contenido neto 1 L
+usage: |
+  ## En tu mesa
+
+  - **En crudo:** sobre ensaladas, pan, quesos y platos fríos.
+  - **Toque final:** un chorrito sobre sopas, pastas o pescados ya servidos.
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: Olivos del Sur (distribuidor)
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-oliva-extra-virgen-1-l-tres-olivos-botella-pet/
+  price: 47.5
+  checked: 2026-12-12

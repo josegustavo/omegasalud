@@ -1,0 +1,36 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Chocolate Bitter 100 % Cacao
+brand: Nutrimix
+presentation: Caja 90 g
+variantName: 90 g
+container: caja
+price: 15.9
+order: 33
+productImages:
+  main:
+    src: /images/uploads/chocolate-100-cacao-90g-principal.png
+    alt: Chocolate Bitter 100 % Cacao Nutrimix 90 g - Vista frontal
+    title: Chocolate Bitter 100 % Cacao Nutrimix 90 g
+  social:
+    src: /images/uploads/chocolate-100-cacao-90g-social.jpg
+    alt: Chocolate Bitter 100 % Cacao Nutrimix 90 g
+categories:
+  - untables
+tags: []
+description: Barra de chocolate bitter Nutrimix 100 % puro cacao, 90 g. Para taza, postres o para comer en trocitos.
+properties:
+  - 100 % puro cacao
+  - fabricación artesanal, según la etiqueta
+  - contenido neto 90 g
+usage: |
+  ## Cómo usarlo
+
+  - **En taza:** derrite 2 cuadraditos en leche caliente con canela y panela.
+  - **Postres:** rállalo sobre helado o fruta.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/barra-de-chocolate-100-cacao-caja-x-12/
+  price: 13.5
+  checked: 2026-12-12

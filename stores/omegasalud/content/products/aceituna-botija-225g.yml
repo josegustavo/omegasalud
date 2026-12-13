@@ -1,0 +1,37 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Aceituna Botija Entera
+brand: Olivos del Sur
+presentation: Frasco de vidrio 225 g (escurrido 125 g)
+variantName: 225 g
+container: vidrio
+price: 11.9
+order: 41
+productImages:
+  main:
+    src: /images/uploads/aceituna-botija-225g-principal.png
+    alt: Aceituna Botija Entera Olivos del Sur 225 g - Vista frontal
+    title: Aceituna Botija Entera Olivos del Sur 225 g
+  social:
+    src: /images/uploads/aceituna-botija-225g-social.jpg
+    alt: Aceituna Botija Entera Olivos del Sur 225 g
+categories:
+  - conservas
+tags: []
+description: Aceituna botija entera Olivos del Sur en frasco de 225 g. Para la causa, el escabeche o picar.
+properties:
+  - aceituna botija con pepa
+  - peso neto 225 g, escurrido 125 g
+  - alto en sodio (octógono)
+usage: |
+  ## Ideas
+
+  - **Platos criollos:** causa, escabeche, papa a la huancaína.
+  - **Piqueo:** con queso y pan tostado.
+  - Una vez abierta, refrigérala.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/frasco-de-aceituna-botija-entera-225g/
+  price: 10.22
+  checked: 2026-12-12

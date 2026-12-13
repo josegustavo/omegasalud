@@ -1,0 +1,40 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Vinagre de Sidra de Manzana con la Madre
+brand: Olivos del Sur
+presentation: Botella de vidrio 1 L
+variantId: vinagre-madre
+variantName: 1 L
+container: vidrio
+price: 23.5
+order: 55
+productImages:
+  main:
+    src: /images/uploads/vinagre-manzana-madre-1l-principal.png
+    alt: Vinagre de Sidra de Manzana con la Madre Olivos del Sur 1 L - Vista frontal
+    title: Vinagre de Sidra de Manzana con la Madre Olivos del Sur 1 L
+  social:
+    src: /images/uploads/vinagre-manzana-madre-1l-social.jpg
+    alt: Vinagre de Sidra de Manzana con la Madre Olivos del Sur 1 L
+categories:
+  - vinagres
+  - condimentos
+tags: []
+description: Vinagre de sidra de manzana con la madre Olivos del Sur de 1 litro. Artesanal, sin filtrar ni pasteurizar.
+properties:
+  - con la madre
+  - artesanal y sin filtrar
+  - no pasteurizado
+  - 5 % de acidez
+  - botella de vidrio 1 L
+usage: |
+  ## En tu cocina
+
+  - **Vinagretas y marinados:** con aceite de oliva y hierbas.
+  - Agita antes de usar: el sedimento es la madre. No lo tomes puro.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/vinagre-de-sidra-de-manzana-con-la-madre-artesanal-x-1-k-botella-de-vidrio/
+  price: 19.95
+  checked: 2026-12-12

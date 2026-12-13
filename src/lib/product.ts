@@ -1,10 +1,11 @@
 /** Nombre y variantes de un producto. Sin dependencias de Astro: lo usan la web, el servidor y las pruebas. */
 import type { Product } from './schemas';
 
-/** Nombre que identifica la presentación exacta (carrito, pedidos, WhatsApp, stock). */
-export function fullName(p: Pick<Product, 'name' | 'presentation' | 'variantName'>): string {
+/** Nombre que identifica marca y presentación exactas (carrito, pedidos, WhatsApp, stock). */
+export function fullName(p: Pick<Product, 'name' | 'brand' | 'presentation' | 'variantName'>): string {
   const size = p.variantName || p.presentation;
-  return size ? `${p.name} (${size})` : p.name;
+  const name = p.brand && !p.name.includes(p.brand) ? `${p.name} ${p.brand}` : p.name;
+  return size ? `${name} (${size})` : name;
 }
 
 /** Presentaciones del mismo producto (incluido él), de menor a mayor precio. */

@@ -1,0 +1,39 @@
+name: Aceite de Oliva Extra Virgen
+brand: Olivos del Sur
+presentation: Six pack de 6 botellas de plástico de 60 ml
+variantName: pack 6 x 60 ml
+container: plástico
+price: 34.5
+order: 14
+productImages:
+  main:
+    src: /images/uploads/aceite-oliva-extra-virgen-pack-6-principal.png
+    alt: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml - Vista frontal
+    title: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml
+  social:
+    src: /images/uploads/aceite-oliva-extra-virgen-pack-6-social.jpg
+    alt: Aceite de Oliva Extra Virgen Olivos del Sur pack 6 x 60 ml
+categories:
+  - aceites
+tags: []
+description: "Six pack de aceite de oliva extra virgen Olivos del Sur: 6 botellitas de 60 ml para llevar a donde quieras."
+properties:
+  - 6 botellas de 60 ml
+  - aceite de oliva extra virgen
+  - botella de plástico con tapa dosificadora
+  - producto peruano
+usage: |
+  ## En tu mesa
+
+  - **En crudo:** sobre ensaladas, pan, quesos y platos fríos.
+  - **Toque final:** un chorrito sobre sopas, pastas o pescados ya servidos.
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-oliva-extra-virgen-60-ml-botella-de-pet/
+  price: 29.93
+  checked: 2026-12-12

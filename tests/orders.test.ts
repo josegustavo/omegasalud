@@ -33,9 +33,9 @@ const order = (items: { id: string; quantity: number }[], extra: Partial<{ phone
 const stock = async (id: string) => (await getStockRows(db)).get(id)?.stock;
 
 describe('presentaciones', () => {
-  it('el pedido dice qué tamaño se compró', () => {
-    const p = { ...base, id: 'coco-350', name: 'Aceite de Coco', price: 32.5, variantName: '350 ml' } as unknown as Product;
-    expect(priceOrder([{ id: p.id, quantity: 1 }], new Map([[p.id, p]]), limits).lines[0].name).toBe('Aceite de Coco (350 ml)');
+  it('el pedido dice qué marca y tamaño se compró', () => {
+    const p = { ...base, id: 'coco-350', name: 'Aceite de Coco', brand: 'Olivos del Sur', price: 32.5, variantName: '350 ml' } as unknown as Product;
+    expect(priceOrder([{ id: p.id, quantity: 1 }], new Map([[p.id, p]]), limits).lines[0].name).toBe('Aceite de Coco Olivos del Sur (350 ml)');
   });
 
   it('los listados agrupan variantes en una tarjeta, la más barata primero', () => {

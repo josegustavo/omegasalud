@@ -1,0 +1,41 @@
+name: Citrato de Potasio y Magnesio
+brand: Nutricost
+presentation: Frasco de plástico 240 cápsulas
+variantName: 240 cápsulas
+container: plástico
+ean: "810014673509"
+price: 105.5
+order: 70
+productImages:
+  main:
+    src: /images/uploads/citrato-potasio-magnesio-240-principal.png
+    alt: Citrato de Potasio y Magnesio Nutricost 240 cápsulas - Vista frontal
+    title: Citrato de Potasio y Magnesio Nutricost 240 cápsulas
+  social:
+    src: /images/uploads/citrato-potasio-magnesio-240-social.jpg
+    alt: Citrato de Potasio y Magnesio Nutricost 240 cápsulas
+categories:
+  - suplementos
+tags: []
+description: Suplemento de citrato de potasio y citrato de magnesio Nutricost, 240 cápsulas. 210 mg de magnesio y 99 mg de potasio por porción.
+properties:
+  - 210 mg de magnesio por porción
+  - 99 mg de potasio por porción
+  - 240 cápsulas
+  - suplemento dietético
+usage: |
+  ## Modo de uso
+
+  - Sigue la dosis que indica la etiqueta. No la superes.
+
+  ## Precauciones
+
+  - Es un complemento: no reemplaza una alimentación variada ni un tratamiento médico.
+  - **No lo uses sin consultar a tu médico** si tienes problemas de riñón o corazón, o si tomas medicinas para la presión.
+  - Consulta también si estás embarazada o dando de lactar. Manténlo fuera del alcance de los niños.
+reference:
+  source: Flora y Fauna
+  type: tienda
+  url: https://www.florayfauna.pe/potasio-citrato-de-magnesio-nutricost-240cap/p
+  price: 105.08
+  checked: 2026-12-12

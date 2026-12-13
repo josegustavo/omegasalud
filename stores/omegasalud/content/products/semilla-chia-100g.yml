@@ -1,0 +1,38 @@
+# RECOMENDADO: todavía no está en el puesto. Ficha lista; quita «active: false» cuando haya stock.
+active: false
+name: Semilla de Chía
+brand: Nutrimix
+presentation: Bolsa con cierre 100 g
+variantId: semilla-chia
+variantName: 100 g
+container: bolsa
+price: 9.5
+order: 45
+productImages:
+  main:
+    src: /images/uploads/semilla-chia-100g-principal.png
+    alt: Semilla de Chía Nutrimix 100 g - Vista frontal
+    title: Semilla de Chía Nutrimix 100 g
+  social:
+    src: /images/uploads/semilla-chia-100g-social.jpg
+    alt: Semilla de Chía Nutrimix 100 g
+categories:
+  - cereales
+tags:
+  - Vegano
+description: Semilla de chía Nutrimix de 100 g. Para jugos, yogurt, pudines y panes caseros.
+properties:
+  - semilla entera de chía
+  - bolsa de 100 g
+usage: |
+  ## Cómo usarlas
+
+  - **Bebidas:** 1 cucharada en jugo, agua o yogurt; deja reposar 10 minutos.
+  - **Panes y granola:** agrégalas a la masa o a tu mezcla.
+  - Acompáñalas con suficiente agua.
+reference:
+  source: Nutrimix
+  type: fabricante
+  url: https://nutrimix.pe/producto/semilla-de-chia-bolsa-100gr/
+  price: 8.1
+  checked: 2026-12-12

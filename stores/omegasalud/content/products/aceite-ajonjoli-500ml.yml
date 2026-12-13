@@ -1,0 +1,44 @@
+name: Aceite de Ajonjolí Tostado
+brand: Olivos del Sur
+presentation: Botella de vidrio 500 ml
+variantName: 500 ml
+container: vidrio
+ean: "7750262001514"
+price: 25.5
+order: 16
+productImages:
+  main:
+    src: /images/uploads/aceite-ajonjoli-500ml-principal.png
+    alt: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml - Vista frontal
+    title: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml
+  social:
+    src: /images/uploads/aceite-ajonjoli-500ml-social.jpg
+    alt: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml
+categories:
+  - aceites
+  - condimentos
+tags: []
+description: Aceite de ajonjolí tostado 100 % puro Olivos del Sur de 500 ml. Aroma intenso para saltados, chaufa y aderezos.
+properties:
+  - 100 % ajonjolí tostado
+  - frasco de vidrio
+  - acidez menor a 1 %, según la etiqueta
+  - contenido neto 500 ml
+usage: |
+  ## En tu cocina
+
+  - **Arroz chaufa y saltados:** agrega 1 cucharadita al final, con el fuego apagado.
+  - **Aderezo oriental:** mezcla con sillao, limón y kión rallado.
+  - Contiene ajonjolí (alérgeno).
+
+  ## Conservación
+
+  - Guárdalo cerrado, en un lugar fresco y sin sol.
+reference:
+  source: Olivos del Sur
+  type: fabricante
+  url: https://olivosdelsur.com/producto/aceite-de-ajonjoli-500-ml/
+  price: 22.02
+  checked: 2026-12-12
+  market: 31.9
+  marketUrl: https://www.metro.pe/aceite-de-ajonjoli-olivos-del-sur-500ml-1006810/p
