@@ -6,20 +6,20 @@ container: vidrio
 price: 63
 order: 14
 productImages:
+  cardBackground: /images/uploads/fondo-ol-bio.webp
   main:
-    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-producto-mxlaadfj.png
+    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-producto-mxluposq.png
     alt: Aceite de Oliva Extra Virgen Bioselva 1 L - Vista frontal
     title: Aceite de Oliva Extra Virgen Bioselva 1 L
-  cardBackground: /images/uploads/fondo-ol-bio.webp
   card:
-    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-tarjeta-mxlcuri0.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-tarjeta-mxlupp3r.jpg
     alt: Aceite de Oliva Extra Virgen Bioselva de 1 L entre terrazas de piedra y aceitunas de botija
   gallery:
     - src: /images/uploads/oliva-ensalada.jpg
       alt: Aceite de oliva sobre una ensalada de tomate, palta y cebolla roja
       kind: uso
   social:
-    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-social-mxlcuri0.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-bioselva-1l-social-mxlupp3r.jpg
     alt: Aceite de Oliva Extra Virgen Bioselva 1 L
 categories:
   - aceites

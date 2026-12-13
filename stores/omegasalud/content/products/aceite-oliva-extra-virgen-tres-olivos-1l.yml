@@ -6,20 +6,20 @@ container: plástico
 price: 54.9
 order: 14
 productImages:
+  cardBackground: /images/uploads/fondo-ol-tres.webp
   main:
-    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-principal.png
+    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-producto-mxlupo5g.png
     alt: Aceite de Oliva Extra Virgen Tres Olivos 1 L - Vista frontal
     title: Aceite de Oliva Extra Virgen Tres Olivos 1 L
-  cardBackground: /images/uploads/fondo-ol-tres.webp
   card:
-    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-tarjeta-mxlcur8g.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-tarjeta-mxlupogf.jpg
     alt: Aceite de Oliva Extra Virgen Tres Olivos de 1 L con tres aceitunas sobre fondo azul
   gallery:
     - src: /images/uploads/oliva-pan-palta.jpg
       alt: Pan francés con palta, queso fresco, aceitunas y aceite de oliva
       kind: uso
   social:
-    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-social-mxlcur8g.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-social-mxlupogf.jpg
     alt: Aceite de Oliva Extra Virgen Tres Olivos 1 L
 categories:
   - aceites

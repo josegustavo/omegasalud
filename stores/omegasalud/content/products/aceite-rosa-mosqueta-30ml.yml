@@ -4,20 +4,20 @@ presentation: Frasco 30 ml
 price: 38
 order: 61
 productImages:
+  cardBackground: /images/uploads/fondo-aceite-rosa-mosqueta-30ml.webp
   main:
-    src: /images/uploads/aceite-rosa-mosqueta-30ml-principal.png
+    src: /images/uploads/aceite-rosa-mosqueta-30ml-producto-mxlupucn.png
     alt: Aceite de Rosa Mosqueta NIAM 30 ml - Vista frontal
     title: Aceite de Rosa Mosqueta NIAM 30 ml
-  cardBackground: /images/uploads/fondo-aceite-rosa-mosqueta-30ml.webp
   card:
-    src: /images/uploads/aceite-rosa-mosqueta-30ml-tarjeta-mxldla9g.jpg
+    src: /images/uploads/aceite-rosa-mosqueta-30ml-tarjeta-mxlupuqv.jpg
     alt: Aceite de Rosa Mosqueta NIAM 30 ml
   gallery:
     - src: /images/uploads/mosqueta-gota.jpg
       alt: Gota de aceite sobre el dorso de la mano
       kind: uso
   social:
-    src: /images/uploads/aceite-rosa-mosqueta-30ml-social-mxldla9g.jpg
+    src: /images/uploads/aceite-rosa-mosqueta-30ml-social-mxlupuqv.jpg
     alt: Aceite de Rosa Mosqueta NIAM 30 ml
 categories:
   - cuidado-personal

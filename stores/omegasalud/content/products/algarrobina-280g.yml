@@ -4,20 +4,20 @@ presentation: Frasco de vidrio 280 g
 price: 10
 order: 22
 productImages:
+  cardBackground: /images/uploads/fondo-algarrobina-280g.webp
   main:
-    src: /images/uploads/algarrobina-280g-producto-mxlaahgv.png
+    src: /images/uploads/algarrobina-280g-producto-mxlupv6q.png
     alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g - Vista frontal
     title: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
-  cardBackground: /images/uploads/fondo-algarrobina-280g.webp
   card:
-    src: /images/uploads/algarrobina-280g-tarjeta-mxldlbd3.jpg
+    src: /images/uploads/algarrobina-280g-tarjeta-mxlupvrh.jpg
     alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
   gallery:
     - src: /images/uploads/algarrobina-batido.jpg
       alt: Batido de plátano y avena con algarrobina
       kind: uso
   social:
-    src: /images/uploads/algarrobina-280g-social-mxldlbd3.jpg
+    src: /images/uploads/algarrobina-280g-social-mxlupvrh.jpg
     alt: Algarrobina de Piura Autóctono del Perú Frasco de vidrio 280 g
 categories:
   - endulzantes

@@ -4,20 +4,20 @@ presentation: Frasco de vidrio 1 kg
 price: 39
 order: 18
 productImages:
+  cardBackground: /images/uploads/fondo-miel-oxapampa-1kg.webp
   main:
-    src: /images/uploads/miel-oxapampa-1kg-producto-mxlaaibz.png
+    src: /images/uploads/miel-oxapampa-1kg-producto-mxlupy62.png
     alt: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg - Vista frontal
     title: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg
-  cardBackground: /images/uploads/fondo-miel-oxapampa-1kg.webp
   card:
-    src: /images/uploads/miel-oxapampa-1kg-tarjeta-mxlab6d5.jpg
+    src: /images/uploads/miel-oxapampa-1kg-tarjeta-mxlupymq.jpg
     alt: Frasco de miel con un panal goteando miel
   gallery:
     - src: /images/uploads/miel-uso.jpg
       alt: Té con limón endulzado con miel y pan francés
       kind: uso
   social:
-    src: /images/uploads/miel-oxapampa-1kg-social-mxldlg2t.jpg
+    src: /images/uploads/miel-oxapampa-1kg-social-mxlupymq.jpg
     alt: Miel de Abeja Multifloral de Oxapampa Vivandina Frasco de vidrio 1 kg
 categories:
   - miel

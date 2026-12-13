@@ -6,20 +6,20 @@ ean: "7750262003723"
 price: 7.9
 order: 40
 productImages:
+  cardBackground: /images/uploads/fondo-filete-atun-aceite-oliva.webp
   main:
-    src: /images/uploads/filete-atun-aceite-oliva-principal.png
+    src: /images/uploads/filete-atun-aceite-oliva-producto-mxlupx76.png
     alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g - Vista frontal
     title: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
-  cardBackground: /images/uploads/fondo-filete-atun-aceite-oliva.webp
   card:
-    src: /images/uploads/filete-atun-aceite-oliva-tarjeta-mxldm8yi.jpg
+    src: /images/uploads/filete-atun-aceite-oliva-tarjeta-mxlupxpw.jpg
     alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
   gallery:
     - src: /images/uploads/atun-papa.jpg
       alt: Filete de atún con papa amarilla, cebolla y limón
       kind: uso
   social:
-    src: /images/uploads/filete-atun-aceite-oliva-social-mxldm8yi.jpg
+    src: /images/uploads/filete-atun-aceite-oliva-social-mxlupxpw.jpg
     alt: Filete de Atún en Aceite de Oliva Olivos del Sur 140 g
 categories:
   - conservas

@@ -4,20 +4,20 @@ presentation: Frasco 30 ml
 price: 38
 order: 60
 productImages:
+  cardBackground: /images/uploads/fondo-aceite-ricino-30ml.webp
   main:
-    src: /images/uploads/aceite-ricino-30ml-principal.png
+    src: /images/uploads/aceite-ricino-30ml-producto-mxluptnc.png
     alt: Aceite de Ricino NIAM Frasco 30 ml - Vista frontal
     title: Aceite de Ricino NIAM Frasco 30 ml
-  cardBackground: /images/uploads/fondo-aceite-ricino-30ml.webp
   card:
-    src: /images/uploads/aceite-ricino-30ml-tarjeta-mxldl9zu.jpg
+    src: /images/uploads/aceite-ricino-30ml-tarjeta-mxlupty6.jpg
     alt: Aceite de Ricino NIAM Frasco 30 ml
   gallery:
     - src: /images/uploads/ricino-unas.jpg
       alt: Masaje de cutículas con aceite sobre una toalla
       kind: uso
   social:
-    src: /images/uploads/aceite-ricino-30ml-social-mxldl9zu.jpg
+    src: /images/uploads/aceite-ricino-30ml-social-mxlupty6.jpg
     alt: Aceite de Ricino NIAM Frasco 30 ml
 categories:
   - cuidado-personal

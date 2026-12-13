@@ -8,20 +8,20 @@ ean: "7750262000210"
 price: 24.5
 order: 14
 productImages:
+  cardBackground: /images/uploads/fondo-ol-premium.webp
   main:
-    src: /images/uploads/aceite-oliva-extra-virgen-250ml-principal.png
+    src: /images/uploads/aceite-oliva-extra-virgen-250ml-producto-mxlupnhp.png
     alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 250 ml - Vista frontal
     title: Aceite de Oliva Extra Virgen Premium Olivos del Sur 250 ml
-  cardBackground: /images/uploads/fondo-ol-premium.webp
   card:
-    src: /images/uploads/aceite-oliva-extra-virgen-250ml-tarjeta-mxlab6z2.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-250ml-tarjeta-mxlupnrk.jpg
     alt: Aceite de oliva extra virgen bajo una rama de olivo
   gallery:
     - src: /images/uploads/oliva-uso.jpg
       alt: Aceite de oliva sobre un solterito
       kind: uso
   social:
-    src: /images/uploads/aceite-oliva-extra-virgen-250ml-social-mxlcuqxt.jpg
+    src: /images/uploads/aceite-oliva-extra-virgen-250ml-social-mxlupnrk.jpg
     alt: Aceite de Oliva Extra Virgen Premium Olivos del Sur 250 ml
 categories:
   - aceites
@@ -37,7 +37,6 @@ description: Aceite de oliva extra virgen Premium Olivos del Sur de 250 ml en vi
 properties:
   - aceite de oliva extra virgen
   - primera prensada en frío
-  - acidez menor a 0.5 %, según la etiqueta
   - producto peruano
   - contenido neto 250 ml
 usage: |

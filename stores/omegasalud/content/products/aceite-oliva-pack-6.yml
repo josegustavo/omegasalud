@@ -7,20 +7,20 @@ container: plástico
 price: 34.5
 order: 15
 productImages:
+  cardBackground: /images/uploads/fondo-ol-viaje.webp
   main:
-    src: /images/uploads/aceite-oliva-pack-6-producto-mxlaafqr.png
+    src: /images/uploads/aceite-oliva-pack-6-producto-mxlupr8h.png
     alt: Aceite de Oliva Olivos del Sur pack 6 x 60 ml - Vista frontal
     title: Aceite de Oliva Olivos del Sur pack 6 x 60 ml
-  cardBackground: /images/uploads/fondo-ol-viaje.webp
   card:
-    src: /images/uploads/aceite-oliva-pack-6-tarjeta-mxlcuuso.jpg
+    src: /images/uploads/aceite-oliva-pack-6-tarjeta-mxlupsca.jpg
     alt: Aceite de Oliva Olivos del Sur de pack 6 x 60 ml sobre un mantel de pícnic con aceitunas
   gallery:
     - src: /images/uploads/landing-oliva-taper.jpg
       alt: Táper con ensalada de quinua, palta y queso fresco
       kind: uso
   social:
-    src: /images/uploads/aceite-oliva-pack-6-social-mxlcuuso.jpg
+    src: /images/uploads/aceite-oliva-pack-6-social-mxlupsca.jpg
     alt: Aceite de Oliva Olivos del Sur pack 6 x 60 ml
 categories:
   - aceites

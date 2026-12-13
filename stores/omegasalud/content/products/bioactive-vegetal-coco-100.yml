@@ -5,16 +5,16 @@ variantName: 100 cápsulas
 price: 86.5
 order: 71
 productImages:
+  cardBackground: /images/uploads/fondo-bioactive-vegetal-coco-100.webp
   main:
-    src: /images/uploads/bioactive-vegetal-coco-100-principal.png
+    src: /images/uploads/bioactive-vegetal-coco-100-producto-mxlupw7z.png
     alt: Bioactive Vegetal de Coco Maxx Natural Maxx 100 cápsulas - Vista frontal
     title: Bioactive Vegetal de Coco Maxx Natural Maxx 100 cápsulas
-  cardBackground: /images/uploads/fondo-bioactive-vegetal-coco-100.webp
   card:
-    src: /images/uploads/bioactive-vegetal-coco-100-tarjeta-mxldlbyg.jpg
+    src: /images/uploads/bioactive-vegetal-coco-100-tarjeta-mxlupwrk.jpg
     alt: Bioactive Vegetal de Coco Maxx Natural Maxx 100 cápsulas
   social:
-    src: /images/uploads/bioactive-vegetal-coco-100-social-mxldlbyg.jpg
+    src: /images/uploads/bioactive-vegetal-coco-100-social-mxlupwrk.jpg
     alt: Bioactive Vegetal de Coco Maxx Natural Maxx 100 cápsulas
 categories:
   - suplementos

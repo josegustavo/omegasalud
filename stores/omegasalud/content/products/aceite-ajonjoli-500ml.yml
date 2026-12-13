@@ -7,20 +7,20 @@ ean: "7750262001514"
 price: 25.5
 order: 16
 productImages:
+  cardBackground: /images/uploads/fondo-oils-ajonjoli.webp
   main:
-    src: /images/uploads/aceite-ajonjoli-500ml-principal.png
+    src: /images/uploads/aceite-ajonjoli-500ml-producto-mxlupsql.png
     alt: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml - Vista frontal
     title: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml
-  cardBackground: /images/uploads/fondo-oils-ajonjoli.webp
   card:
-    src: /images/uploads/aceite-ajonjoli-500ml-tarjeta-mxld4ljc.jpg
+    src: /images/uploads/aceite-ajonjoli-500ml-tarjeta-mxlupt8x.jpg
     alt: Aceite de ajonjolí tostado Olivos del Sur entre semillas de sésamo
   gallery:
     - src: /images/uploads/ajonjoli-chaufa.jpg
       alt: Un hilo de aceite de ajonjolí sobre arroz chaufa de pollo
       kind: uso
   social:
-    src: /images/uploads/aceite-ajonjoli-500ml-social-mxld4ljc.jpg
+    src: /images/uploads/aceite-ajonjoli-500ml-social-mxlupt8x.jpg
     alt: Aceite de Ajonjolí Tostado Olivos del Sur 500 ml
 categories:
   - aceites
