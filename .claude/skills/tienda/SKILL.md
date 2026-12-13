@@ -36,9 +36,9 @@ No inventes precio ni datos: si no hay fuente, déjalo fuera y avisa al usuario.
 
 **Productos desde fotos** (del puesto, de un proveedor): sigue `PRODUCTOS-DESDE-FOTOS.md`, en esta misma carpeta, paso a paso.
 
-**Imágenes:** cada producto lleva producto solo (`main`), escena para la tarjeta (`card`), y en la galería una foto de
+**Imágenes:** antes de generar, consulta solo la fila del producto en `docs/plan-imagenes.md`. Reutiliza las bases y los fondos registrados. Actualiza la fila si cambia un archivo. Cada producto lleva producto solo (`main`), escena para la tarjeta (`card`), y en la galería una foto de
 uso o detalle (`kind: uso | detalle`). El origen va fuera de la galería, solo cuando aporte contexto verificable, en `origin` con título, texto e imagen opcional. Reglas e ideas por producto en `docs/IMAGENES.md`; instrucciones para
-ChatGPT en `IMAGENES-PROMPTS.md`. La foto base la rehace ChatGPT desde la foto real y se revisa la etiqueta;
+ChatGPT en `IMAGENES-PROMPTS.md`. Solo si falta o hay un defecto, ChatGPT reconstruye la base desde la foto real y se revisa la etiqueta;
 en la escena no se redibuja: se pega esa foto base con `fotos.mjs escena`.
 
 Para redactar productos nuevos sigue `docs/GUIA-CONTENIDO-PRODUCTOS.md`.

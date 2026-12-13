@@ -1,6 +1,8 @@
 # Revisión de envases y tarjetas · 13 de diciembre de 2026
 
-Las 43 presentaciones activas tienen una base transparente y un fondo independiente. Se revisaron los recortes sobre fondo oscuro y se compararon con las escenas. Se conservan 31 bases, incluidas las dos del piloto de coco. Las otras 12 se reconstruyeron con las referencias de [aceites naturales](aceites-naturales.md) y del [catálogo general](catalogo-general.md).
+Antes de generar imágenes, buscar el identificador en la tabla. **Reutilizar las 43 bases y los 37 fondos registrados.** Solo volver a generar si hay un defecto concreto, un cambio de envase confirmado, un archivo ausente sin copia recuperable o una petición expresa. Para un cambio de fondo o encuadre, reutilizar la base. Para un cambio de base, reutilizar el fondo. Consultar los prompts solo cuando se necesite generar.
+
+Las 43 presentaciones activas tienen una base transparente y un fondo independiente. Se revisaron los recortes sobre fondo oscuro y se compararon con las escenas. Hay 26 reconstrucciones documentadas (12 de esta tanda y 14 anteriores) y 17 bases revisadas que se conservaron sin atribuirles una regeneración. Un cambio de nombre de archivo por sí solo no acredita una mejora. Las últimas 12 se reconstruyeron con las referencias de [aceites naturales](aceites-naturales.md) y del [catálogo general](catalogo-general.md).
 
 ![Doce presentaciones con envases restaurados](imagenes/envases-renovados.jpg)
 
@@ -12,53 +14,55 @@ El inicio agrupa variantes en 36 tarjetas. En ProductCard la base ocupa un cuadr
 2. Ejecutar fotos.mjs normalizar con --desde y luego escena con el fondo de la tabla. El script reutiliza los archivos fondo-*.webp de uploads. Si recibe una escena nueva, genera un WebP identificado por su contenido. No borrar fondos usados por otras variantes.
 3. Actualizar los enlaces y mosaicos. Comprobar miniaturas, galería, redes, carrito y landing. Revisar las tarjetas con teclado, con movimiento reducido y en pantallas estrechas. Mantener el prelanzamiento hasta que se autoricen ventas.
 
-## 37 fondos reutilizables
+## Registro por presentación
 
-| Presentación | Archivo sin envase | Revisión de la base |
+Al modificar una imagen, actualizar aquí su enlace y revisión en el mismo commit. Si el archivo difiere del YAML, revisar el historial antes de decidir. Las imágenes de uso, origen y redes se localizan en la ficha YAML y los inventarios enlazados arriba.
+
+| Presentación | Base y fondo | Revisión de la base |
 |---|---|---|
-| aceite-oliva-extra-virgen-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-premium.webp) | Conservada |
-| aceite-oliva-extra-virgen-tres-olivos-1l | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-tres.webp) | Conservada |
-| aceite-oliva-extra-virgen-bioselva-1l | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-bio.webp) | Conservada |
-| aceite-oliva-extra-virgen-pack-6 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-verde.webp) | Conservada |
-| aceite-oliva-virgen-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-virgen.webp) | Conservada |
-| aceite-oliva-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-cocina.webp) | Conservada |
-| aceite-oliva-1l | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-cocina.webp) | Conservada |
-| aceite-oliva-pack-6 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-viaje.webp) | Conservada |
-| aceite-ajonjoli-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-ajonjoli.webp) | Conservada |
-| aceite-coco-100ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Piloto de coco |
-| aceite-coco-200ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida |
-| aceite-coco-350ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida |
-| aceite-coco-bioselva-bolsa-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) | Piloto de coco |
-| aceite-coco-bioselva-frasco-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) | Reconstruida |
-| aceite-coco | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida |
-| aceite-palta | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-palta.webp) | Conservada |
-| aceite-sacha-inchi-250ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-sacha.webp) | Conservada |
-| aceite-oregano-60 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-oregano-60.webp) | Conservada |
-| aceite-ricino-30ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-ricino-30ml.webp) | Conservada |
-| aceite-rosa-mosqueta-30ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-rosa-mosqueta-30ml.webp) | Conservada |
-| agave-azul-360g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-agave-azul-360g.webp) | Reconstruida |
-| agave-azul-690g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-agave-azul-360g.webp) | Reconstruida |
-| agua-coco-330ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-agua-coco-330ml.webp) | Reconstruida |
-| algarrobina-280g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-algarrobina-280g.webp) | Conservada |
-| azucar-coco-500g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-azucar-coco-500g.webp) | Reconstruida |
-| bioactive-vegetal-coco-100 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-bioactive-vegetal-coco-100.webp) | Conservada |
-| citrato-potasio-magnesio-240 | [Fondo](../stores/omegasalud/public/images/uploads/fondo-citrato-potasio-magnesio-240.webp) | Conservada |
-| crema-coco | [Fondo](../stores/omegasalud/public/images/uploads/fondo-crema-coco.webp) | Reconstruida |
-| crema-mani-410g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-crema-mani-410g.webp) | Reconstruida |
-| curcuma-polvo-200g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-curcuma-polvo-200g.webp) | Conservada |
-| filete-atun-aceite-oliva | [Fondo](../stores/omegasalud/public/images/uploads/fondo-filete-atun-aceite-oliva.webp) | Conservada |
-| miel-abeja-nutrimix-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-abeja-nutrimix-500ml.webp) | Conservada |
-| miel-abeja-olivos-500g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-abeja-olivos-500g.webp) | Reconstruida |
-| miel-oxapampa-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-oxapampa-1kg.webp) | Conservada |
-| sal-maras-finas-hierbas-250g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-maras-finas-hierbas-250g.webp) | Conservada |
-| sal-maras-molinillo-100g | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-maras-molinillo-100g.webp) | Conservada |
-| sal-marina-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-marina-1kg.webp) | Conservada |
-| sal-rosada-himalaya-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-rosada-himalaya-1kg.webp) | Conservada |
-| sal-rosada-maras-1kg | [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-rosada-maras-1kg.webp) | Conservada |
-| stevia-boliviana-liquida-100ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-stevia-boliviana-liquida-100ml.webp) | Conservada |
-| stevia-coronel-steviasa-30ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-stevia-coronel-steviasa-30ml.webp) | Conservada |
-| vinagre-balsamico-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-vinagre-balsamico-500ml.webp) | Reconstruida |
-| vinagre-manzana-500ml | [Fondo](../stores/omegasalud/public/images/uploads/fondo-vinagre-manzana-500ml.webp) | Conservada |
+| aceite-oliva-extra-virgen-250ml | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-extra-virgen-250ml-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-premium.webp) | Revisada y conservada |
+| aceite-oliva-extra-virgen-tres-olivos-1l | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-extra-virgen-tres-olivos-1l-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-tres.webp) | Revisada y conservada · Mantener el original por el texto de prensado |
+| aceite-oliva-extra-virgen-bioselva-1l | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-extra-virgen-bioselva-1l-producto-mxlaadfj.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-bio.webp) | Revisada y conservada |
+| aceite-oliva-extra-virgen-pack-6 | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-extra-virgen-pack-6-producto-mxlaae27.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-verde.webp) | Revisada y conservada · Verificar el pack físico |
+| aceite-oliva-virgen-500ml | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-virgen-500ml-producto-mxlcusb8.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-virgen.webp) | Reconstruida · anterior |
+| aceite-oliva-500ml | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-500ml-producto-mxlcut4q.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-cocina.webp) | Reconstruida · anterior |
+| aceite-oliva-1l | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-1l-producto-mxlcuu19.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-cocina.webp) | Reconstruida · anterior |
+| aceite-oliva-pack-6 | [Base](../stores/omegasalud/public/images/uploads/aceite-oliva-pack-6-producto-mxlaafqr.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-ol-viaje.webp) | Revisada y conservada · Verificar el pack físico |
+| aceite-ajonjoli-500ml | [Base](../stores/omegasalud/public/images/uploads/aceite-ajonjoli-500ml-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-ajonjoli.webp) | Revisada y conservada |
+| aceite-coco-100ml | [Base](../stores/omegasalud/public/images/uploads/aceite-coco-100ml-producto-mxldwhi4.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida · anterior |
+| aceite-coco-200ml | [Base](../stores/omegasalud/public/images/uploads/aceite-coco-200ml-producto-mxltn6vp.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida · 13 dic |
+| aceite-coco-350ml | [Base](../stores/omegasalud/public/images/uploads/aceite-coco-350ml-producto-mxltn7xs.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida · 13 dic |
+| aceite-coco-bioselva-bolsa-250ml | [Base](../stores/omegasalud/public/images/uploads/aceite-coco-bioselva-bolsa-250ml-producto-mxldwigb.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) | Reconstruida · anterior |
+| aceite-coco-bioselva-frasco-250ml | [Base](../stores/omegasalud/public/images/uploads/aceite-coco-bioselva-frasco-250ml-producto-mxltn8tr.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-bioselva.webp) | Reconstruida · 13 dic |
+| aceite-coco | [Base](../stores/omegasalud/public/images/uploads/aceite-coco-producto-mxltn9vw.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-coco.webp) | Reconstruida · 13 dic |
+| aceite-palta | [Base](../stores/omegasalud/public/images/uploads/aceite-palta-producto-mxld4o5p.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-palta.webp) | Reconstruida · anterior |
+| aceite-sacha-inchi-250ml | [Base](../stores/omegasalud/public/images/uploads/aceite-sacha-inchi-250ml-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-oils-sacha.webp) | Revisada y conservada |
+| aceite-oregano-60 | [Base](../stores/omegasalud/public/images/uploads/aceite-oregano-60-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-oregano-60.webp) | Revisada y conservada |
+| aceite-ricino-30ml | [Base](../stores/omegasalud/public/images/uploads/aceite-ricino-30ml-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-ricino-30ml.webp) | Revisada y conservada |
+| aceite-rosa-mosqueta-30ml | [Base](../stores/omegasalud/public/images/uploads/aceite-rosa-mosqueta-30ml-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-aceite-rosa-mosqueta-30ml.webp) | Revisada y conservada |
+| agave-azul-360g | [Base](../stores/omegasalud/public/images/uploads/agave-azul-360g-producto-mxltnasx.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-agave-azul-360g.webp) | Reconstruida · 13 dic |
+| agave-azul-690g | [Base](../stores/omegasalud/public/images/uploads/agave-azul-690g-producto-mxltnbul.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-agave-azul-360g.webp) | Reconstruida · 13 dic |
+| agua-coco-330ml | [Base](../stores/omegasalud/public/images/uploads/agua-coco-330ml-producto-mxltncn7.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-agua-coco-330ml.webp) | Reconstruida · 13 dic |
+| algarrobina-280g | [Base](../stores/omegasalud/public/images/uploads/algarrobina-280g-producto-mxlaahgv.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-algarrobina-280g.webp) | Revisada y conservada · Referencia de otro tamaño |
+| azucar-coco-500g | [Base](../stores/omegasalud/public/images/uploads/azucar-coco-500g-producto-mxltndow.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-azucar-coco-500g.webp) | Reconstruida · 13 dic |
+| bioactive-vegetal-coco-100 | [Base](../stores/omegasalud/public/images/uploads/bioactive-vegetal-coco-100-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-bioactive-vegetal-coco-100.webp) | Revisada y conservada |
+| citrato-potasio-magnesio-240 | [Base](../stores/omegasalud/public/images/uploads/citrato-potasio-magnesio-240-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-citrato-potasio-magnesio-240.webp) | Revisada y conservada |
+| crema-coco | [Base](../stores/omegasalud/public/images/uploads/crema-coco-producto-mxltnes7.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-crema-coco.webp) | Reconstruida · 13 dic |
+| crema-mani-410g | [Base](../stores/omegasalud/public/images/uploads/crema-mani-410g-producto-mxltnfwb.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-crema-mani-410g.webp) | Reconstruida · 13 dic |
+| curcuma-polvo-200g | [Base](../stores/omegasalud/public/images/uploads/curcuma-polvo-200g-producto-mxldld96.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-curcuma-polvo-200g.webp) | Reconstruida · anterior |
+| filete-atun-aceite-oliva | [Base](../stores/omegasalud/public/images/uploads/filete-atun-aceite-oliva-principal.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-filete-atun-aceite-oliva.webp) | Revisada y conservada |
+| miel-abeja-nutrimix-500ml | [Base](../stores/omegasalud/public/images/uploads/miel-abeja-nutrimix-500ml-producto-mxldleyk.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-abeja-nutrimix-500ml.webp) | Reconstruida · anterior |
+| miel-abeja-olivos-500g | [Base](../stores/omegasalud/public/images/uploads/miel-abeja-olivos-500g-producto-mxltnh6m.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-abeja-olivos-500g.webp) | Reconstruida · 13 dic |
+| miel-oxapampa-1kg | [Base](../stores/omegasalud/public/images/uploads/miel-oxapampa-1kg-producto-mxlaaibz.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-miel-oxapampa-1kg.webp) | Revisada y conservada · Otra etiqueta en la web |
+| sal-maras-finas-hierbas-250g | [Base](../stores/omegasalud/public/images/uploads/sal-maras-finas-hierbas-250g-producto-mxldlggg.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-maras-finas-hierbas-250g.webp) | Reconstruida · anterior |
+| sal-maras-molinillo-100g | [Base](../stores/omegasalud/public/images/uploads/sal-maras-molinillo-100g-producto-mxldlhe2.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-maras-molinillo-100g.webp) | Reconstruida · anterior |
+| sal-marina-1kg | [Base](../stores/omegasalud/public/images/uploads/sal-marina-1kg-producto-mxldli9v.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-marina-1kg.webp) | Reconstruida · anterior |
+| sal-rosada-himalaya-1kg | [Base](../stores/omegasalud/public/images/uploads/sal-rosada-himalaya-1kg-producto-mxldljaz.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-rosada-himalaya-1kg.webp) | Reconstruida · anterior |
+| sal-rosada-maras-1kg | [Base](../stores/omegasalud/public/images/uploads/sal-rosada-maras-1kg-producto-mxldlkar.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-sal-rosada-maras-1kg.webp) | Reconstruida · anterior |
+| stevia-boliviana-liquida-100ml | [Base](../stores/omegasalud/public/images/uploads/stevia-boliviana-liquida-100ml-producto-mxlcj6w5.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-stevia-boliviana-liquida-100ml.webp) | Reconstruida · anterior |
+| stevia-coronel-steviasa-30ml | [Base](../stores/omegasalud/public/images/uploads/stevia-coronel-steviasa-30ml-producto-mxlaaj26.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-stevia-coronel-steviasa-30ml.webp) | Revisada y conservada · Otra etiqueta en la web |
+| vinagre-balsamico-500ml | [Base](../stores/omegasalud/public/images/uploads/vinagre-balsamico-500ml-producto-mxltni40.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-vinagre-balsamico-500ml.webp) | Reconstruida · 13 dic |
+| vinagre-manzana-500ml | [Base](../stores/omegasalud/public/images/uploads/vinagre-manzana-500ml-producto-mxlaajld.png) · [Fondo](../stores/omegasalud/public/images/uploads/fondo-vinagre-manzana-500ml.webp) | Revisada y conservada · Otra etiqueta en la web |
 
 ## Instrucciones de reconstrucción
 

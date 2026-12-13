@@ -2,6 +2,8 @@
 
 Actualizado: 2026-12-13. Vale para todas las tiendas; cada tienda elige sus colores e ideas.
 
+Antes de generar, buscar el producto en el [registro de bases y fondos](plan-imagenes.md). Reutilizar los archivos existentes. Anotar cambios por presentación y actualizar los enlaces en el mismo commit.
+
 ## Qué foto va en cada lugar
 
 | Lugar | Foto | Campo del YAML | Para qué |
@@ -17,7 +19,7 @@ Actualizado: 2026-12-13. Vale para todas las tiendas; cada tienda elige sus colo
 
 ## Reglas que no se rompen
 
-1. **Foto base de calidad para todos.** ChatGPT rehace el producto solo a partir de la mejor foto real (la del fabricante
+1. **Foto base de calidad para todos.** Si la base falta o tiene un defecto comprobado, ChatGPT rehace el producto solo a partir de la mejor foto real (la del fabricante
    si es el mismo diseño que vendemos; si no, la del puesto): de frente, nítido, sin accesorios, fondo transparente.
    Se compara con la referencia, con zoom: marca, nombre, tamaño, acidez, sellos y colores. Si algo cambió, se repite.
    Después, `fotos.mjs normalizar`: 1000×1000, centrado, apoyado a 40 px del borde y máx. 880 px.
