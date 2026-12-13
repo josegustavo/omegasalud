@@ -102,6 +102,73 @@ export const promotionSchema = z.object({
   order: z.number().default(0),
 });
 
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'color en formato #rrggbb');
+
+/**
+ * Landing de un grupo de productos: stores/<tienda>/content/landings/<slug>.yml → /<slug>.
+ * Los precios nunca se escriben aquí: salen del catálogo.
+ */
+export const landingSchema = z.object({
+  /** Nombre corto: enlaces y migas («Aceite de oliva»). */
+  name: z.string().min(1),
+  seo: z.object({ title: z.string().min(1), description: z.string().min(1), image: z.string().min(1) }),
+  /** Fondo del hero, texto, fondo claro y sección oscura; `thread` es el hilo que baja por la página. */
+  theme: z.object({ ground: hex, ink: hex, paper: hex, deep: hex, thread: hex, threadEdge: hex, threadLight: hex }),
+  hero: z.object({
+    title: z.string().min(1),
+    text: z.string().min(1),
+    button: z.string().min(1),
+    /** Ids de producto, de izquierda a derecha. */
+    products: z.array(z.string()).min(1).max(3),
+    /** PNG transparente que se mece sobre el hero y proyecta sombra. */
+    decoration: z.string().optional(),
+  }),
+  uses: z.object({
+    title: z.string().min(1),
+    items: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          title: z.string().min(1),
+          text: z.string().min(1),
+          image: imageSchema,
+          product: z.string(),
+          reason: z.string().min(1),
+        }),
+      )
+      .min(2)
+      .max(4),
+  }),
+  kinds: z.object({
+    title: z.string().min(1),
+    text: z.string().default(''),
+    items: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          color: hex,
+          facts: z.array(z.object({ label: z.string(), value: z.string() })).min(1),
+          products: z.array(z.string()).min(1),
+        }),
+      )
+      .min(2)
+      .max(4),
+  }),
+  lineup: z.object({
+    title: z.string().min(1),
+    text: z.string().default(''),
+    /** `ml` total del envase, para el precio por 100 ml. `height`: alto relativo de la foto (1 = la más alta). */
+    items: z
+      .array(z.object({ product: z.string(), ml: z.number().positive(), height: z.number().min(0.3).max(1).default(1) }))
+      .min(1),
+  }),
+  finale: z.object({ title: z.string().min(1), text: z.string().default(''), button: z.string().min(1), image: imageSchema }),
+  buying: z.object({ title: z.string().min(1), steps: z.array(z.object({ title: z.string(), text: z.string() })).min(2).max(4) }),
+  faq: z.array(z.object({ q: z.string().min(1), a: z.string().min(1) })).default([]),
+  note: z.string().default(''),
+  active: z.boolean().default(true),
+});
+
 export const storeSchema = z.object({
   name: z.string(),
   shortName: z.string(),
@@ -176,4 +243,5 @@ export const storeSchema = z.object({
 export type Product = z.infer<typeof productSchema> & { id: string };
 export type ProductImage = z.infer<typeof imageSchema>;
 export type Category = z.infer<typeof categorySchema> & { id: string };
+export type Landing = z.infer<typeof landingSchema> & { id: string };
 export type StoreConfig = z.infer<typeof storeSchema>;

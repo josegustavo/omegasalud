@@ -1,0 +1,47 @@
+---
+/**
+ * Tramo del hilo que baja por la landing. Cae recto en `x` (% del ancho) y en el espacio inferior
+ * de la sección (--cruce) pasa a `to`, donde empieza el tramo siguiente. `xMobile` lo cambia en pantallas chicas.
+ */
+interface Props { x: number; to: number; xMobile?: number; toMobile?: number; class?: string }
+const { x, to, xMobile = x, toMobile = to, class: className } = Astro.props;
+const curve = (a: number, b: number) =>
+  a <= b ? 'M0 0C0 62 100 38 100 100' : 'M100 0C100 62 0 38 0 100';
+const pieces = [
+  { a: x, b: to, only: 'ancho' },
+  { a: xMobile, b: toMobile, only: 'angosto' },
+];
+---
+
+<div class:list={['hilo', className]} aria-hidden="true">
+  {pieces.map(({ a, b, only }) => (
+    <div class={only}>
+      <span class="recto" style={`left:${a}%`} />
+      <svg class="cruce" style={`left:${Math.min(a, b)}%;width:${Math.max(Math.abs(a - b), 0.01)}%`} viewBox="0 0 100 100" preserveAspectRatio="none">
+        {['borde', 'cuerpo', 'brillo'].map((c) => <path class={c} d={curve(a, b)} vector-effect="non-scaling-stroke" />)}
+      </svg>
+    </div>
+  ))}
+</div>
+
+<style>
+  .hilo { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .ancho { display: none; }
+  @media (min-width: 900px) {
+    .ancho { display: block; }
+    .angosto { display: none; }
+  }
+  .recto {
+    position: absolute;
+    top: 0;
+    bottom: calc(var(--cruce) - 1px);
+    width: 6px;
+    margin-left: -3px;
+    background: linear-gradient(90deg, var(--hilo-borde) 1px, var(--hilo) 1px 2px, var(--hilo-brillo) 2px 3.5px, var(--hilo) 3.5px 5px, var(--hilo-borde) 5px);
+  }
+  .cruce { position: absolute; bottom: 0; height: var(--cruce); overflow: visible; }
+  .cruce path { fill: none; }
+  .borde { stroke: var(--hilo-borde); stroke-width: 6; }
+  .cuerpo { stroke: var(--hilo); stroke-width: 4; }
+  .brillo { stroke: var(--hilo-brillo); stroke-width: 1.5; }
+</style>

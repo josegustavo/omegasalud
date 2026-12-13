@@ -1,7 +1,8 @@
 /** Acceso al catálogo (colecciones de contenido) con validaciones cruzadas. */
 import { getCollection } from 'astro:content';
 import { fullName } from './product';
-import type { Category, Product, ProductImage } from './schemas';
+import { landingErrors } from './landing';
+import type { Category, Landing, Product, ProductImage } from './schemas';
 
 export { fullName, groupVariants, variantsOf } from './product';
 
@@ -64,3 +65,16 @@ export const getMainImage = (p: Product): ProductImage => p.productImages.main ?
 export const getHeroImage = (p: Product): ProductImage => p.productImages.mainDecorated ?? getMainImage(p);
 export const getSocialImage = (p: Product): ProductImage => p.productImages.social ?? getMainImage(p);
 export const getProductGallery = (p: Product): ProductImage[] => [getMainImage(p), ...p.productImages.gallery];
+
+/** Landings visibles. Falla el build si apuntan a productos que no existen o están ocultos donde no deben. */
+export async function getLandings(): Promise<Landing[]> {
+  const all = await getAllProducts();
+  const landings = (await getCollection('landings')).map((e) => ({ ...e.data, id: e.id })).filter((l) => l.active);
+  const errors = landings.flatMap((l) => landingErrors(l, all));
+  if (errors.length) throw new Error(`Landing inválida:\n- ${errors.join('\n- ')}`);
+  return landings;
+}
+
+/** Landing que incluye este producto, si hay. */
+export const getLandingOf = async (id: string) =>
+  (await getLandings()).find((l) => l.lineup.items.some((i) => i.product === id));

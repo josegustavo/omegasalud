@@ -59,6 +59,13 @@ en `orders.autoCancelHours` (72 h) se cancelan solos.
 - `reference` guarda de dónde salió cada precio. No se muestra en la web. `npm run precios` compara y sugiere
   (solo informa, no cambia nada).
 
+## Landings
+
+Páginas de venta para un grupo de productos (`/aceite-de-oliva`): contenido en `stores/<t>/content/landings/*.yml`,
+página común `src/pages/[landing].astro`, lógica probada en `src/lib/landing.ts`. No guardan precios: los leen del catálogo.
+El build falla si una landing apunta a un producto que no existe o recomienda uno oculto. Movimiento con `motion`
+(scroll y entradas) y CSS; con «reducir movimiento» se muestra todo quieto.
+
 ## Stock
 
 - Solo controlan stock los productos con fila en `inventory` (la primera entrada o ajuste la crea).

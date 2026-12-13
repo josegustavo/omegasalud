@@ -1,0 +1,141 @@
+# Landing /aceite-de-oliva. Los precios salen del catálogo; aquí solo textos, imágenes y orden.
+name: Aceite de oliva
+seo:
+  title: Aceite de oliva en Huaycán | Extra virgen, virgen y para cocinar
+  description: Compara nuestros aceites de oliva por uso, tamaño y precio por 100 ml. Envío gratis en Huaycán y alrededores, y pagas al recibir.
+  image: /images/uploads/landing-oliva-social.jpg
+
+theme:
+  ground: "#EDB21A"
+  ink: "#1F2A0E"
+  paper: "#F1F4E6"
+  deep: "#26350F"
+  thread: "#C9A20A"
+  threadEdge: "#7C6A06"
+  threadLight: "#FFF2A6"
+
+hero:
+  title: Un hilo de aceite cambia el plato
+  text: Extra virgen para la ensalada, de oliva para la sartén y botellitas para el táper. Elige el tuyo, te lo llevamos a casa y pagas al recibir.
+  button: Encontrar mi aceite
+  products:
+    - aceite-oliva-extra-virgen-250ml
+    - aceite-oliva-extra-virgen-tres-olivos-1l
+    - aceite-oliva-500ml
+  decoration: /images/uploads/landing-oliva-rama.png
+
+uses:
+  title: ¿Dónde lo vas a echar?
+  items:
+    - name: Ensalada
+      title: Échalo al final, en crudo
+      text: Solterito, pan con palta, queso fresco con aceituna. Sin fuego de por medio, el sabor de la aceituna llega entero al plato.
+      image:
+        src: /images/uploads/landing-oliva-crudo.jpg
+        alt: Un hilo de aceite de oliva cae sobre un plato de solterito
+      product: aceite-oliva-extra-virgen-250ml
+      reason: Extra virgen, primera prensada en frío.
+    - name: Sartén
+      title: Empieza el aderezo con buen aceite
+      text: Ajo, cebolla y ají amarillo a fuego medio. Esta botella está pensada para cocinar y freír todos los días.
+      image:
+        src: /images/uploads/landing-oliva-sarten.jpg
+        alt: Sofrito de ajo, cebolla y ají amarillo en una sartén de hierro
+      product: aceite-oliva-1l
+      reason: Un litro, para cocinar y freír.
+    - name: Táper
+      title: Llévalo en tu táper
+      text: Seis botellitas de 60 ml. Una va en la mochila, otra en el trabajo. Le echas a tu ensalada a la hora del almuerzo y no llega aguada.
+      image:
+        src: /images/uploads/landing-oliva-taper.jpg
+        alt: Táper con ensalada de quinua, choclo, queso fresco y palta
+      product: aceite-oliva-extra-virgen-pack-6
+      reason: Extra virgen, con tapa dosificadora.
+
+kinds:
+  title: Extra virgen, virgen o de oliva
+  text: La etiqueta te dice cómo se hizo. La acidez no se siente en la boca; es una medida de laboratorio que indica qué tan bien se cuidó la aceituna.
+  items:
+    - name: Extra virgen
+      color: "#8FA31E"
+      facts:
+        - label: Cómo se hace
+          value: Solo prensando la aceituna, en frío. No se refina.
+        - label: Acidez
+          value: Hasta 0.8 %
+        - label: Úsalo
+          value: En crudo, donde se note su sabor
+      products:
+        - aceite-oliva-extra-virgen-250ml
+        - aceite-oliva-extra-virgen-750ml
+        - aceite-oliva-extra-virgen-tres-olivos-1l
+        - aceite-oliva-extra-virgen-bioselva-1l
+        - aceite-oliva-extra-virgen-pack-6
+    - name: Virgen
+      color: "#C4B21C"
+      facts:
+        - label: Cómo se hace
+          value: También prensado en frío, con un margen de acidez mayor.
+        - label: Acidez
+          value: Hasta 2 %
+        - label: Úsalo
+          value: En ensaladas y platos fríos de todos los días
+      products:
+        - aceite-oliva-virgen-500ml
+    - name: De oliva
+      color: "#EBCB4B"
+      facts:
+        - label: Cómo se hace
+          value: Por norma, mezcla de aceite de oliva refinado y virgen. Sabe más suave.
+        - label: Acidez
+          value: Menor a 0.8 %, según la etiqueta
+        - label: Úsalo
+          value: Para cocinar, freír y hornear
+      products:
+        - aceite-oliva-500ml
+        - aceite-oliva-1l
+        - aceite-oliva-pack-6
+
+lineup:
+  title: Todos, lado a lado
+  text: Mira el precio por 100 ml para comparar tamaños distintos.
+  items:
+    - { product: aceite-oliva-extra-virgen-250ml, ml: 250, height: 0.74 }
+    - { product: aceite-oliva-extra-virgen-750ml, ml: 750, height: 0.94 }
+    - { product: aceite-oliva-extra-virgen-tres-olivos-1l, ml: 1000 }
+    - { product: aceite-oliva-extra-virgen-bioselva-1l, ml: 1000 }
+    - { product: aceite-oliva-extra-virgen-pack-6, ml: 360, height: 0.52 }
+    - { product: aceite-oliva-virgen-500ml, ml: 500, height: 0.88 }
+    - { product: aceite-oliva-500ml, ml: 500, height: 0.88 }
+    - { product: aceite-oliva-1l, ml: 1000 }
+    - { product: aceite-oliva-pack-6, ml: 360, height: 0.52 }
+
+finale:
+  title: Pan francés, aceituna y un chorrito
+  text: Para el lonche de siempre.
+  button: Elegir mi botella
+  image:
+    src: /images/uploads/landing-oliva-pan-frances.jpg
+    alt: Un hilo de aceite de oliva cae en un plato junto a pan francés, aceitunas de botija y queso fresco
+
+buying:
+  title: Así te llega
+  steps:
+    - title: Agrega tu aceite
+      text: Arma tu pedido y deja tu celular. No pedimos tarjeta.
+    - title: Coordinamos contigo
+      text: Te escribimos por WhatsApp para acordar la entrega.
+    - title: Pagas al recibir
+      text: El envío es gratis en Huaycán y alrededores.
+
+faq:
+  - q: ¿Puedo cocinar con extra virgen?
+    a: Sí. Solo que con el calor pierde parte de su aroma. Por eso conviene guardarlo para el final y usar el aceite de oliva para la sartén.
+  - q: ¿Cómo lo guardo en casa?
+    a: Bien cerrado, en un lugar fresco y lejos del sol y de la cocina caliente.
+  - q: ¿Qué diferencia hay entre vidrio y plástico?
+    a: El aceite de adentro depende del tipo, no del envase. El vidrio pesa más y se puede romper; el plástico es más cómodo para cocinar a diario. Los dos, lejos de la luz.
+  - q: ¿Llegan a mi zona?
+    a: El envío es gratis en Huaycán y alrededores. Si vives más lejos, escríbenos por WhatsApp y te confirmamos.
+
+note: Las fotos de platos son ilustrativas. Las botellas son fotos de los productos que vendemos.

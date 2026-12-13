@@ -22,7 +22,14 @@ no se publica. El mismo litro en vidrio o en plástico es otro producto con otro
 7. **Ficha:** `container` con el envase real, `presentation` completa («Botella de plástico 1 L»), `variantName` corto
    pero único; si dos variantes tienen el mismo tamaño, incluye el envase («1 L vidrio»). El build falla si se repite.
    `reference` con la URL de **esa** presentación. `reference.confirm: true` si el precio es viejo o indirecto.
-8. **Imagen:** `fotos.mjs preparar <imagen> <id>`. Mira el resultado: sin sellos de «agotado» ni trozos de otros productos.
+8. **Imagen, en este orden:**
+   - **Foto del fabricante**, si muestra **el mismo envase y etiqueta** que el del puesto (la web a veces tiene el diseño viejo):
+     `fotos.mjs preparar <imagen> <id>`.
+   - **Si no hay, o es de otro diseño:** que ChatGPT rehaga la foto del puesto como foto de estudio, con la foto real adjunta
+     (`codex exec ... -i <foto>`, herramienta image_gen, fondo transparente, «reproduce la etiqueta tal cual, no inventes texto»).
+     Revisa con zoom marca, tamaño, acidez y sellos contra la foto real; si cambió algo, se repite.
+   - Termina siempre con `fotos.mjs normalizar <id> --desde <png>`: todas quedan del mismo tamaño y apoyadas a la misma altura.
+   Mira el resultado: sin sellos de «agotado» ni trozos de otros productos.
 9. **Verificar:** `npm run precios -- --consultar` compara tamaño, envase y precio con la web de origen. Todo aviso se resuelve.
 10. **Informar** lo que no se identificó, con la foto y el lugar, para pedir una foto de frente y otra de la etiqueta de atrás.
 

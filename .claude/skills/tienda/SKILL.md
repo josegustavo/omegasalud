@@ -48,6 +48,24 @@ y no tiene stock: vender un pack descuenta el stock de cada componente.
 
 Borrar un producto con ventas: mejor `active: false` (los pedidos antiguos conservan nombre y precio igual).
 
+## Landings (páginas especiales de venta)
+
+Para un grupo de productos que merece su propia página (p. ej. `/aceite-de-oliva`): un YAML en
+`stores/<t>/content/landings/<slug>.yml` (esquema `landingSchema` en `src/lib/schemas.ts`; ejemplo completo:
+`stores/omegasalud/content/landings/aceite-de-oliva.yml`). La página es `src/pages/[landing].astro` y es la misma para todas.
+
+- **Precios: nunca en la landing.** Salen del catálogo; el precio por 100 ml y «el que más rinde» se calculan solos (`ml` de cada envase).
+- Un producto con `active: false` en `lineup` o `kinds` se omite solo y aparece al activarlo. En `hero` y `uses` debe estar a la venta: si no, falla el build.
+- La ficha de cada producto de `lineup` enlaza a su landing.
+- **Diseño:** antes de crear o rediseñar una, usa las skills `frontend-design` (dirección visual), `animate` y `choreograph` (movimiento).
+  Cada landing tiene su paleta (`theme`); el «hilo» que baja con el scroll es parte de la página común.
+- **Imágenes:** las botellas son siempre la foto real del producto (`productImages.main`). Fotos de ambiente (platos, ramas)
+  se generan con Codex (ChatGPT) y se marcan como ilustrativas en `note`:
+  `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex exec --skip-git-repo-check -s workspace-write -C <carpeta temporal> "<instrucciones>"`
+  pidiéndole que use su herramienta de imágenes (image_gen), sin texto, logos ni envases inventados. Guárdalas como
+  `landing-<tema>-<nombre>.jpg` (o `.png` si llevan transparencia) en `public/images/uploads/`.
+- Nada de afirmaciones de salud ni datos sin fuente: lo técnico sale de la etiqueta o de una norma (p. ej. Codex Alimentarius).
+
 ## Stock y pedidos (en vivo, NO van a git)
 
 Usa siempre `npm run admin -- …` (habla con la API de la tienda; nunca SQL directo).

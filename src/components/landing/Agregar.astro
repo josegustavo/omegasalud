@@ -1,0 +1,37 @@
+---
+/** Botón de compra de las landings. `add-to-cart` + `data-id`: lo entiende store/availability.ts (agotado). */
+import { fullName, getMainImage } from '../../lib/catalog';
+import type { Product } from '../../lib/schemas';
+interface Props { product: Product; label?: string; class?: string }
+const { product, label = 'Agregar', class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['agregar add-to-cart', className]}
+  data-id={product.id}
+  data-name={fullName(product)}
+  data-price={product.price}
+  data-image={getMainImage(product).src}
+  aria-label={`Agregar ${fullName(product)} al pedido`}
+>{label}</button>
+
+<style>
+  .agregar {
+    min-height: 3rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--papel);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease;
+  }
+  .agregar:active { transform: scale(0.97); }
+  .agregar:focus-visible { outline: 3px solid var(--hilo); outline-offset: 3px; }
+  .agregar:global(.listo) { background: #3f6b1c; }
+  .agregar:disabled { opacity: 0.55; cursor: not-allowed; }
+  @media (hover: hover) and (pointer: fine) {
+    .agregar:hover:enabled { background: color-mix(in srgb, var(--tinta) 82%, white); }
+  }
+</style>

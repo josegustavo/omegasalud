@@ -1,0 +1,528 @@
+---
+export const prerender = true;
+
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import OptimizedImage from '../components/OptimizedImage.astro';
+import Agregar from '../components/landing/Agregar.astro';
+import Hilo from '../components/landing/Hilo.astro';
+import { fullName, getLandings, getMainImage, getProducts, productUrl } from '../lib/catalog';
+import { buildLineup } from '../lib/landing';
+import { formatMoney, toCents } from '../lib/money';
+import { store } from '../lib/store';
+
+export async function getStaticPaths() {
+  return (await getLandings()).map((landing) => ({ params: { landing: landing.id }, props: { landing } }));
+}
+
+const { landing } = Astro.props;
+const { theme, hero, uses, kinds, finale, buying, faq } = landing;
+const products = await getProducts();
+const find = (id: string) => products.find((p) => p.id === id);
+const money = (cents: number) => formatMoney(cents, store.commerce.currencySymbol);
+const price = (n: number) => money(toCents(n));
+
+const lineup = buildLineup(landing, products);
+const height = (id: string) => lineup.find((i) => i.product.id === id)?.height ?? 1;
+const heroProducts = hero.products.map((id) => find(id)!);
+const from = Math.min(...lineup.map((i) => i.product.price));
+const useItems = uses.items.map((u) => ({ ...u, product: find(u.product)! }));
+const kindItems = kinds.items
+  .map((k) => ({ ...k, products: k.products.flatMap((id) => find(id) ?? []).sort((a, b) => a.price - b.price) }))
+  .filter((k) => k.products.length);
+
+const vars = `--fondo:${theme.ground};--tinta:${theme.ink};--papel:${theme.paper};--hondo:${theme.deep};--hilo:${theme.thread};--hilo-borde:${theme.threadEdge};--hilo-brillo:${theme.threadLight}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: landing.name,
+    itemListElement: lineup.map(({ product }, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(productUrl(product), Astro.site).href,
+      name: fullName(product),
+    })),
+  },
+  ...(faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }]
+    : []),
+];
+const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap';
+---
+
+<Layout title={landing.seo.title} description={landing.seo.description} image={landing.seo.image}>
+  <Fragment slot="head">
+    <link rel="preload" as="style" href={fontUrl} onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={fontUrl} /></noscript>
+  </Fragment>
+  {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+  <Navbar isTransparent={false} />
+
+  <main class="landing" style={vars}>
+    <section class="hero">
+      <Hilo x={50} to={96} xMobile={95} toMobile={96} class="chorro" />
+      {hero.decoration && (
+        <div class="rama" aria-hidden="true">
+          <OptimizedImage src={hero.decoration} alt="" width={900} height={540} loading="eager" class="rama-sombra" />
+          <OptimizedImage src={hero.decoration} alt="" width={900} height={540} loading="eager" class="rama-foto" />
+        </div>
+      )}
+      <div class="cuerpo hero-grid">
+        <div class="hero-texto">
+          <h1>{hero.title}</h1>
+          <p>{hero.text}</p>
+          <div class="hero-accion">
+            <a class="boton" href="#usos">{hero.button}</a>
+            <span>Desde {price(from)}</span>
+          </div>
+        </div>
+        <div class="botellas">
+          {heroProducts.map((p) => (
+            <div class="botella" style={`--alto:${height(p.id)}`}>
+              <OptimizedImage src={getMainImage(p).src} alt={getMainImage(p).alt} width={800} height={800} loading="eager" fetchpriority="high" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="usos" id="usos">
+      <Hilo x={96} to={4} />
+      <div class="cuerpo usos-grid">
+        <div class="fotos">
+          {useItems.map((u, i) => (
+            <div class:list={['foto', { on: i === 0 }]} data-uso={i} aria-hidden={i === 0 ? undefined : 'true'}>
+              <OptimizedImage src={u.image.src} alt={u.image.alt} width={900} height={1350} loading="lazy" />
+            </div>
+          ))}
+        </div>
+        <div class="usos-texto">
+          <h2 id="usos-titulo">{uses.title}</h2>
+          <div class="pestanas" role="tablist" aria-labelledby="usos-titulo">
+            {useItems.map((u, i) => (
+              <button type="button" role="tab" id={`uso-${i}`} aria-controls={`uso-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-uso={i}>
+                {u.name}
+              </button>
+            ))}
+          </div>
+          <div class="paneles">
+            {useItems.map((u, i) => (
+              <div class:list={['panel', { on: i === 0 }]} role="tabpanel" id={`uso-panel-${i}`} aria-labelledby={`uso-${i}`} data-uso={i} inert={i !== 0}>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+                <div class="recomendado">
+                  <a href={productUrl(u.product)} class="recomendado-foto" tabindex="-1" aria-hidden="true">
+                    <OptimizedImage src={getMainImage(u.product).src} alt="" width={320} height={320} loading="lazy" />
+                  </a>
+                  <div>
+                    <a href={productUrl(u.product)} class="nombre">{fullName(u.product)}</a>
+                    <p>{u.reason}</p>
+                    <div class="compra">
+                      <strong>{price(u.product.price)}</strong>
+                      <Agregar product={u.product} />
+                    </div>
+                    <span data-stock-label={u.product.id} class="badge hidden"></span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tipos">
+      <Hilo x={4} to={96} />
+      <div class="cuerpo">
+        <div class="encabezado">
+          <h2>{kinds.title}</h2>
+          {kinds.text && <p>{kinds.text}</p>}
+        </div>
+        <div class="tipos-grid">
+          {kindItems.map((k) => (
+            <article>
+              <svg class="gota" viewBox="0 0 60 80" style={`color:${k.color}`} aria-hidden="true">
+                <path fill="currentColor" d="M30 2C33 18 56 34 56 53a26 26 0 0 1-52 0C4 34 27 18 30 2Z" />
+                <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" d="M14 54a16 16 0 0 0 11 15" />
+              </svg>
+              <h3>{k.name}</h3>
+              <dl>
+                {k.facts.map((f) => (
+                  <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+                ))}
+              </dl>
+              <p class="desde">
+                Desde <a href="#todos">{price(k.products[0].price)}</a>
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="todos" id="todos">
+      <Hilo x={96} to={50} />
+      <div class="cuerpo">
+        <div class="encabezado">
+          <h2>{landing.lineup.title}</h2>
+          {landing.lineup.text && <p>{landing.lineup.text}</p>}
+        </div>
+        <ul class="repisa">
+          {lineup.map(({ product, height, per100, best }) => (
+            <li>
+              <a href={productUrl(product)} class="escena" tabindex="-1" aria-hidden="true">
+                <OptimizedImage src={getMainImage(product).src} alt="" width={640} height={640} loading="lazy" style={`--alto:${height}`} />
+              </a>
+              <a href={productUrl(product)} class="nombre">{product.name}</a>
+              <p class="marca">{product.brand}, {product.variantName || product.presentation}{product.container && !product.variantName?.includes(product.container) ? `, ${product.container}` : ''}</p>
+              <p class:list={['rinde', { mejor: best }]}>
+                {money(per100)} por 100 ml{best && <span>El que más rinde</span>}
+              </p>
+              <span data-stock-label={product.id} class="badge hidden"></span>
+              <div class="compra">
+                <strong>{price(product.price)}</strong>
+                <Agregar product={product} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="final">
+      <OptimizedImage src={finale.image.src} alt={finale.image.alt} width={1536} height={1024} loading="lazy" class="final-foto" />
+      <div class="final-texto">
+        <h2>{finale.title}</h2>
+        <div>
+          {finale.text && <p>{finale.text}</p>}
+          <a class="boton" href="#todos">{finale.button}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <div class="cuerpo cierre-grid">
+        <div>
+          <h2>{buying.title}</h2>
+          <ol>
+            {buying.steps.map((s) => (
+              <li><h3>{s.title}</h3><p>{s.text}</p></li>
+            ))}
+          </ol>
+        </div>
+        {faq.length > 0 && (
+          <div>
+            <h2>Lo que más preguntan</h2>
+            {faq.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        )}
+      </div>
+      {landing.note && <p class="cuerpo nota">{landing.note}</p>}
+    </section>
+
+    <div class="barra" data-barra inert>
+      {useItems.map((u, i) => (
+        <div data-uso={i} hidden={i !== 0}>
+          <span><b>{price(u.product.price)}</b>{u.product.name}, {u.product.variantName}</span>
+          <Agregar product={u.product} />
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  import { animate, inView, scroll } from 'motion';
+  import { addCartItem } from '../store/cart';
+  import { playAddToCartSound } from '../utils/sound';
+
+  const root = document.querySelector<HTMLElement>('.landing')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const out = [0.23, 1, 0.32, 1] as const;
+
+  // Compra
+  for (const btn of root.querySelectorAll<HTMLButtonElement>('.add-to-cart')) {
+    const label = btn.textContent!;
+    let timer: ReturnType<typeof setTimeout>;
+    btn.addEventListener('click', () => {
+      const { id, name, price, image } = btn.dataset;
+      playAddToCartSound();
+      addCartItem({ id: id!, name: name!, price: Number(price), image: image! });
+      btn.textContent = 'Agregado';
+      btn.classList.add('listo');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.textContent = label;
+        btn.classList.remove('listo');
+      }, 1400);
+    });
+  }
+
+  // ¿Dónde lo vas a usar? La foto nueva baja sobre la anterior, como el aceite.
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const photos = [...root.querySelectorAll<HTMLElement>('.foto')];
+  const panels = [...root.querySelectorAll<HTMLElement>('.panel')];
+  const bars = [...root.querySelectorAll<HTMLElement>('.barra [data-uso]')];
+  let current = 0;
+  let layer = 1;
+  function select(i: number) {
+    if (i === current) return;
+    current = i;
+    tabs.forEach((t, n) => {
+      t.setAttribute('aria-selected', String(n === i));
+      t.tabIndex = n === i ? 0 : -1;
+    });
+    panels.forEach((p, n) => {
+      p.classList.toggle('on', n === i);
+      p.inert = n !== i;
+    });
+    bars.forEach((b, n) => (b.hidden = n !== i));
+    photos.forEach((p, n) => p.toggleAttribute('aria-hidden', n !== i));
+    const photo = photos[i];
+    photo.classList.add('on');
+    photo.style.zIndex = String(++layer);
+    if (!calm) animate(photo, { clipPath: ['inset(0% 0% 100% 0%)', 'inset(0% 0% 0% 0%)'] }, { duration: 0.55, ease: out });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = (i + step + tabs.length) % tabs.length;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  // Barra de compra en el celular: entre el hero y la lista completa.
+  const bar = root.querySelector<HTMLElement>('[data-barra]')!;
+  const hiding = new Set<Element>();
+  const watcher = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? hiding.add(e.target) : hiding.delete(e.target);
+    const show = hiding.size === 0;
+    bar.classList.toggle('visible', show);
+    bar.inert = !show;
+  });
+  root.querySelectorAll('.hero, .usos, .todos, .final').forEach((s) => watcher.observe(s));
+
+  if (!calm) {
+    // El hilo sigue al lector: la punta va al 70 % de la pantalla en todas las secciones.
+    for (const thread of root.querySelectorAll<HTMLElement>('.hilo:not(.chorro)')) {
+      scroll((p: number) => { thread.style.clipPath = `inset(0 -20px ${(1 - p) * 100}% -20px)`; }, {
+        target: thread.parentElement!,
+        offset: ['start 0.7', 'end 0.7'],
+      });
+    }
+    // Las gotas caen una vez, cuando se leen los tipos.
+    const drops = [...root.querySelectorAll<SVGElement>('.gota')];
+    drops.forEach((d) => (d.style.opacity = '0'));
+    inView('.tipos-grid', () => {
+      [0, 0.11, 0.19].forEach((delay, i) => {
+        if (!drops[i]) return;
+        animate(drops[i], { opacity: [0, 1] }, { duration: 0.15, delay });
+        animate(drops[i], { y: [-90, 0], scaleY: [1.18, 1], scaleX: [0.88, 1] }, { type: 'spring', duration: 0.75, bounce: 0.3, delay });
+      });
+    }, { amount: 0.25 });
+  }
+</script>
+
+<style>
+  .landing {
+    --cruce: clamp(7rem, 14vw, 12rem);
+    --salida: cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    background: var(--papel);
+    color: var(--tinta);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  section { position: relative; }
+  .cuerpo { position: relative; z-index: 2; width: min(100% - 4rem, 72rem); margin-inline: auto; }
+  h1, h2, .pestanas button { font-family: 'Caprasimo', 'Cooper Black', Georgia, serif; font-weight: 400; text-wrap: balance; }
+  h1 { font-size: clamp(2.9rem, 6.6vw, 6rem); line-height: 0.98; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.04; letter-spacing: -0.015em; }
+  h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+  .encabezado { max-width: 38rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .encabezado p { margin-top: 1rem; }
+  .boton {
+    display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.75rem 1.75rem; border-radius: 999px;
+    background: var(--tinta); color: var(--papel); font-weight: 600; transition: transform 140ms var(--salida);
+  }
+  .boton:active { transform: scale(0.97); }
+  :is(a, summary, [role='tab']):focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; border-radius: 0.5rem; }
+  .nombre { font-weight: 600; line-height: 1.25; }
+  .compra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .compra strong { font-size: 1.4rem; font-weight: 600; white-space: nowrap; }
+
+  /* Hero */
+  .hero { background: var(--fondo); padding-block: clamp(2rem, 5vw, 4rem) var(--cruce); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-items: center; }
+  .hero-texto { max-width: 34rem; padding-right: 1rem; }
+  .hero-texto p { margin-block: 1.25rem 1.75rem; font-size: 1.15rem; }
+  .hero-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; font-weight: 500; }
+  .botellas { --base: min(74vw, 24rem); display: flex; justify-content: center; align-items: flex-end; height: var(--base); }
+  /* Las fotos son cuadradas con la botella al centro: se enciman los bordes transparentes. */
+  .botella { flex: none; position: relative; width: calc(var(--base) * var(--alto)); margin-inline: calc(var(--base) * var(--alto) * -0.345); }
+  /* Sombra hacia la derecha: la luz viene de arriba a la izquierda, como en las fotos de platos. */
+  .botella::after {
+    content: ''; position: absolute; z-index: -1; left: 46%; bottom: 3.6%; width: 62%; height: 5%;
+    background: radial-gradient(closest-side, rgb(70 45 0 / 0.42), transparent); transform-origin: 0 50%; transform: skewX(-55deg);
+  }
+  .botella :global(img) { width: 100%; height: auto; display: block; }
+  .rama { position: absolute; z-index: 1; top: 0; right: -6%; width: min(78vw, 44rem); pointer-events: none; }
+  .rama :global(img) { position: absolute; top: 0; right: 0; width: 100%; height: auto; transform-origin: 100% 30%; }
+  .rama :global(.rama-sombra) { filter: brightness(0) blur(7px); opacity: 0.16; translate: -9% 26%; }
+  .rama :global(.rama-foto) { display: none; }
+
+  @media (min-width: 900px) {
+    .hero { min-height: calc(100svh - 4rem); display: grid; align-items: center; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; }
+    .botellas { --base: min(40vw, 70svh, 38rem); }
+    .rama { top: -4%; right: -10%; width: 40vw; }
+    .rama :global(.rama-foto) { display: block; }
+  }
+
+  /* Usos */
+  .usos { padding-block: clamp(3.5rem, 8vw, 7rem) var(--cruce); }
+  .usos-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .fotos { display: grid; aspect-ratio: 4 / 3; border-radius: 1.5rem; overflow: hidden; isolation: isolate; }
+  .foto { grid-area: 1 / 1; visibility: hidden; min-height: 0; }
+  .foto.on { visibility: visible; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+  .usos-texto { order: -1; display: contents; }
+  .usos-texto h2, .pestanas { order: -1; }
+  .pestanas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  @media (max-width: 899px) { .pestanas button { flex: 1 1 auto; padding-inline: 0.8rem; font-size: 1.05rem; } }
+  .pestanas button {
+    padding: 0.5rem 1.1rem 0.6rem; border-radius: 999px; font-size: 1.15rem; line-height: 1.2; cursor: pointer;
+    border: 2px solid var(--tinta); transition: background-color 180ms ease, transform 140ms var(--salida);
+  }
+  .pestanas button[aria-selected='true'] { background: var(--fondo); }
+  .pestanas button:active { transform: scale(0.97); }
+  .paneles { display: grid; }
+  .panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 120ms ease, visibility 0s 120ms; }
+  .panel.on { opacity: 1; visibility: visible; transition: opacity 300ms ease 80ms, visibility 0s; }
+  .panel > p { margin-top: 0.5rem; max-width: 34rem; }
+  .recomendado { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid color-mix(in srgb, var(--tinta) 16%, transparent); }
+  .recomendado-foto { display: block; width: 8.5rem; height: 8.5rem; }
+  .recomendado-foto :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .recomendado p { margin-block: 0.25rem 0.75rem; }
+  .recomendado .compra { flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem 1.25rem; }
+  @media (min-width: 900px) {
+    .usos-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5rem; align-items: center; }
+    .fotos { aspect-ratio: 4 / 5; }
+    .usos-texto { display: grid; gap: 2rem; order: 0; }
+    .pestanas button { font-size: 1.35rem; }
+    .recomendado { gap: 1.5rem; }
+    .recomendado-foto { width: 13rem; height: 13rem; }
+  }
+
+  /* Tipos */
+  .tipos { background: var(--hondo); color: var(--papel); padding-block: clamp(4rem, 9vw, 8rem) var(--cruce); }
+  .tipos-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .gota { width: 4.5rem; height: 6rem; margin-bottom: 1.25rem; transform-origin: 50% 100%; }
+  .tipos h3 { font-size: 1.75rem; }
+  .tipos dl { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .tipos dt { font-size: 0.95rem; opacity: 0.75; }
+  .tipos dd { font-size: 1.125rem; }
+  .desde { margin-top: 1.5rem; }
+  .desde a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--fondo); text-decoration-thickness: 2px; }
+  .tipos a:focus-visible { outline-color: var(--fondo); }
+  @media (min-width: 900px) {
+    /* Filas compartidas: cada dato queda a la misma altura en las tres columnas. */
+    .tipos-grid { grid-template-columns: repeat(3, 1fr); gap: 0 3.5rem; grid-template-rows: repeat(4, auto); }
+    .tipos article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .tipos dl { align-content: start; }
+  }
+
+  /* Todos */
+  .todos { padding-block: clamp(4rem, 9vw, 8rem) var(--cruce); scroll-margin-top: 3rem; }
+  .usos { scroll-margin-top: 3rem; }
+  .repisa { --escena: 17rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 15rem); gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -2rem; padding-inline: 2rem; scroll-padding-inline: 2rem; padding-bottom: 1rem; }
+  .repisa li { scroll-snap-align: start; display: flex; flex-direction: column; background: var(--papel); }
+  .escena { display: flex; justify-content: center; align-items: flex-end; height: var(--escena); margin-bottom: 1rem; border-bottom: 6px solid var(--fondo); overflow-x: clip; }
+  .escena :global(img) { flex: none; height: calc(var(--escena) * var(--alto)); width: auto; max-width: none; margin-bottom: calc(var(--escena) * var(--alto) * -0.038); transition: transform 220ms var(--salida); }
+  .marca { font-size: 0.98rem; margin-top: 0.2rem; }
+  .rinde { margin-block: 0.6rem 0.9rem; font-size: 0.98rem; }
+  .rinde span { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--fondo); font-weight: 600; font-size: 0.9rem; }
+  .repisa .compra { margin-top: auto; }
+  @media (hover: hover) and (pointer: fine) {
+    .repisa li:hover .escena :global(img) { transform: translateY(-8px); }
+  }
+  @media (min-width: 900px) {
+    .repisa { --escena: 21rem; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 2rem; overflow: visible; margin: 0; padding: 0; }
+  }
+
+  /* Final */
+  .final { background: var(--fondo); }
+  .final :global(.final-foto) { width: 100%; height: 115vw; max-height: 80svh; object-fit: cover; object-position: 50% 100%; display: block; }
+  .final-texto { padding: 2.5rem 2rem 3.5rem; display: grid; gap: 1rem; }
+  .final-texto .boton { margin-top: 1.25rem; }
+  @media (min-width: 900px) {
+    .final :global(.final-foto) { height: max(100svh, 44rem); max-height: none; }
+    /* El hilo de la foto cae justo al centro: título a un lado, acción al otro. */
+    .final-texto { position: absolute; inset: 14% 0 auto; width: min(100% - 4rem, 72rem); margin-inline: auto; padding: 0; grid-template-columns: 1fr 1fr; gap: 8rem; }
+    .final-texto h2 { font-size: clamp(2.8rem, 5vw, 4.5rem); }
+    .final-texto p { font-size: 1.25rem; }
+  }
+
+  /* Cierre */
+  .cierre { padding-block: clamp(4rem, 9vw, 7rem) 4rem; }
+  .cierre-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4rem; }
+  .cierre h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); margin-bottom: 1.75rem; }
+  .cierre ol { display: grid; gap: 1.5rem; counter-reset: paso; }
+  .cierre li { counter-increment: paso; display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 1rem; }
+  .cierre li::before { content: counter(paso); grid-row: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--fondo); font-weight: 600; font-size: 1.2rem; }
+  details { border-bottom: 2px solid color-mix(in srgb, var(--tinta) 16%, transparent); }
+  summary { padding-block: 1.1rem; font-weight: 600; font-size: 1.125rem; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.6rem; line-height: 1; transition: rotate 200ms var(--salida); }
+  details[open] summary::after { rotate: 45deg; }
+  details p { padding-bottom: 1.25rem; max-width: 36rem; }
+  .nota { margin-top: 4rem; font-size: 0.95rem; opacity: 0.8; }
+  @media (min-width: 900px) { .cierre-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6rem; } }
+
+  /* Barra de compra (celular) */
+  .barra {
+    position: fixed; z-index: 30; inset: auto 0 0; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--fondo); translate: 0 110%; visibility: hidden; transition: translate 260ms var(--salida), visibility 0s 260ms;
+  }
+  .barra.visible { translate: 0 0; visibility: visible; transition: translate 260ms var(--salida), visibility 0s; }
+  .barra > div:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .barra span { font-size: 0.92rem; line-height: 1.25; }
+  .barra b { display: block; font-size: 1.25rem; font-weight: 600; }
+  @media (min-width: 900px) { .barra { display: none; } }
+
+  /* Entrada: cae el hilo, suben las botellas. El texto se lee desde el primer momento. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.landing)) { scroll-behavior: smooth; }
+    .hero :global(.chorro) { animation: caer 1s cubic-bezier(0.5, 0, 0.8, 0.6) both; }
+    .hero-texto { animation: subir 0.7s var(--salida) both; }
+    .botella { animation: subir 0.8s var(--salida) both 0.16s; }
+    .botella:nth-child(2) { animation-delay: 0.04s; }
+    .botella:nth-child(3) { animation-delay: 0.24s; }
+    .rama :global(img) { animation: mecer 7s ease-in-out infinite alternate; }
+    .rama :global(.rama-sombra) { animation-duration: 8.5s; }
+  }
+  @keyframes caer { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(0 -20px 0 -20px); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(28px); } }
+  @keyframes mecer { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
+</style>

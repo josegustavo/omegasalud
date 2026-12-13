@@ -5,10 +5,11 @@
  *   node .claude/skills/tienda/scripts/fotos.mjs detalle <salida.jpg> <foto> <x> <y> <ancho> <alto>
  *   node .claude/skills/tienda/scripts/fotos.mjs comparar <salida.jpg> <carpeta>       hoja con todas las imágenes y su nombre
  *   node .claude/skills/tienda/scripts/fotos.mjs preparar <imagen> <id-producto>       quita el fondo y crea -principal.png y -social.jpg
+ *   node .claude/skills/tienda/scripts/fotos.mjs normalizar [id...] [--desde <png>]   mismo encuadre para todas (o las indicadas)
  * «preparar» usa el motor de visión de macOS (necesita swift).
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,18 +55,58 @@ async function comparar([out, dir]) {
   console.log(out, i);
 }
 
+const store = `stores/${process.env.STORE || 'omegasalud'}`;
+const transparente = { r: 0, g: 0, b: 0, alpha: 0 };
+
+/**
+ * Encuadre único de las fotos principales: 1000×1000 transparente, producto centrado, apoyado a 40 px del borde
+ * inferior y como máximo 880 px de alto o de ancho. Así todas las tarjetas quedan a la misma altura.
+ */
+async function encuadrar(png) {
+  const recorte = await sharp(png).ensureAlpha().trim({ threshold: 8 }).toBuffer();
+  const p = await sharp(recorte).resize(880, 880, { fit: 'inside', kernel: 'lanczos3' }).png().toBuffer();
+  const { width, height } = await sharp(p).metadata();
+  return sharp({ create: { width: 1000, height: 1000, channels: 4, background: transparente } })
+    .composite([{ input: p, left: Math.round((1000 - width) / 2), top: 960 - height }]).png().toBuffer();
+}
+
+async function guardar(base, principal, social) {
+  await sharp(base).png({ palette: true, quality: 90, effort: 9 }).toFile(principal);
+  const fondo = sharp(base).flatten({ background: '#fffaf0' });
+  await (social.endsWith('.png') ? fondo.png() : fondo.jpeg({ quality: 82, mozjpeg: true })).toFile(social);
+  console.log(principal);
+}
+
 async function preparar([src, id]) {
   const tmp = mkdtempSync(join(tmpdir(), 'recorte-'));
   execFileSync('swift', [join(aqui, 'recortar.swift'), src, join(tmp, 'x.png')], { stdio: 'inherit' });
-  const t = { r: 0, g: 0, b: 0, alpha: 0 };
-  const base = await sharp(join(tmp, 'x.png')).resize(920, 920, { fit: 'contain', background: t })
-    .extend({ top: 40, bottom: 40, left: 40, right: 40, background: t }).png().toBuffer();
-  const up = `stores/${process.env.STORE || 'omegasalud'}/public/images/uploads/${id}`;
-  await sharp(base).png({ palette: true, quality: 88, effort: 9 }).toFile(`${up}-principal.png`);
-  await sharp(base).flatten({ background: '#fffaf0' }).jpeg({ quality: 82, mozjpeg: true }).toFile(`${up}-social.jpg`);
-  console.log(`${up}-principal.png`);
+  const up = `${store}/public/images/uploads/${id}`;
+  await guardar(await encuadrar(join(tmp, 'x.png')), `${up}-principal.png`, `${up}-social.jpg`);
 }
 
-const cmds = { zonas, detalle, comparar, preparar };
+/** Rutas de la foto principal y social que usa cada producto (según su YAML). */
+function fotosDe(id) {
+  const y = readFileSync(`${store}/content/products/${id}.yml`, 'utf8');
+  const main = y.match(/^  main:\n    src: (\S+)/m)?.[1];
+  const social = y.match(/^  social:\n    src: (\S+)/m)?.[1];
+  if (!main?.endsWith('.png')) return null;
+  const up = (s) => `${store}/public${s}`;
+  return { main: up(main), social: up(social ?? main.replace(/(-principal)?\.png$/, '-social.jpg')) };
+}
+
+async function normalizar(a) {
+  const i = a.indexOf('--desde');
+  const desde = i >= 0 ? a.splice(i, 2)[1] : null;
+  // Sin ids: todos los productos con fuente (`reference`); los de ejemplo del prototipo comparten fotos con los banners.
+  const ids = a.length ? a : readdirSync(`${store}/content/products`).filter((f) => f.endsWith('.yml'))
+    .filter((f) => /^reference:/m.test(readFileSync(`${store}/content/products/${f}`, 'utf8'))).map((f) => f.slice(0, -4));
+  for (const id of ids) {
+    const f = fotosDe(id);
+    if (!f) { console.log('sin PNG principal:', id); continue; }
+    await guardar(await encuadrar(desde ?? readFileSync(f.main)), f.main, f.social);
+  }
+}
+
+const cmds = { zonas, detalle, comparar, preparar, normalizar };
 if (!cmds[cmd]) { console.log('Comandos: ' + Object.keys(cmds).join(', ')); process.exit(1); }
 await cmds[cmd](a);
