@@ -8,21 +8,29 @@ type Props = Product & { variants?: Product[] };
 
 const { variants = [], ...product } = Astro.props;
 const hasVariants = variants.length > 1;
-const { id, name, price, originalPrice, brand, presentation, tags = [] } = product;
-const main = getMainImage(product);
-const image = main.src; // el carrito muestra el producto solo
-const card = getCardImage(product);
-const background = product.productImages.cardBackground;
-const isScene = card !== main;
-const imageAlt = card.alt;
-const imageTitle = card.title || name;
+const { id, name, brand } = product;
 const currency = store.commerce.currencySymbol;
 
-const discount = originalPrice
-    ? Math.round(((originalPrice - price) / originalPrice) * 100)
-    : 0;
-
-const productUrl = urlOf(product);
+/**
+ * Cada presentación trae su foto, presentación, precio, disponibilidad y botón ya
+ * dibujados; solo se ve la elegida. Al pasar el mouse o tocar otra, la tarjeta cambia
+ * sin salir de la página (script al final).
+ */
+const options = (hasVariants ? variants : [product]).map((v) => {
+    const main = getMainImage(v);
+    const card = getCardImage(v);
+    return {
+        v,
+        main,
+        card,
+        background: v.productImages.cardBackground,
+        isScene: card !== main,
+        url: urlOf(v),
+        tags: v.tags ?? [],
+        label: fullName(v),
+        discount: v.originalPrice ? Math.round(((v.originalPrice - v.price) / v.originalPrice) * 100) : 0,
+    };
+});
 
 // Helper for tag styles
 const getTagStyle = (tag: string) => {
@@ -43,89 +51,70 @@ const getTagStyle = (tag: string) => {
 
 <div
     class="card bg-base-100 border border-base-content/25 hover:border-primary/50 transition-all duration-300 group h-full flex flex-col rounded-2xl overflow-hidden relative"
+    data-variant-card
 >
-    <!-- Discount Badge - Top Right -->
-    {
-        discount > 0 && (
-            <div class="absolute top-4 right-0 z-10">
-                <div class="bg-linear-to-r from-red-500 to-rose-600 text-white font-bold text-sm py-1 px-3 rounded-l-xl shadow-md flex items-center gap-1">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-                        />
-                    </svg>
-                    -{discount}%
-                </div>
-            </div>
-        )
-    }
+    {options.map(({ v, main, card, background, isScene, url, tags, discount }) => (
+        <div data-variant={v.id} hidden={v.id !== id}>
+            <a href={url} class:list={["block relative", isScene ? "aspect-square overflow-hidden" : "pt-8 px-6 pb-2"]}>
+                {isScene && background ? (
+                    <>
+                        <OptimizedImage src={background} alt="" width={600} height={600}
+                            class="absolute inset-0 w-full h-full object-cover" />
+                        <OptimizedImage src={main.src} alt={main.alt} title={card.title || v.name} width={450} height={450}
+                            class="absolute left-[12.5%] bottom-[5.5%] w-3/4 h-3/4 origin-[50%_96%] drop-shadow-md motion-safe:transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-focus-within:scale-110" />
+                    </>
+                ) : isScene ? (
+                    <OptimizedImage
+                        src={card.src}
+                        alt={card.alt}
+                        title={card.title || v.name}
+                        width={600}
+                        height={600}
+                        loading="lazy"
+                        class="w-full h-full object-cover"
+                    />
+                ) : (
+                    <OptimizedImage
+                        src={main.src}
+                        alt={card.alt}
+                        title={card.title || v.name}
+                        width={400}
+                        height={400}
+                        loading="lazy"
+                        class="h-52 w-full object-contain motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-500"
+                    />
+                )}
 
-    <a href={productUrl} class:list={["block relative", isScene ? "aspect-square overflow-hidden" : "pt-8 px-6 pb-2"]}>
-        {isScene && background ? (
-            <>
-                <OptimizedImage src={background} alt="" width={600} height={600}
-                    class="absolute inset-0 w-full h-full object-cover" />
-                <OptimizedImage src={image} alt={main.alt} title={imageTitle} width={450} height={450}
-                    class="absolute left-[12.5%] bottom-[5.5%] w-3/4 h-3/4 origin-[50%_96%] drop-shadow-md motion-safe:transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-focus-within:scale-110" />
-            </>
-        ) : isScene ? (
-            <OptimizedImage
-                src={card.src}
-                alt={imageAlt}
-                title={imageTitle}
-                width={600}
-                height={600}
-                loading="lazy"
-                class="w-full h-full object-cover"
-            />
-        ) : (
-            <OptimizedImage
-                src={image}
-                alt={imageAlt}
-                title={imageTitle}
-                width={400}
-                height={400}
-                loading="lazy"
-                class="h-52 w-full object-contain motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-500"
-            />
-        )}
-        
-        <!-- Distintivos apilados en el margen inferior izquierdo. -->
-        {tags.length > 0 && (
-            <div class="absolute bottom-2 left-0 flex max-w-[42%] flex-col gap-1.5 items-start pointer-events-none">
-                {tags.map((tag) => (
-                    <div
-                        class={`bg-linear-to-r ${getTagStyle(tag)} text-white font-bold text-xs py-1 px-3 rounded-r-xl shadow-md flex items-center gap-1`}
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            class="h-3 w-3"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M5 13l4 4L19 7"
-                            />
-                        </svg>
-                        {tag.toUpperCase()}
+                <!-- Descuento, arriba a la derecha. -->
+                {discount > 0 && (
+                    <div class="absolute top-4 right-0 z-10">
+                        <div class="bg-linear-to-r from-red-500 to-rose-600 text-white font-bold text-sm py-1 px-3 rounded-l-xl shadow-md flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                            </svg>
+                            -{discount}%
+                        </div>
                     </div>
-                ))}
-            </div>
-        )}
-    </a>
+                )}
+
+                <!-- Distintivos apilados en el margen inferior izquierdo. -->
+                {tags.length > 0 && (
+                    <div class="absolute bottom-2 left-0 flex max-w-[42%] flex-col gap-1.5 items-start pointer-events-none">
+                        {tags.map((tag) => (
+                            <div
+                                class={`bg-linear-to-r ${getTagStyle(tag)} text-white font-bold text-xs py-1 px-3 rounded-r-xl shadow-md flex items-center gap-1`}
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                                {tag.toUpperCase()}
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </a>
+        </div>
+    ))}
 
     <div class="card-body p-5 flex-1 flex flex-col">
         <div
@@ -134,7 +123,7 @@ const getTagStyle = (tag: string) => {
             {brand}
         </div>
 
-        <a href={productUrl} class="hover:text-primary transition-colors">
+        <a href={urlOf(product)} class="hover:text-primary transition-colors" data-variant-title>
             <h2
                 class="card-title text-lg font-extrabold leading-tight mb-1 line-clamp-2"
             >
@@ -142,67 +131,73 @@ const getTagStyle = (tag: string) => {
             </h2>
         </a>
 
-        <!-- Presentation restored -->
-        <div
-            class="text-sm text-base-content/70 font-medium mb-4 bg-base-100 inline-block px-2 py-1 rounded-md self-start"
-        >
-            {presentation}
-        </div>
+        {options.map(({ v }) => (
+            <div data-variant={v.id} hidden={v.id !== id}>
+                <div
+                    class="text-sm text-base-content/70 font-medium mb-4 bg-base-100 inline-block px-2 py-1 rounded-md self-start"
+                >
+                    {v.presentation}
+                </div>
+            </div>
+        ))}
         {hasVariants && (
-            <div class="flex flex-wrap gap-1.5 mb-3" aria-label="Presentaciones">
-                {variants.map((v) => (
+            <div class="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Presentaciones">
+                {options.map(({ v, url }) => (
                     <a
-                        href={urlOf(v)}
-                        class:list={[
-                            "text-xs font-bold px-2 py-1 rounded-md border transition-colors hover:border-primary hover:text-primary",
-                            v.id === id ? "border-primary text-primary" : "border-base-300 text-base-content/70",
-                        ]}
+                        href={url}
+                        data-variant-chip={v.id}
+                        aria-current={v.id === id ? "true" : "false"}
+                        class="text-xs font-bold px-2 py-1 rounded-md border transition-colors border-base-300 text-base-content/70 hover:border-primary hover:text-primary aria-[current=true]:border-primary aria-[current=true]:text-primary aria-[current=true]:bg-primary/10"
                     >
                         {v.variantName || v.presentation}
                     </a>
                 ))}
             </div>
         )}
-        <span data-stock-label={id} class="badge badge-sm hidden self-start mb-2"></span>
 
         <div class="mt-auto w-full pt-2 border-t border-base-100">
-            <div class="flex items-center gap-3 mb-4 mt-3">
-                <span class="text-3xl font-black text-base-content">
-                    {currency} {price.toFixed(2)}
-                </span>
-                {
-                    originalPrice && (
-                        <span class="text-sm text-base-content/40 line-through decoration-2 font-semibold">
-                            {currency} {originalPrice.toFixed(2)}
+            {options.map(({ v, main, label }) => (
+                <div data-variant={v.id} hidden={v.id !== id}>
+                    <span data-stock-label={v.id} class="badge badge-sm hidden self-start mt-2"></span>
+                    <div class="flex items-center gap-3 mb-4 mt-3">
+                        <span class="text-3xl font-black text-base-content">
+                            {currency} {v.price.toFixed(2)}
                         </span>
-                    )
-                }
-            </div>
+                        {
+                            v.originalPrice && (
+                                <span class="text-sm text-base-content/40 line-through decoration-2 font-semibold">
+                                    {currency} {v.originalPrice.toFixed(2)}
+                                </span>
+                            )
+                        }
+                    </div>
 
-            <button
-                class="btn btn-primary btn-block rounded-xl font-bold text-lg hover:scale-[1.02] active:scale-95 transition-all add-to-cart shadow-lg shadow-primary/20"
-                data-id={id}
-                data-name={fullName(product)}
-                data-price={price}
-                data-image={image}
-                aria-label={`Agregar ${fullName(product)} al carrito`}
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6 mr-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-                </svg>
-                Agregar
-            </button>
+                    <button
+                        class="btn btn-primary btn-block rounded-xl font-bold text-lg hover:scale-[1.02] active:scale-95 transition-all add-to-cart shadow-lg shadow-primary/20"
+                        data-id={v.id}
+                        data-name={label}
+                        data-price={v.price}
+                        data-image={main.src}
+                        aria-label={`Agregar ${label} al carrito`}
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-6 w-6 mr-1"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        Agregar
+                    </button>
+                </div>
+            ))}
         </div>
     </div>
 </div>
@@ -243,5 +238,31 @@ const getTagStyle = (tag: string) => {
                 btn.classList.remove("btn-success", "text-white");
             }, 1500);
         });
+    });
+
+    // Presentaciones: al pasar el mouse o tocar una, la tarjeta muestra su foto, precio y botón.
+    // Ctrl/Cmd + clic sigue abriendo su página en otra pestaña.
+    document.querySelectorAll<HTMLElement>("[data-variant-card]").forEach((card) => {
+        const chips = [...card.querySelectorAll<HTMLAnchorElement>("[data-variant-chip]")];
+        if (chips.length < 2) return;
+        const title = card.querySelector<HTMLAnchorElement>("[data-variant-title]");
+        const select = (chip: HTMLAnchorElement) => {
+            if (chip.getAttribute("aria-current") === "true") return;
+            const id = chip.dataset.variantChip;
+            for (const el of card.querySelectorAll<HTMLElement>("[data-variant]")) el.hidden = el.dataset.variant !== id;
+            for (const c of chips) c.setAttribute("aria-current", String(c === chip));
+            if (title) title.href = chip.href;
+        };
+        for (const chip of chips) {
+            chip.addEventListener("pointerenter", (e) => {
+                if (e.pointerType === "mouse") select(chip);
+            });
+            chip.addEventListener("focus", () => select(chip));
+            chip.addEventListener("click", (e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                select(chip);
+            });
+        }
     });
 </script>

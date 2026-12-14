@@ -28,6 +28,12 @@ benefits:
     title: Atención por WhatsApp
     text: Te ayudamos a elegir y coordinamos tu pedido
     link: whatsapp
+# Primera sección del catálogo de la portada. Basta un id por producto: se muestran sus presentaciones.
+featured:
+  - filete-atun-aceite-oliva
+  - aceite-oliva-500ml
+  - miel-oxapampa-1kg
+  - aceite-coco-200ml
 description: Productos naturales con envíos a Lima y provincias. Aceites,
   miel, endulzantes y más.
 url: https://omegasalud.net

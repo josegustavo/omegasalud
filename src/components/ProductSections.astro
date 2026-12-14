@@ -1,0 +1,179 @@
+---
+/**
+ * Catálogo de la portada agrupado por categoría, con accesos rápidos arriba.
+ * Cada producto va en su primera categoría (una sola vez); `featured` de store.yml
+ * arma una sección «Destacados» al inicio. En el celular cada sección es una fila
+ * que se desliza de lado; desde sm, una cuadrícula.
+ */
+import ProductCard from './ProductCard.astro';
+import { getCategories, getProducts, groupVariants } from '../lib/catalog';
+import { store } from '../lib/store';
+
+const groups = groupVariants(await getProducts());
+const categories = await getCategories();
+
+type Section = { id: string; name: string; groups: typeof groups; link?: string };
+const sections: Section[] = [];
+
+const featuredGroups = store.featured
+    .map((id) => {
+        const group = groups.find((g) => g.variants.some((v) => v.id === id));
+        if (!group) throw new Error(`Producto destacado no disponible: ${id} (featured en store.yml)`);
+        return group;
+    })
+    .filter((g, i, all) => all.indexOf(g) === i);
+if (featuredGroups.length > 0) sections.push({ id: 'destacados', name: 'Destacados', groups: featuredGroups });
+
+for (const c of categories) {
+    const inCategory = groups.filter((g) => g.product.categories[0] === c.id);
+    if (inCategory.length > 0) sections.push({ id: c.id, name: c.name, groups: inCategory, link: `/categoria/${c.id}` });
+}
+---
+
+<section class="catalog" id="products" aria-labelledby="catalog-title">
+    <div class="container mx-auto px-4 pt-8">
+        <h2 id="catalog-title" class="text-2xl sm:text-3xl font-bold text-primary">Nuestros productos</h2>
+    </div>
+
+    <nav class="chips-bar" aria-label="Categorías de productos">
+        <ul class="chips container mx-auto px-4">
+            {sections.map((s) => (
+                <li><a href={`#cat-${s.id}`} class="chip" data-target={`cat-${s.id}`}>{s.name}</a></li>
+            ))}
+        </ul>
+    </nav>
+
+    <div class="container mx-auto px-4 pb-8">
+        {sections.map((s) => (
+            <section class="cat" id={`cat-${s.id}`} aria-labelledby={`cat-${s.id}-title`}>
+                <header class="cat-head">
+                    <h3 id={`cat-${s.id}-title`}>{s.name} <span class="count">{s.groups.length}</span></h3>
+                    {s.link && <a href={s.link} class="see-all">Ver todo <span aria-hidden="true">→</span></a>}
+                </header>
+                <div class="row animate-grid">
+                    {s.groups.map(({ product, variants }) => (
+                        <div class="cell animate-item opacity-0">
+                            <ProductCard {...product} variants={variants} />
+                        </div>
+                    ))}
+                </div>
+            </section>
+        ))}
+    </div>
+</section>
+
+<script>
+    // Marca el acceso de la sección que se está viendo y lo mantiene visible en la fila.
+    const chips = new Map(
+        [...document.querySelectorAll<HTMLAnchorElement>('.chips-bar .chip')].map((a) => [a.dataset.target!, a]),
+    );
+    const bar = document.querySelector<HTMLElement>('.chips-bar');
+    const sections = [...document.querySelectorAll<HTMLElement>('.catalog .cat')];
+    let current: HTMLAnchorElement | undefined;
+    let queued = false;
+    // La sección actual es la última cuyo título ya pasó bajo la barra de accesos.
+    const update = () => {
+        queued = false;
+        const line = (bar?.getBoundingClientRect().bottom ?? 0) + 24;
+        let section = sections[0];
+        for (const s of sections) if (s.getBoundingClientRect().top <= line) section = s;
+        const chip = section && chips.get(section.id);
+        if (!chip || chip === current) return;
+        current?.removeAttribute('aria-current');
+        chip.setAttribute('aria-current', 'true');
+        current = chip;
+        bar?.querySelector('.chips')?.scrollTo({ left: chip.offsetLeft - 16, behavior: 'smooth' });
+    };
+    addEventListener('scroll', () => {
+        if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+</script>
+
+<style>
+    .chips-bar {
+        position: sticky;
+        top: 4rem;
+        z-index: 30;
+        margin-top: 0.75rem;
+        background: color-mix(in oklab, var(--color-base-100) 88%, transparent);
+        backdrop-filter: blur(10px) saturate(1.4);
+        border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 8%, transparent);
+    }
+    .chips {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-block: 0.6rem;
+        scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+        display: inline-block;
+        white-space: nowrap;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 15%, transparent);
+        background: var(--color-base-100);
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .chip:hover { border-color: var(--color-primary); }
+    .chip[aria-current] {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-primary-content);
+    }
+
+    .cat { padding-top: 1.75rem; scroll-margin-top: 7.5rem; }
+    .cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+    .cat-head h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+    .count {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+        margin-left: 0.25rem;
+    }
+    .see-all {
+        flex: none;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: color-mix(in oklab, var(--color-primary), var(--color-base-content) 35%);
+    }
+    .see-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Celular: fila que se desliza. Desde sm: cuadrícula. */
+    .row {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1rem;
+        margin-inline: -1rem;
+        padding: 0 1rem 0.25rem;
+        scrollbar-width: none;
+    }
+    .row::-webkit-scrollbar { display: none; }
+    .cell { flex: 0 0 44%; scroll-snap-align: start; }
+
+    @media (min-width: 640px) {
+        .row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            overflow: visible;
+            margin-inline: 0;
+            padding: 0;
+        }
+        .cat { padding-top: 2.5rem; }
+        .cat-head h3 { font-size: 1.4rem; }
+    }
+    @media (min-width: 1024px) {
+        .chips { flex-wrap: wrap; overflow: visible; }
+        .cat { scroll-margin-top: 10rem; }
+    }
+    @media (min-width: 1280px) {
+        .row { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    }
+</style>

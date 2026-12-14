@@ -11,6 +11,8 @@ benefits:
     title: Atención por WhatsApp
     text: Escríbenos para coordinar tu pedido
     link: whatsapp
+# Ids de productos para «Destacados», al inicio del catálogo de la portada (opcional).
+featured: []
 description: Describe tu tienda en una o dos frases.
 url: https://mitienda.example
 logo: /images/uploads/logo.svg

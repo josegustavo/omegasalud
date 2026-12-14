@@ -221,6 +221,8 @@ export const storeSchema = z.object({
     text: z.string().default(''),
     link: z.string().optional(),
   })).max(4).default([]),
+  /** Ids de productos para la sección «Destacados», al inicio del catálogo de la portada. */
+  featured: z.array(z.string().min(1)).max(8).default([]),
   description: z.string().default(''),
   url: z.url(),
   logo: z.string(),
