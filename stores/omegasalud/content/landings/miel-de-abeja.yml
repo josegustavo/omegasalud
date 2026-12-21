@@ -1,0 +1,94 @@
+name: Miel de abeja
+category: miel
+seo:
+  title: Miel de abeja | Miel de Oxapampa, Nutrimix y Olivos del Sur
+  description: Elige entre miel multifloral de Oxapampa, miel en botella dosificadora y miel en frasco de vidrio. Compara precios y pide con envío o recojo en Ate.
+  image: /images/uploads/miel-amanecer.jpg
+theme:
+  ground: "#FFC454"
+  ink: "#49210E"
+  paper: "#FFF7E6"
+  deep: "#542411"
+  thread: "#EC870B"
+  threadEdge: "#A24506"
+  threadLight: "#FFF1AA"
+hero:
+  cover:
+    src: /images/uploads/miel-amanecer.jpg
+    alt: Miel dorada que cae en un frasco frente a las montañas de la selva central al amanecer
+  title: Miel de abeja para tu mesa
+  text: Desde la papaya del desayuno hasta el pan francés del lonche. Encuentra tu miel favorita.
+  button: Ver las mieles
+  products: [miel-oxapampa-1kg]
+uses:
+  title: Del desayuno al lonche
+  items:
+    - name: Desayuno
+      title: Papaya, yogur y un hilo de miel
+      text: Corta la papaya en cubitos, añade yogur natural y termina con miel y un puñado de granola para darle un toque crocante.
+      image:
+        src: /images/uploads/miel-papaya.jpg
+        alt: Miel sobre yogur con papaya y granola
+      product: miel-abeja-nutrimix-500ml
+      reason: Frasco de vidrio para servir con cuchara.
+    - name: Lonche
+      title: Té con limón y pan calentito
+      text: Exprime unas gotas de limón en tu té y agrega miel al gusto. Prueba también un chorrito sobre el pan con mantequilla.
+      image:
+        src: /images/uploads/miel-uso.jpg
+        alt: Té con limón, miel y pan francés
+      product: miel-abeja-olivos-500g
+      reason: La tapa dosificadora te ayuda a controlar el chorrito.
+kinds:
+  title: ¿Qué miel elegir?
+  items:
+    - name: Olivos del Sur
+      color: "#FFCF58"
+      facts:
+        - { label: Envase, value: Botella dosificadora de 500 g }
+        - { label: Elígela para, value: Sirve un hilo fino sobre el pan con mantequilla. }
+      products: [miel-abeja-olivos-500g]
+    - name: Nutrimix
+      color: "#FCA21D"
+      facts:
+        - { label: Envase, value: Frasco de vidrio de 500 ml }
+        - { label: Elígela para, value: Mide a cucharadas la miel para tus postres. }
+      products: [miel-abeja-nutrimix-500ml]
+    - name: Vivandina
+      color: "#D96B13"
+      facts:
+        - { label: Envase, value: Frasco de vidrio de 1 kg }
+        - { label: Elígela para, value: Un frasco grande para el desayuno en familia. }
+      products: [miel-oxapampa-1kg]
+lineup:
+  title: Elige tu miel
+  text: Para comparar por cantidad, fíjate en la unidad. Olivos del Sur y Vivandina indican peso y Nutrimix indica volumen.
+  items:
+    - { product: miel-abeja-olivos-500g, g: 500, height: 0.86 }
+    - { product: miel-abeja-nutrimix-500ml, ml: 500, height: 0.77 }
+    - { product: miel-oxapampa-1kg, g: 1000 }
+finale:
+  title: Las flores de Oxapampa
+  text: En Oxapampa, las abejas recogen néctar de distintas flores. Por eso la miel de Vivandina se llama multifloral. Su color y aroma pueden cambiar con cada cosecha.
+  button: Ver miel de Oxapampa
+  image:
+    src: /images/uploads/miel-origen.jpg
+    alt: Colmenas en una ladera verde de Oxapampa
+buying:
+  title: Envíos y recojo
+  steps:
+    - title: Recojo gratis
+      text: Recoge tu pedido en el mercado La Arenera, Ate.
+    - title: Envío a domicilio
+      text: Envío gratis desde S/100 en zonas seleccionadas. Para compras menores u otros destinos, cotizamos por WhatsApp.
+    - title: Forma de pago
+      text: En la zona de reparto local puedes pagar al recibir. Para otros destinos, el pago se realiza antes del despacho.
+
+faq:
+  - q: ¿Qué hago si la miel se cristaliza?
+    a: Es normal que se formen cristales. Si prefieres la miel líquida, coloca el envase cerrado en agua tibia.
+  - q: ¿Cómo guardo la miel?
+    a: Cierra bien el envase y guárdalo en un lugar seco, lejos del sol. Usa una cuchara limpia y seca para servirla.
+  - q: ¿500 ml de miel equivalen a 500 g?
+    a: No. Los mililitros miden volumen y los gramos miden peso. La miel es más densa que el agua, así que 500 ml pesan unos 700 g. Para comparar dos envases por peso, busca los gramos en ambas etiquetas.
+note: Las imágenes son ilustrativas. No dar miel a menores de un año.

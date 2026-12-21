@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildLineup, centsPer100ml, landingErrors } from '../src/lib/landing';
+import { buildLineup, centsPer100, landingErrors } from '../src/lib/landing';
 import type { Landing, Product } from '../src/lib/schemas';
 
 const base = {
@@ -24,8 +24,21 @@ const landing = (lineup: string[], extra: Partial<Landing> = {}): Landing =>
 
 describe('landings', () => {
   it('precio por 100 ml en céntimos', () => {
-    expect(centsPer100ml(24.5, 250)).toBe(980);
-    expect(centsPer100ml(34.5, 360)).toBe(958);
+    expect(centsPer100(24.5, 250)).toBe(980);
+    expect(centsPer100(34.5, 360)).toBe(958);
+  });
+
+  it('compara solo envases con la misma unidad', () => {
+    const page = landing([]);
+    page.lineup.items = [
+      { product: 'chico', g: 500, height: 1 },
+      { product: 'litro', g: 1000, height: 1 },
+      { product: 'oculto', ml: 2000, height: 1 },
+    ];
+    const items = buildLineup(page, products);
+    expect(items.map(i => [i.unit, i.per100, i.best])).toEqual([
+      ['g', 490, true], ['g', 549, false], ['ml', 258, false],
+    ]);
   });
 
   it('marca el que más rinde y deja fuera lo que no está a la venta', () => {

@@ -1,0 +1,203 @@
+---
+import type { Landing } from '../../lib/schemas';
+import type { LineupItem } from '../../lib/landing';
+import { getMainImage, productUrl } from '../../lib/catalog';
+import { formatMoney, toCents } from '../../lib/money';
+import { store } from '../../lib/store';
+import OptimizedImage from '../OptimizedImage.astro';
+import Agregar from './Agregar.astro';
+
+interface Props { landing: Landing; lineup: LineupItem[] }
+const { landing, lineup } = Astro.props;
+const { hero, kinds, uses, finale, buying, faq, theme } = landing;
+const money = (cents: number) => formatMoney(cents, store.commerce.currencySymbol);
+const featured = lineup.find(i => i.product.id === hero.products[0])?.product;
+const [title, subtitle] = hero.title.split(' para ');
+---
+
+<main style={`--papel:${theme.paper};--tinta:${theme.ink};--oro:${theme.ground};--hilo:${theme.threadEdge}`}>
+  <header>
+    {hero.cover && <OptimizedImage {...hero.cover} width={1672} height={941} class="cover" loading="eager" fetchpriority="high" />}
+    <div class="wrap">
+      <div class="eyebrow">
+        <svg width="46" height="34" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <g transform="rotate(-17 32 24)">
+            <path d="M30 25C2 26 5 2 17 5Q27 6 30 25ZM32 24C27 2 44 1 45 11Q46 17 32 24Z"/>
+            <path d="M10 32Q20 18 40 26Q43 35 37 39Q20 45 10 32Z"/>
+            <path stroke-width="4" d="M22 26Q17 32 22 39M31 25Q26 33 31 40"/>
+            <circle cx="46" cy="30" r="7" fill="currentColor"/>
+            <path d="M49 25Q49 17 55 15M51 26Q56 21 61 23"/>
+          </g>
+        </svg>
+        Selección de mieles
+      </div>
+      <h1>{title} {subtitle && <em>para {subtitle}</em>}</h1>
+      <p>{hero.text}</p>
+      <nav>
+        <a class="cta" href="#todos">{hero.button} <span aria-hidden="true">↓</span></a>
+        <a href="#oxapampa">Conoce Oxapampa</a>
+      </nav>
+    </div>
+  </header>
+  <div class="tejido" aria-hidden="true"></div>
+
+  <section id="todos" class="wrap section">
+    <h2>{landing.lineup.title}</h2>
+    <div class="shop">
+      {lineup.map(({ product, unit, per100, best }) => {
+        const kind = kinds.items.find(k => k.products.includes(product.id));
+        return (
+          <article>
+            <a class="picture" href={productUrl(product)} aria-label={product.name + ' ' + product.brand}>
+              <OptimizedImage src={getMainImage(product).src} alt="" width={560} height={560} />
+            </a>
+            <div class="info">
+              <p class="eyebrow">{product.brand}</p>
+              <h3><a href={productUrl(product)}>{product.name}</a></h3>
+              <p>{kind?.facts[0]?.value ?? product.presentation}</p>
+              <p class="reason">{kind?.facts[1]?.value}</p>
+              <div class="price">
+                <strong>{money(toCents(product.price))}</strong>
+                <span>{money(per100)} por 100 {unit}</span>
+              </div>
+              {best && <small>Menor precio por 100 {unit}</small>}
+              <span data-stock-label={product.id} class="badge hidden"></span>
+              <Agregar product={product} label="Agregar al pedido" />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="note">{landing.lineup.text}</p>
+  </section>
+
+  <section id="oxapampa">
+    <OptimizedImage {...finale.image} width={960} height={960} class="valle" />
+    <div>
+      <p class="eyebrow">Pasco · Selva central del Perú</p>
+      <h2>{finale.title}</h2>
+      <p>{finale.text}</p>
+      {featured && <a class="cta" href={productUrl(featured)}>{finale.button} ↗</a>}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>{uses.title}</h2>
+    <div class="ideas">
+      {uses.items.map(u => {
+        const item = lineup.find(i => i.product.id === u.product);
+        return (
+          <article>
+            <OptimizedImage {...u.image} width={760} height={760} />
+            <div>
+              <p class="eyebrow">{u.name}</p>
+              <h3>{u.title}</h3>
+              <p>{u.text}</p>
+              {item && <a href={productUrl(item.product)}>Ver miel {item.product.brand} ↗</a>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="answers">
+    <div class="wrap">
+      <h2>Sobre la miel y tu pedido</h2>
+      <div>
+        {faq.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        <details>
+          <summary>{buying.title} y pago</summary>
+          {buying.steps.map(s => <p><strong>{s.title}.</strong> {s.text}</p>)}
+        </details>
+        <p class="note">{landing.note}</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+  main { background: var(--papel); color: var(--tinta); font-size: 1.06rem; line-height: 1.55; }
+  section { scroll-margin-top: 5rem; }
+  .wrap { width: min(86%, 74rem); margin-inline: auto; }
+  header { position: relative; isolation: isolate; background: #16170d; color: #fff9e9; display: grid; align-items: center; min-height: clamp(34rem, 47vw, 49rem); }
+  header :global(.cover) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 47%; }
+  header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#15140888, #18140444 40%,transparent 66%); }
+  header .wrap { padding-block: 4rem; }
+  .eyebrow { display: flex; align-items: center; gap: .7rem; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #91420e; }
+  header .eyebrow, #oxapampa .eyebrow { color: var(--oro); }
+  h1,h2,h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.03; text-wrap: balance; }
+  h1 { font-size: clamp(3.6rem, 7.3vw, 7.2rem); margin: 1.25rem 0; }
+  em { display: block; color: var(--oro); }
+  header p { max-width: min(26rem, 42vw); font-size: clamp(1.05rem,1.45vw,1.3rem); }
+  nav { display: flex; gap: 1.6rem; align-items: center; margin-top: 2rem; flex-wrap: wrap; }
+  .cta { display: inline-flex; align-items: center; gap: 1rem; background: var(--oro); color: #321b09; font-weight: 600; padding: .9rem 1.5rem; border-radius: .45rem; }
+  .cta span { font-size: 1.45rem; line-height: 1; }
+  .cta:hover { background: #ffda87; }
+  nav a + a,.ideas a { text-decoration: underline; text-underline-offset: .35rem; }
+  .tejido { height: 16px; background: #803511 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath fill='%23e29130' d='M0 0h12v4h5v4h-5v4H0zM48 0H36v4h-5v4h5v4h12zM16 16l8-8 8 8z'/%3E%3Cpath fill='%23ffe3a3' d='M0 2l6 6-6 6zm48 0-6 6 6 6zM20 0h8l-4 4z'/%3E%3C/svg%3E") repeat-x center; }
+  .section { padding-block: clamp(3rem,5vw,5rem); }
+  h2 { font-size: clamp(2.6rem,4.6vw,4.6rem); }
+  .section h2 { text-align: center; margin-bottom: 2.5rem; }
+  h3 { font-size: clamp(1.75rem,2.35vw,2.25rem); margin-block: .5rem; }
+  .shop,.ideas,.answers .wrap { display: grid; gap: 2rem; }
+  .shop { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .shop article,.info { display: flex; flex-direction: column; }
+  .info { flex: 1; align-items: center; text-align: center; }
+  .picture { background: radial-gradient(ellipse at bottom,#ffcf76,#fbe9c8); border-radius: 50% 50% 0 0 / 65% 65% 0 0; margin-bottom: 1.5rem; }
+  .picture :global(img) { width: 100%; height: clamp(14rem,23vw,20rem); object-fit: contain; padding: 1rem; filter: drop-shadow(5px 6px 5px #58250d33); }
+  .reason { margin: .65rem auto 1.25rem; max-width: 17rem; }
+  .price { margin-top: auto; display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem; }
+  strong { font-weight: 600; }
+  .price strong { font-size: 1.5rem; }
+  .price span,small,.note { font-size: .93rem; }
+  small { color: #366131; }
+
+  .info :global(button) { width: 100%; border-radius: .45rem; margin-top: .85rem; }
+  .note { margin-top: 2rem; opacity: .85; }
+  #todos .note { text-align: center; }
+  #oxapampa { background: #233d2d; color: var(--papel); display: grid; grid-template-columns: 1fr 1fr; }
+  #oxapampa :global(img) { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  #oxapampa div { align-self: center; padding: 4rem 7vw; max-width: 45rem; }
+  #oxapampa h2 { margin: 1rem 0 1.5rem; }
+  #oxapampa .cta { margin-top: 2rem; }
+  .ideas { grid-template-columns: 1fr 1fr; }
+  .ideas :global(img) { width: 100%; aspect-ratio: 1.35; object-fit: cover; }
+  .ideas .eyebrow,.ideas a { margin-top: 1.25rem; display: block; }
+  .answers { background: #f6e8cd; padding-block: 4rem; }
+  .answers .wrap { grid-template-columns: 2fr 3fr; }
+  details { border-top: 1px solid #49210e55; }
+  summary { cursor: pointer; padding-block: 1rem; font-weight: 600; }
+  details p { padding-bottom: 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(#oxapampa)) { scroll-behavior: smooth; }
+    .picture :global(img) { transition: transform .35s; }
+    .picture:hover :global(img) { transform: translateY(-.4rem) rotate(-2deg); }
+  }
+  @media(max-width: 800px) {
+    .wrap { width: 89%; }
+    header { min-height: 0; align-items: end; padding-top: min(67vw,22rem); }
+    header :global(.cover) { height: min(112vw,34rem); object-position: 87% 50%; }
+    header::before { background: linear-gradient(transparent 48%,#16170d 99%) top / 100% min(112vw,34rem) no-repeat; }
+    header .wrap { padding: 1.5rem 0 2.25rem; }
+    h1 { font-size: clamp(2.85rem,13vw,4.6rem); margin: .6rem 0 1rem; }
+    header p { max-width: 28rem; }
+    nav { gap: 1rem; margin-top: 1.45rem; font-size: .94rem; }
+    .cta { padding: .8rem 1rem; gap: .6rem; }
+    .eyebrow { font-size: .7rem; }
+    .shop,.answers .wrap,#oxapampa { grid-template-columns: 1fr; }
+    .shop article { display: grid; grid-template-columns: 32% 1fr; align-items: center; gap: 1rem; }
+    .shop article + article { border-top: 1px solid #49210e33; padding-top: 2rem; }
+    .picture { margin: 0; }
+    .picture :global(img) { padding: 0; height: min(46vw,15rem); object-fit: cover; }
+    .info { align-items: flex-start; text-align: left; font-size: .96rem; }
+    .reason { max-width: none; margin: .4rem 0 .6rem; }
+    .price { gap: .1rem .6rem; }
+    .info :global(button) { padding-inline: .4rem; }
+    #oxapampa :global(img) { height: 65vw; }
+    #oxapampa div { padding: 2.5rem 6%; }
+  }
+  @media(max-width: 600px) {
+    .ideas { grid-template-columns: 1fr; }
+  }
+</style>

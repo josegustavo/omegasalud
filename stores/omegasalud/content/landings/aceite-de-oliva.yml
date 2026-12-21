@@ -60,7 +60,7 @@ kinds:
       color: "#8FA31E"
       facts:
         - label: Cómo se hace
-          value: Solo prensando la aceituna, en frío. No se refina.
+          value: Solo por medios mecánicos, sin calor ni químicos. No se refina.
         - label: Acidez
           value: Hasta 0.8 %
         - label: Úsalo
@@ -75,7 +75,7 @@ kinds:
       color: "#C4B21C"
       facts:
         - label: Cómo se hace
-          value: También prensado en frío, con un margen de acidez mayor.
+          value: También por medios mecánicos y sin refinar, con un margen de acidez mayor.
         - label: Acidez
           value: Hasta 2 %
         - label: Úsalo
@@ -124,7 +124,7 @@ buying:
     - title: Recojo gratis
       text: Recoge tu pedido en el mercado La Arenera, Ate.
     - title: Envío a domicilio
-      text: Envío gratis en zonas cercanas según el monto de tu compra. Para otros destinos, cotizamos por WhatsApp.
+      text: Envío gratis desde S/100 en zonas seleccionadas. Para compras menores u otros destinos, cotizamos por WhatsApp.
     - title: Forma de pago
       text: En la zona de reparto local puedes pagar al recibir. Para otros destinos, el pago se realiza antes del despacho.
 
@@ -136,6 +136,6 @@ faq:
   - q: ¿Qué diferencia hay entre vidrio y plástico?
     a: El aceite de adentro depende del tipo, no del envase. El vidrio pesa más y se puede romper; el plástico es más cómodo para cocinar a diario. Los dos, lejos de la luz.
   - q: ¿Llegan a mi zona?
-    a: Envío gratis en zonas cercanas según el monto de tu compra. Para otros destinos, cotizamos por WhatsApp. Indícanos tu distrito para confirmar el plazo de entrega.
+    a: Envío gratis desde S/100 en zonas seleccionadas. Para compras menores u otros destinos, cotizamos por WhatsApp. Indícanos tu distrito para confirmar el plazo de entrega.
 
 note: Las imágenes son ilustrativas. Consulta el tamaño y el tipo de envase en cada presentación.

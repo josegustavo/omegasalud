@@ -26,17 +26,26 @@ origin:
   title: ¿Cómo se forma la sal marina?
   text: En las salinas costeras, el agua de mar se reparte en pozas poco profundas. A medida que el agua se evapora, la sal se concentra y forma cristales.
   image:
-    src: /images/uploads/sal-marina-pozas.jpg
-    alt: Pozas de evaporación de agua de mar y montículos de sal
+    src: /images/uploads/sal-marina-costa.jpg
+    alt: Montículos de sal junto a pozas de evaporación en un paisaje costero desértico
 description: Sal marina de cocina Nutrimix de granos finos, bolsa de 1 kg. Para el uso diario en tu cocina.
 properties:
   - sal marina
   - granos finos
   - bolsa de 1 kg
+benefits: |
+  Sal para **todos los días**:
+
+  - **Grano fino:** se disuelve rápido en sopas, guisos y masas.
+  - **Se usa como la sal de mesa:** en la misma medida, sin cambiar tus recetas.
+  - **Bolsa de 1 kg:** para tener siempre en la cocina.
+
+  Como toda sal, úsala con moderación.
 usage: |
   ## En tu cocina
 
   - **Para sazonar:** agrega de a pocos y prueba; puedes usarla igual que la sal de mesa.
+  - **Agua de cocción:** una pizca en el agua de los fideos, el arroz o las papas.
   - **En ensaladas:** una pizca al final, justo antes de servir.
 
   ## Conservación

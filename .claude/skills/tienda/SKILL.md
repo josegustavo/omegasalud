@@ -21,7 +21,7 @@ variable `STORE` (por defecto `omegasalud`). Nunca edites `src/` para cambiar co
 
 Campos de producto: ver `src/lib/schemas.ts` (`productSchema`). Lo esencial:
 `name, brand, presentation, price, productImages.main {src, alt}, categories [ids existentes], description`.
-Opcionales: `originalPrice` (tachado, mayor que price), `tags`, `properties`, `benefits` y `usage` (markdown),
+Opcionales: `originalPrice` (tachado, mayor que price), `tags`, `properties`, `about` («¿Qué es?», markdown: solo para productos poco conocidos, explica en palabras simples qué es y en qué se diferencia de lo parecido), `benefits` y `usage` (markdown),
 `productImages.gallery/social/mainDecorated`, `active: false` (oculta sin borrar), `pack` (ver abajo).
 
 **Presentaciones:** cada tamaño es un producto con el mismo `variantId` y su `variantName` («350 ml»). En los
@@ -42,6 +42,10 @@ ChatGPT en `IMAGENES-PROMPTS.md`. Solo si falta o hay un defecto, ChatGPT recons
 en la escena no se redibuja: se pega esa foto base con `fotos.mjs escena`.
 
 Para redactar productos nuevos sigue `docs/GUIA-CONTENIDO-PRODUCTOS.md`.
+
+**Verificación de textos:** antes de escribir o cambiar afirmaciones de un producto, lee `stores/<t>/verificacion/README.md` y el archivo de su familia
+(qué está verificado, mitos, riesgos y qué no decir). Al agregar un producto, anota ahí cada afirmación con su fuente y su nivel de evidencia.
+Esa carpeta es interna: no se publica.
 
 **Packs:** un producto con `pack: [{product: miel, qty: 1}, {product: stevia, qty: 2}]`. Tiene precio propio
 y no tiene stock: vender un pack descuenta el stock de cada componente.

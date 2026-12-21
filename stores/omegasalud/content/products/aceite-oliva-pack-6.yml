@@ -5,7 +5,7 @@ variantId: aceite-oliva
 variantName: pack 6 x 60 ml
 container: plástico
 price: 34.5
-order: 15
+order: 2
 productImages:
   cardBackground: /images/uploads/fondo-ol-viaje.webp
   main:
@@ -31,6 +31,14 @@ properties:
   - para cocinar y aderezar
   - botella de plástico con tapa dosificadora
   - producto peruano
+benefits: |
+  Aceite de oliva **en porciones**:
+
+  - **Para llevar:** 6 botellitas de 60 ml para la lonchera, el viaje o la oficina.
+  - **Siempre fresco:** abres una botellita a la vez y el resto sigue cerrado.
+  - **Tapa dosificadora:** sirves un chorrito sin derramar.
+
+  Es de la categoría «aceite de oliva»: aceite refinado mezclado con virgen.
 usage: |
   ## En tu cocina
 

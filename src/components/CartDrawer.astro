@@ -20,35 +20,36 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
     </div>
 
     <!-- Cart Content (Items + Form) -->
-    <div id="cart-content" class="flex flex-col flex-1 overflow-y-auto">
+    <div id="cart-content" class="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
         <div id="cart-items" class="min-h-32 flex-1 overflow-y-auto space-y-4">
             <!-- Cart items will be inserted here -->
         </div>
 
         <div class="mt-auto pt-4 border-t border-base-300 px-1">
-            <!-- Pago y entrega -->
-            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 mb-4">
-                <div class="flex items-start gap-3">
-                    <div class="bg-emerald-500 rounded-full p-1.5 mt-0.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
+            {delivery ? (
+                <fieldset class="rounded-xl border border-base-content/20 p-3 mb-3 text-sm">
+                    <legend class="px-1 font-bold">¿Cómo quieres recibir tu pedido?</legend>
+                    <div class="flex flex-wrap gap-x-4">
+                        <label class="flex min-h-11 items-center gap-2 cursor-pointer">
+                            <input class="radio radio-primary radio-sm" type="radio" name="fulfillment" value="delivery" checked />
+                            Envío
+                        </label>
+                        <label class="flex min-h-11 items-center gap-2 cursor-pointer">
+                            <input id="cart-pickup" class="radio radio-primary radio-sm" type="radio" name="fulfillment" value="pickup" />
+                            Recojo gratis
+                        </label>
                     </div>
-                    <div>
-                        <p class="font-bold text-emerald-800 text-sm">Pago y entrega</p>
-                        {delivery ? (
-                            <div class="text-sm text-emerald-800 mt-1 space-y-1">
-                                <p id="local-delivery" aria-live="polite"
-                                    data-free-from={toCents(delivery.freeFrom)}
-                                    data-fee={toCents(delivery.fee)}></p>
-                                <p class="text-xs">Para otras zonas, cotizamos por WhatsApp. Recojo gratis en tienda.</p>
-                            </div>
-                        ) : (
-                            <p class="text-xs text-emerald-700 mt-0.5">Coordinamos por WhatsApp el costo del envío y la forma de pago según tu zona.</p>
-                        )}
+                    <div aria-live="polite">
+                        <div id="delivery-info">
+                            <p id="local-delivery" class="font-semibold" data-free-from={toCents(delivery.freeFrom)}></p>
+                            <p>Confirmamos la cobertura y el costo por WhatsApp según tu dirección antes de pagar.</p>
+                        </div>
+                        <p id="pickup-info" hidden>{delivery.pickupInstructions}</p>
                     </div>
-                </div>
-            </div>
+                </fieldset>
+            ) : (
+                <p class="text-sm mb-3">Coordinamos por WhatsApp el costo del envío y la forma de pago según tu zona.</p>
+            )}
 
             <div class="flex justify-between items-center mb-4">
                 <span class="text-lg font-bold">{totalLabel}:</span>
@@ -100,7 +101,7 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
                     id="submit-order-btn"
                     class="btn btn-primary btn-block mt-4"
                 >
-                    Confirmar Pedido
+                    Enviar pedido
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-5 w-5 ml-2"
@@ -247,7 +248,6 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
     <script>
         import { formatMoney, toCents } from "../lib/money";
         import { cartItems } from "../store/cart";
-        import type { CartItem } from "../store/cart";
 
         type ServerItem = { id: string; name: string; price: number; quantity: number };
 
@@ -263,6 +263,15 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
         const cartItemsContainer = $("cart-items");
         const cartContent = $("cart-content");
         const localDelivery = $("local-delivery");
+        const pickup = $<HTMLInputElement>("cart-pickup");
+        const methods = root.querySelectorAll<HTMLInputElement>('input[name="fulfillment"]');
+        function showMethod() {
+            if (!pickup) return;
+            $("delivery-info")!.hidden = pickup.checked;
+            $("pickup-info")!.hidden = !pickup.checked;
+        }
+        methods.forEach(method => method.addEventListener("change", showMethod));
+        showMethod();
         const cartTotal = $("cart-total");
         const checkoutForm = $<HTMLFormElement>("checkout-form");
         const confirmationStep = $("confirmation-step");
@@ -311,16 +320,13 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
             cartTotal.textContent = formatMoney(subtotal, CURRENCY);
             if (localDelivery) {
                 const minimum = Number(localDelivery.dataset.freeFrom);
-                const fee = Number(localDelivery.dataset.fee);
                 const remaining = minimum - subtotal;
                 const amount = (cents: number) => formatMoney(cents, CURRENCY).replace(/\.00$/, "");
-                if (remaining <= 0 || fee === 0) {
-                    localDelivery.textContent = "Envío gratis en zonas cercanas.";
-                } else if (!items.length) {
-                    localDelivery.textContent = `Envío gratis en zonas cercanas desde ${amount(minimum)}.`;
-                } else {
-                    localDelivery.textContent = `Envío en zonas cercanas: ${amount(fee)}. Agrega ${amount(remaining)} para llegar a ${amount(minimum)} y obtener envío gratis.`;
-                }
+                localDelivery.textContent = remaining <= 0
+                    ? "Alcanzaste el mínimo para envío gratis en zonas seleccionadas."
+                    : items.length
+                        ? `Te faltan ${amount(remaining)} para el envío gratis en zonas seleccionadas.`
+                        : `Envío gratis desde ${amount(minimum)} en zonas seleccionadas.`;
             }
             if (items.length === 0) {
                 cartItemsContainer.innerHTML = '<p class="text-center text-base-content/60 py-8">Tu carrito está vacío</p>';
@@ -328,18 +334,20 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
             }
             cartItemsContainer.innerHTML = items
                 .map((item) => `
-            <div class="flex items-center gap-4 p-4 bg-base-100 rounded-lg">
-                <img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-16 h-16 object-cover rounded" />
-                <div class="flex-1">
-                    <h3 class="font-bold">${esc(item.name)}</h3>
-                    <p class="text-sm text-base-content/60">${money(item.price)}</p>
+            <div class="flex gap-3 p-3 bg-base-100 rounded-lg">
+                <img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-16 h-16 shrink-0 object-contain rounded" />
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-bold leading-snug break-words">${esc(item.name)}</h3>
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-sm text-base-content/60">${money(item.price)}</p>
+                        <div class="flex items-center gap-2">
+                            <button class="btn btn-xs btn-circle" data-action="dec" data-id="${esc(item.id)}" aria-label="Quitar uno">-</button>
+                            <span class="font-bold min-w-4 text-center">${item.quantity}</span>
+                            <button class="btn btn-xs btn-circle" data-action="inc" data-id="${esc(item.id)}" aria-label="Agregar uno">+</button>
+                            <button class="btn btn-xs btn-circle btn-error ml-1" data-action="del" data-id="${esc(item.id)}" aria-label="Eliminar">✕</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button class="btn btn-xs btn-circle" data-action="dec" data-id="${esc(item.id)}" aria-label="Quitar uno">-</button>
-                    <span class="font-bold">${item.quantity}</span>
-                    <button class="btn btn-xs btn-circle" data-action="inc" data-id="${esc(item.id)}" aria-label="Agregar uno">+</button>
-                </div>
-                <button class="btn btn-xs btn-circle btn-error" data-action="del" data-id="${esc(item.id)}" aria-label="Eliminar">✕</button>
             </div>`)
                 .join("");
         }
@@ -362,6 +370,7 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
 
         function setSubmitting(on: boolean) {
             if (!submitBtn) return;
+            methods.forEach(method => method.disabled = on);
             if (on) {
                 submitBtn.setAttribute("disabled", "true");
                 submitBtn.dataset.label ??= submitBtn.innerHTML;
@@ -403,6 +412,7 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
                     body: JSON.stringify({
                         phone,
                         name,
+                        fulfillment: pickup?.checked ? "pickup" : "delivery",
                         checkoutId: checkoutId(),
                         items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
                     }),
@@ -418,7 +428,14 @@ const storeWaBase = whatsappUrl(store.contact.whatsapp, dialCode);
                         renderSummary("fallback", data.items, data.total);
                         if (fallbackOrderId) fallbackOrderId.textContent = data.orderId;
                         if (whatsappWebBtn) {
-                            const msg = `Hola, he realizado el pedido #${data.orderId} en ${STORE_NAME}.`;
+                            const msg = [
+                                `Hola, soy ${name}. Mi pedido en ${STORE_NAME} es el #${data.orderId}.`,
+                                ...data.items.map((i: ServerItem) => `- ${i.quantity}x ${i.name}`),
+                                `Productos: ${money(data.total)}`,
+                                pickup?.checked
+                                    ? "Recojo gratis en el puesto. ¿Me confirman disponibilidad y cuándo puedo pasar a pagar y recoger?"
+                                    : "Envío. ¿Me confirman disponibilidad y costo del envío?",
+                            ].join("\n");
                             whatsappWebBtn.href = `${STORE_WA}?text=${encodeURIComponent(msg)}`;
                         }
                         show("fallback", "Problema al Enviar");

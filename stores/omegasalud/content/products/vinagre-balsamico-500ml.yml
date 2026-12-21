@@ -30,19 +30,30 @@ origin:
   title: ¿Qué es el mosto de uva?
   text: El mosto es el jugo que se obtiene al prensar las uvas. En el vinagre balsámico aporta una nota dulce que acompaña la acidez del vinagre.
   image:
-    src: /images/uploads/balsamico-uvas.jpg
-    alt: Racimo de uvas en una vid
+    src: /images/uploads/balsamico-vid.jpg
+    alt: Racimo de uvas moradas que cuelga de un brote verde de la vid
 description: Vinagre balsámico Olivos del Sur de 500 ml en vidrio. Perfecto para ensaladas, carnes y verduras asadas.
 properties:
   - vinagre balsámico
   - para ensaladas y carnes
   - botella de vidrio
   - contenido neto 500 ml
+benefits: |
+  Un toque **agridulce** para tus platos:
+
+  - **Sabor intenso:** con unas gotas, una ensalada simple cambia por completo.
+  - **Va con lo dulce y lo salado:** carnes, verduras asadas, fresas o queso fresco.
+  - **No necesita refrigeración:** bien tapado se conserva en la alacena.
 usage: |
   ## En tu cocina
 
   - **Ensaladas:** con aceite de oliva extra virgen y una pizca de sal.
+  - **Verduras al horno:** un chorrito al sacarlas del horno, cuando aún están calientes.
   - **Reducción:** hierve a fuego bajo con un poco de panela hasta que espese, y úsala sobre carnes o fresas.
+
+  ## Conservación
+
+  - Guárdalo tapado, lejos del calor y del sol.
 reference:
   source: Olivos del Sur
   type: fabricante

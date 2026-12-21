@@ -1,4 +1,10 @@
 ---
+/**
+ * underNav: la portada sube detrás del navbar translúcido (4rem) y el fondo de
+ * cada lámina se ve a través de él. Los envases y el texto no se mueven.
+ */
+interface Props { underNav?: boolean }
+const { underNav = false } = Astro.props;
 import OptimizedImage from './OptimizedImage.astro';
 import { getCollection } from 'astro:content';
 import { getMainImage, getProducts } from '../lib/catalog';
@@ -15,7 +21,7 @@ const slides = (await getCollection('hero')).map(({data}) => ({
 ---
 
 {slides.length > 0 && (
-    <section class="showcase" aria-label="Productos destacados" aria-roledescription="carrusel">
+    <section class:list={["showcase", { "under-nav": underNav }]} aria-label="Productos destacados" aria-roledescription="carrusel">
         <div id="hero-slider" class="track">
             {slides.map((slide, i) => {
                 const Heading = i === 0 ? 'h1' : 'h2';
@@ -119,6 +125,13 @@ const slides = (await getCollection('hero')).map(({data}) => ({
         filter: brightness(var(--brightness, 1));
         mask-image: linear-gradient(black 75%, transparent 100%);
     }
+    /* Detrás del navbar: la lámina gana 4rem arriba y el fondo se estira hasta ahí. */
+    .under-nav { margin-top: -4rem }
+    .under-nav .panel { padding-top: 4rem }
+    .under-nav .art :global(.backdrop) {
+        top: -4rem;
+        height: calc(100% + 4rem);
+    }
     .pack {
         position: absolute;
         aspect-ratio: 1;
@@ -212,6 +225,7 @@ const slides = (await getCollection('hero')).map(({data}) => ({
         .panel { min-height: clamp(430px, 40vw, 650px); justify-content: center }
         .art { position: absolute; right: 0; width: 61%; height: 100%; overflow: hidden }
         .art :global(.backdrop) { mask-image: linear-gradient(to right, transparent, black 30%) }
+        .under-nav .art { top: 4rem; height: calc(100% - 4rem); overflow: visible }
         .copy {
             text-align: left;
             align-items: start;

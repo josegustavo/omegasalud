@@ -64,7 +64,6 @@ export function searchConfig(synonyms: string[][] = []): Options<SearchDoc> {
   return {
     idField: 'id',
     fields: ['name', 'brand', 'sizes', 'categories', 'tags', 'text'],
-    storeFields: ['name', 'brand', 'sizes', 'url', 'image', 'price', 'from'],
     processTerm: (term) => {
       const t = clean(term);
       if (!t) return null;
@@ -100,7 +99,7 @@ export function toSearchDoc(
 }
 
 /** Busca con todas las palabras; si no hay nada, con cualquiera de ellas. */
-export function runSearch<T extends { search: (q: string, o?: SearchOptions) => R[] }, R>(index: T, query: string): R[] {
+export function runSearch<R>(index: { search: (q: string, o?: SearchOptions) => R[] }, query: string): R[] {
   const q = query.trim();
   if (!q) return [];
   const all = index.search(q);

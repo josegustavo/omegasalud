@@ -4,7 +4,7 @@ presentation: Frasco de vidrio 500 ml
 variantName: 500 ml
 container: vidrio
 price: 37.5
-order: 19
+order: 4
 productImages:
   main:
     src: /images/uploads/miel-abeja-nutrimix-500ml-producto-mxldleyk.png
@@ -25,20 +25,41 @@ categories:
   - miel
   - endulzantes
 tags: []
+origin:
+  title: ¿Cómo hacen miel las abejas?
+  text: Las abejas recogen el néctar de las flores y lo llevan a la colmena. Allí lo transforman y lo dejan secar en los panales hasta que queda espeso, y luego sellan cada celda con cera. Por eso la miel se conserva tanto tiempo sin necesidad de refrigerarla.
+  image:
+    src: /images/uploads/miel-origen.jpg
+    alt: Abejas que vuelan entre flores y colmenas de madera de colores en un cerro verde
 description: Miel de abeja Nutrimix en frasco de vidrio de 500 ml. Para endulzar jugos, yogurt, avena y postres.
 properties:
   - miel de abeja
   - frasco de vidrio
   - contenido neto 500 ml
+benefits: |
+  Miel en **frasco de vidrio**, para servir con cuchara:
+
+  - **Endulza con sabor:** además de dulzor, le da aroma a tu té, yogurt o avena.
+  - **Rinde:** es más dulce que el azúcar, así que basta con un poco menos.
+  - **Se conserva sola:** bien cerrada, no necesita refrigeración.
+
+  Es un azúcar natural: úsala con medida. Si tienes diabetes, consulta a tu médico.
 usage: |
   ## En tu mesa
 
-  - **Bebidas:** 1 cucharadita en té, emoliente o limonada.
-  - **Desayuno:** sobre pan, fruta, avena o yogurt.
+  - **Bebidas:** 1 cucharadita en té, emoliente, limonada o jugo. Agrégala cuando la bebida ya no esté hirviendo: así conserva mejor su aroma.
+  - **Desayuno:** sobre pan, papaya, plátano, avena o yogurt.
+  - **Costumbre de casa:** muchos la toman en un té caliente con limón cuando molesta la garganta.
+
+  ## En la cocina
+
+  - **Aliño de miel y mostaza:** 1 cucharada de miel, 1 de mostaza, 3 de aceite y unas gotas de limón. Para ensaladas o pollo al horno.
+  - **Para hornear:** si reemplaza al azúcar, usa un poco menos y baja el horno unos 10 °C: la miel se dora más rápido.
 
   ## Buen uso
 
-  - **Si se cristaliza:** es normal. Coloca el envase en agua tibia hasta que vuelva a ser líquida.
+  - **Si se pone dura o con granitos:** es normal y no quiere decir que sea falsa. Coloca el frasco cerrado en agua tibia (no hirviendo) hasta que vuelva a ser líquida.
+  - **Guárdala** bien cerrada, en un lugar seco y sin sol. Sírvela con una cuchara limpia y seca: el agua la puede fermentar.
   - **No dar miel a niños menores de 1 año.**
 reference:
   source: Nutrimix

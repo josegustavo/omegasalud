@@ -16,6 +16,9 @@ export function customerMessage(store: StoreConfig, name: string, order: Created
   return fillTemplate(store.messages.orderConfirmation, {
     name,
     code: order.code,
+    fulfillment: order.fulfillment === 'pickup'
+      ? 'Recojo gratis en el puesto. Te confirmaremos disponibilidad y te avisaremos cuando tu pedido esté listo. Espera nuestro aviso antes de venir a pagar y recoger.'
+      : 'Envío. Confirmaremos disponibilidad, costo de envío y total según tu dirección antes del pago.',
     total: money(store, order.totalCents),
     items: order.lines.map((l) => `- ${l.quantity}x ${l.name}`).join('\n'),
   });
@@ -45,7 +48,7 @@ export async function notifyOwnerNewOrder(
   const extra = order.replacedOrderCode ? `\nReemplaza a #${order.replacedOrderCode} (cancelado).` : '';
   await toOwner(
     env, store,
-    `🛒 Nuevo pedido *#${order.code}*\n${customer.name} · +${intl(store, customer.phone)}\n${lines}\nTotal: ${money(store, order.totalCents)}\nWhatsApp al cliente: ${customerNotified}${extra}`,
+    `🛒 Nuevo pedido *#${order.code}*\n${customer.name} · +${intl(store, customer.phone)}\n${order.fulfillment === 'pickup' ? '*RECOJO EN PUESTO* · Confirmar stock y avisar cuando esté listo.' : '*ENVÍO* · Confirmar cobertura y costo.'}\n${lines}\nProductos: ${money(store, order.totalCents)}\nWhatsApp al cliente: ${customerNotified}${extra}`,
   );
 }
 

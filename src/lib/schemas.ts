@@ -39,6 +39,8 @@ export const productSchema = z
       image: imageSchema.optional(),
     }).optional(),
     properties: z.array(z.string()).default([]),
+    /** «¿Qué es?» (markdown): qué es el producto, en palabras simples. Solo si no es un producto conocido por todos. */
+    about: z.string().optional(),
     categories: z.array(z.string()).min(1),
     tags: z.array(z.string()).default([]),
     benefits: z.string().optional(),
@@ -138,6 +140,7 @@ const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'color en formato #rrggbb');
  * Los precios nunca se escriben aquí: salen del catálogo.
  */
 export const landingSchema = z.object({
+  category: z.string().optional(),
   /** Nombre corto: enlaces y migas («Aceite de oliva»). */
   name: z.string().min(1),
   seo: z.object({ title: z.string().min(1), description: z.string().min(1), image: z.string().min(1) }),
@@ -151,6 +154,7 @@ export const landingSchema = z.object({
     products: z.array(z.string()).min(1).max(3),
     /** PNG transparente que se mece sobre el hero y proyecta sombra. */
     decoration: z.string().optional(),
+    cover: imageSchema.optional(),
   }),
   uses: z.object({
     title: z.string().min(1),
@@ -186,9 +190,14 @@ export const landingSchema = z.object({
   lineup: z.object({
     title: z.string().min(1),
     text: z.string().default(''),
-    /** `ml` total del envase, para el precio por 100 ml. `height`: alto relativo de la foto (1 = la más alta). */
+    /** Cantidad total en gramos o mililitros. `height`: alto relativo de la foto (1 = la más alta). */
     items: z
-      .array(z.object({ product: z.string(), ml: z.number().positive(), height: z.number().min(0.3).max(1).default(1) }))
+      .array(z.object({
+        product: z.string(),
+        ml: z.number().positive().optional(),
+        g: z.number().positive().optional(),
+        height: z.number().min(0.3).max(1).default(1),
+      }).refine(i => (i.g == null) !== (i.ml == null), 'Indica solo una cantidad, en g o ml'))
       .min(1),
   }),
   finale: z.object({ title: z.string().min(1), text: z.string().default(''), button: z.string().min(1), image: imageSchema }),
@@ -204,7 +213,7 @@ export const storeSchema = z.object({
   tagline: z.string().default(''),
   localDelivery: z.object({
     freeFrom: z.number().nonnegative(),
-    fee: z.number().nonnegative(),
+    pickupInstructions: z.string().min(1),
   }).optional(),
   pickup: z.object({
     title: z.string().min(1),

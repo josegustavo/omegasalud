@@ -17,7 +17,7 @@ const categories = await getCategories();
 
 <Layout title={`Buscar | ${store.name}`} description={`Busca productos en ${store.name}.`}>
     <meta slot="head" name="robots" content="noindex, follow" />
-    <Navbar isTransparent={false} />
+    <Navbar />
 
     <main class="container mx-auto px-4 py-8 min-h-[80vh] max-w-5xl">
         <h1 class="text-3xl font-bold text-primary mb-4">Buscar productos</h1>
@@ -89,8 +89,7 @@ const categories = await getCategories();
     const currency = form.dataset.currency ?? "";
     const whatsappBase = form.dataset.whatsapp ?? "";
 
-    type Hit = SearchDoc & { score: number };
-    let index: Promise<MiniSearch<SearchDoc>> | null = null;
+    let index: Promise<{ ms: MiniSearch<SearchDoc>; byId: Map<string, SearchDoc> }> | null = null;
 
     // Se arma una sola vez, al primer uso.
     function getIndex() {
@@ -100,12 +99,12 @@ const categories = await getCategories();
         ]).then(([{ default: MiniSearch }, docs]) => {
             const ms = new MiniSearch<SearchDoc>(searchConfig(JSON.parse(form.dataset.synonyms ?? "[]")));
             ms.addAll(docs);
-            return ms;
+            return { ms, byId: new Map(docs.map(doc => [doc.id, doc] as const)) };
         });
         return index;
     }
 
-    function card(hit: Hit): HTMLLIElement {
+    function card(hit: SearchDoc): HTMLLIElement {
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.href = hit.url;
@@ -133,10 +132,13 @@ const categories = await getCategories();
         stock.className = "badge badge-sm badge-error ml-2 hidden";
         stock.dataset.stockFor = hit.id;
         stock.textContent = "Agotado";
-        price.append(stock);
-        body.append(title, meta, price);
-        a.append(img, body);
-        li.append(a);
+        price.appendChild(stock);
+        body.appendChild(title);
+        body.appendChild(meta);
+        body.appendChild(price);
+        a.appendChild(img);
+        a.appendChild(body);
+        li.appendChild(a);
         return li;
     }
 
@@ -155,10 +157,11 @@ const categories = await getCategories();
             empty.classList.add("hidden");
             return;
         }
-        const hits = runSearch(await getIndex(), q) as unknown as Hit[];
+        const { ms, byId } = await getIndex();
         if (mine !== seq) return; // llegó otra búsqueda mientras tanto
 
-        list.replaceChildren(...hits.slice(0, 30).map(card));
+        const hits = runSearch(ms, q);
+        list.replaceChildren(...hits.slice(0, 30).map(hit => card(byId.get(hit.id)!)));
         status.textContent = hits.length
             ? `${hits.length} ${hits.length === 1 ? "producto" : "productos"} para «${q}»`
             : `No encontramos «${q}».`;

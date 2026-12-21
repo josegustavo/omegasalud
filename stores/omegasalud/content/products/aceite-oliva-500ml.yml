@@ -5,7 +5,7 @@ variantId: aceite-oliva
 variantName: 500 ml vidrio
 container: vidrio
 price: 36.9
-order: 15
+order: 2
 productImages:
   main:
     src: /images/uploads/aceite-oliva-500ml-producto-mxlcut4q.png
@@ -31,11 +31,20 @@ properties:
   - acidez menor a 0.8 %, según la etiqueta
   - producto peruano
   - contenido neto 500 ml
+benefits: |
+  Aceite de oliva **para la cocina de todos los días**:
+
+  - **Para freír y saltear:** aguanta bien el calor de la sartén.
+  - **Sabor suave:** no tapa el sabor de tus guisos ni de tus frituras.
+  - **Rinde:** en guisos y aderezos basta con una o dos cucharadas.
+
+  Es de la categoría «aceite de oliva»: aceite refinado mezclado con virgen. Para ensaladas en crudo, el extra virgen tiene más sabor.
 usage: |
   ## En tu cocina
 
   - **Guisos y aderezos:** base para tus sofritos de ajo y cebolla.
   - **Al horno:** una cucharada para dorar papas, verduras o pollo.
+  - **Frituras:** no lo reutilices muchas veces. Si se oscurece o huele fuerte, cámbialo.
 
   ## Conservación
 

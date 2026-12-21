@@ -4,12 +4,12 @@ shortName: OmegaSalud
 tagline: Productos Naturales
 pickup:
   title: Envíos y recojo
-  text: Envío gratis en zonas cercanas según el monto de tu compra. Para otros destinos, cotizamos por WhatsApp. También puedes recoger tu pedido sin costo en el mercado La Arenera, Ate.
-  banner: Envío gratis en zonas cercanas según tu compra · Otros destinos a cotizar
-# Importes en soles. La tarifa y el mínimo solo se muestran en el carrito.
+  text: Envío gratis desde S/100 en zonas seleccionadas. Para compras menores u otros destinos, cotizamos por WhatsApp. También puedes recoger tu pedido sin costo en el mercado La Arenera, Ate.
+  banner: Envíos a todo el Perú · Envío gratis desde S/100 en zonas seleccionadas
+# Mínimo en soles para envío gratis dentro de la zona de cobertura.
 localDelivery:
-  freeFrom: 50
-  fee: 3
+  freeFrom: 100
+  pickupInstructions: Paga al recoger en el mercado La Arenera, Ate. Envíanos tu lista y espera nuestro aviso por WhatsApp antes de venir.
 # Franja bajo la portada. Solo promesas que se cumplen siempre (docs/lanzamiento.md).
 # `link: whatsapp` abre el chat. /terminos#seccion-N es la sección N de los términos, contando desde 0.
 benefits:
@@ -18,8 +18,8 @@ benefits:
     text: En zonas cercanas
     link: /terminos#seccion-1
   - icon: envio
-    title: Envío gratis en zonas cercanas
-    text: Según tu compra; otros destinos, a cotizar
+    title: Recojo gratis en el puesto
+    text: Te avisamos cuando esté listo
     link: /terminos#seccion-3
   - icon: tiempo
     title: Despacho el mismo día
@@ -111,17 +111,16 @@ notifications:
   dailySummaryHourUtc: 13   # 8:00 en Lima
 
 messages:
-  # Variables: {name} {code} {total} {items}
+  # Variables: {name} {code} {total} {items} {fulfillment}
   orderConfirmation: |-
     Hola {name}! 👋
 
     Hemos recibido tu pedido *#{code}* en Omega Salud.
 
     Total de productos: {total}
-    Items:
     {items}
 
-    Pronto nos pondremos en contacto contigo para coordinar la entrega y el pago.
+    {fulfillment}
 
   # Segundo mensaje. Variables: {name}. A quien todavía no nos mandó su ubicación.
   askLocation: |-

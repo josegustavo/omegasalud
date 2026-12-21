@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import OptimizedImage from '../components/OptimizedImage.astro';
 import Agregar from '../components/landing/Agregar.astro';
+import Miel from '../components/landing/Miel.astro';
 import Hilo from '../components/landing/Hilo.astro';
 import { fullName, getLandings, getMainImage, getProducts, productUrl } from '../lib/catalog';
 import { buildLineup } from '../lib/landing';
@@ -24,6 +25,7 @@ const money = (cents: number) => formatMoney(cents, store.commerce.currencySymbo
 const price = (n: number) => money(toCents(n));
 
 const lineup = buildLineup(landing, products);
+const sameUnit = lineup.every(i => i.unit === lineup[0].unit);
 const height = (id: string) => lineup.find((i) => i.product.id === id)?.height ?? 1;
 const heroProducts = hero.products.map((id) => find(id)!);
 const from = Math.min(...lineup.map((i) => i.product.price));
@@ -54,18 +56,20 @@ const jsonLd = [
       }]
     : []),
 ];
+const honey = landing.category === "miel";
 const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap';
 ---
 
 <Layout title={landing.seo.title} description={landing.seo.description} image={landing.seo.image}>
   <Fragment slot="head">
-    <link rel="preload" as="style" href={fontUrl} onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href={fontUrl} /></noscript>
+    {!honey && <link rel="preload" as="style" href={fontUrl} onload="this.onload=null;this.rel='stylesheet'" />}
+    {!honey && <noscript><link rel="stylesheet" href={fontUrl} /></noscript>}
   </Fragment>
   {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 
-  <Navbar isTransparent={false} />
+  <Navbar />
 
+  {honey ? <Miel {landing} {lineup} /> : (
   <main class="landing" style={vars}>
     <section class="portada">
       <Hilo x={50} to={96} xMobile={95} toMobile={96} class="chorro" />
@@ -161,7 +165,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
                 ))}
               </dl>
               <p class="desde">
-                Desde <a href="#todos" data-tipo={i}>{price(k.products[0].price)} · Ver opciones</a>
+                {k.products.length > 1 && 'Desde '}<a href="#todos" data-tipo={i}>{price(k.products[0].price)} · {k.products.length > 1 ? 'Ver opciones' : 'Ver producto'}</a>
               </p>
             </article>
           ))}
@@ -177,27 +181,27 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
           {landing.lineup.text && <p>{landing.lineup.text}</p>}
         </div>
         <div class="controles" hidden>
-          <div role="group" aria-label="Tipo de aceite">
+          <div role="group" aria-label="Filtrar presentaciones">
             <button type="button" data-filtro="" aria-pressed="true">Todos</button>
             {kindItems.map((k, i) => <button type="button" data-filtro={i} aria-pressed="false">{k.name}</button>)}
           </div>
           <select aria-label="Ordenar presentaciones">
             <option value="original">Orden recomendado</option>
             <option value="precio">Menor precio total</option>
-            <option value="unidad">Menor precio por 100 ml</option>
+            {sameUnit && <option value="unidad">Menor precio por 100 {lineup[0].unit}</option>}
           </select>
           <p role="status"></p>
         </div>
         <ul class="repisa">
-          {lineup.map(({ product, height, per100, best }) => (
+          {lineup.map(({ product, height, unit, per100, best }) => (
             <li data-tipos={kindItems.flatMap((k, i) => k.products.some(p => p.id === product.id) ? [i] : []).join(' ')} data-precio={toCents(product.price)} data-unidad={per100}>
               <a href={productUrl(product)} class="escena" tabindex="-1" aria-hidden="true">
                 <OptimizedImage src={getMainImage(product).src} alt="" width={640} height={640} loading="lazy" style={`--alto:${height}`} />
               </a>
               <a href={productUrl(product)} class="nombre">{product.name}</a>
-              <p class="marca">{product.brand}, {product.variantName || product.presentation}{product.container && !product.variantName?.includes(product.container) ? `, ${product.container}` : ''}</p>
+              <p class="marca">{product.brand}, {product.variantName || product.presentation}{product.container && product.variantName && !product.variantName.includes(product.container) ? `, ${product.container}` : ''}</p>
               <p class:list={['rinde', { mejor: best }]}>
-                {money(per100)} por 100 ml{best && <span>Menor precio por 100 ml</span>}
+                {money(per100)} por 100 {unit}{best && <span>Menor precio por 100 {unit}</span>}
               </p>
               <span data-stock-label={product.id} class="badge hidden"></span>
               <div class="compra">
@@ -249,42 +253,26 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
     <div class="barra" data-barra inert>
       {useItems.map((u, i) => (
         <div data-uso={i} hidden={i !== 0}>
-          <span><b>{price(u.product.price)}</b>{u.product.name}, {u.product.variantName}</span>
+          <span><b>{price(u.product.price)}</b>{u.product.name}, {u.product.variantName || u.product.presentation}</span>
           <Agregar product={u.product} />
         </div>
       ))}
     </div>
   </main>
+  )}
 
   <Footer />
 </Layout>
 
 <script>
   import { animate, inView, scroll } from 'motion';
-  import { addCartItem } from '../store/cart';
-  import { playAddToCartSound } from '../utils/sound';
 
-  const root = document.querySelector<HTMLElement>('.landing')!;
+  const root = document.querySelector<HTMLElement>('main.landing');
+  if (root) initLanding(root);
+
+  function initLanding(root: HTMLElement) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const out = [0.23, 1, 0.32, 1] as const;
-
-  // Compra
-  for (const btn of root.querySelectorAll<HTMLButtonElement>('.add-to-cart')) {
-    const label = btn.textContent!;
-    let timer: ReturnType<typeof setTimeout>;
-    btn.addEventListener('click', () => {
-      const { id, name, price, image } = btn.dataset;
-      playAddToCartSound();
-      addCartItem({ id: id!, name: name!, price: Number(price), image: image! });
-      btn.textContent = 'Agregado';
-      btn.classList.add('listo');
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        btn.textContent = label;
-        btn.classList.remove('listo');
-      }, 1400);
-    });
-  }
 
   // ¿Dónde lo vas a usar? La foto nueva baja sobre la anterior, como el aceite.
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
@@ -377,6 +365,7 @@ const fontUrl = 'https://fonts.googleapis.com/css2?family=Caprasimo&display=swap
         animate(drops[i], { y: [-90, 0], scaleY: [1.18, 1], scaleX: [0.88, 1] }, { type: 'spring', duration: 0.75, bounce: 0.3, delay });
       });
     }, { amount: 0.25 });
+  }
   }
 </script>
 

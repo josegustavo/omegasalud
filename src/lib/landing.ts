@@ -2,19 +2,23 @@
 import type { Landing, Product } from './schemas';
 import { toCents } from './money';
 
-/** Céntimos por cada 100 ml. */
-export const centsPer100ml = (price: number, ml: number): number => Math.round((toCents(price) * 100) / ml);
+export const centsPer100 = (price: number, amount: number): number => Math.round((toCents(price) * 100) / amount);
 
-export type LineupItem = { product: Product; ml: number; height: number; per100: number; best: boolean };
+export type LineupItem = { product: Product; unit: 'ml' | 'g'; height: number; per100: number; best: boolean };
 
-/** Productos a la venta de la landing, con su precio por 100 ml; `best` marca el que más rinde. */
 export function buildLineup(landing: Landing, products: Product[]): LineupItem[] {
-  const items = landing.lineup.items.flatMap(({ product: id, ml, height }) => {
+  const items = landing.lineup.items.flatMap<LineupItem>(({ product: id, ml, g, height }) => {
     const product = products.find((p) => p.id === id);
-    return product ? [{ product, ml, height, per100: centsPer100ml(product.price, ml), best: false }] : [];
+    if (!product) return [];
+    return [{ product, unit: g ? 'g' : 'ml', height, per100: centsPer100(product.price, g ?? ml!), best: false }];
   });
-  const min = Math.min(...items.map((i) => i.per100));
-  if (items.length > 1) for (const i of items) i.best = i.per100 === min;
+  // El peso y el volumen no son comparables entre sí.
+  for (const unit of ['ml', 'g']) {
+    const group = items.filter(i => i.unit === unit);
+    if (group.length < 2) continue;
+    const min = Math.min(...group.map(i => i.per100));
+    for (const item of group) item.best = item.per100 === min;
+  }
   return items;
 }
 

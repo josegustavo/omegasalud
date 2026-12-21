@@ -55,7 +55,7 @@ const getTagStyle = (tag: string) => {
 >
     {options.map(({ v, main, card, background, isScene, url, tags, discount }) => (
         <div data-variant={v.id} hidden={v.id !== id}>
-            <a href={url} class:list={["block relative", isScene ? "aspect-square overflow-hidden" : "pt-8 px-6 pb-2"]}>
+            <a href={url} class:list={["block relative", isScene ? "aspect-square overflow-hidden" : "pt-4 px-3 pb-2 sm:pt-8 sm:px-6"]}>
                 {isScene && background ? (
                     <>
                         <OptimizedImage src={background} alt="" width={600} height={600}
@@ -81,14 +81,14 @@ const getTagStyle = (tag: string) => {
                         width={400}
                         height={400}
                         loading="lazy"
-                        class="h-52 w-full object-contain motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-500"
+                        class="h-32 sm:h-52 w-full object-contain motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-500"
                     />
                 )}
 
                 <!-- Descuento, arriba a la derecha. -->
                 {discount > 0 && (
-                    <div class="absolute top-4 right-0 z-10">
-                        <div class="bg-linear-to-r from-red-500 to-rose-600 text-white font-bold text-sm py-1 px-3 rounded-l-xl shadow-md flex items-center gap-1">
+                    <div class="absolute top-2 sm:top-4 right-0 z-10">
+                        <div class="bg-linear-to-r from-red-500 to-rose-600 text-white font-bold text-xs sm:text-sm py-0.5 sm:py-1 px-2 sm:px-3 rounded-l-xl shadow-md flex items-center gap-1">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                             </svg>
@@ -99,10 +99,10 @@ const getTagStyle = (tag: string) => {
 
                 <!-- Distintivos apilados en el margen inferior izquierdo. -->
                 {tags.length > 0 && (
-                    <div class="absolute bottom-2 left-0 flex max-w-[42%] flex-col gap-1.5 items-start pointer-events-none">
+                    <div class="absolute bottom-1.5 sm:bottom-2 left-0 flex max-w-[48%] sm:max-w-[42%] flex-col gap-1 sm:gap-1.5 items-start pointer-events-none">
                         {tags.map((tag) => (
                             <div
-                                class={`bg-linear-to-r ${getTagStyle(tag)} text-white font-bold text-xs py-1 px-3 rounded-r-xl shadow-md flex items-center gap-1`}
+                                class={`bg-linear-to-r ${getTagStyle(tag)} text-white font-bold text-[10px] sm:text-xs py-0.5 sm:py-1 px-2 sm:px-3 rounded-r-xl shadow-md flex items-center gap-1`}
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -116,16 +116,16 @@ const getTagStyle = (tag: string) => {
         </div>
     ))}
 
-    <div class="card-body p-5 flex-1 flex flex-col">
+    <div class="card-body p-3 sm:p-5 flex-1 flex flex-col gap-0">
         <div
-            class="text-xs text-base-content/50 font-bold uppercase mb-1 tracking-wider"
+            class="text-[10px] sm:text-xs text-base-content/50 font-bold uppercase mb-1 tracking-wider truncate"
         >
             {brand}
         </div>
 
         <a href={urlOf(product)} class="hover:text-primary transition-colors" data-variant-title>
             <h2
-                class="card-title text-lg font-extrabold leading-tight mb-1 line-clamp-2"
+                class="card-title text-sm sm:text-lg font-extrabold leading-tight mb-1 line-clamp-2"
             >
                 {name}
             </h2>
@@ -134,20 +134,20 @@ const getTagStyle = (tag: string) => {
         {options.map(({ v }) => (
             <div data-variant={v.id} hidden={v.id !== id}>
                 <div
-                    class="text-sm text-base-content/70 font-medium mb-4 bg-base-100 inline-block px-2 py-1 rounded-md self-start"
+                    class="text-xs sm:text-sm text-base-content/70 font-medium mb-2 sm:mb-4 bg-base-100 inline-block px-0 sm:px-2 py-0.5 sm:py-1 rounded-md self-start line-clamp-2"
                 >
                     {v.presentation}
                 </div>
             </div>
         ))}
         {hasVariants && (
-            <div class="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Presentaciones">
+            <div class="flex flex-wrap gap-1 sm:gap-1.5 mb-2 sm:mb-3" role="group" aria-label="Presentaciones">
                 {options.map(({ v, url }) => (
                     <a
                         href={url}
                         data-variant-chip={v.id}
                         aria-current={v.id === id ? "true" : "false"}
-                        class="text-xs font-bold px-2 py-1 rounded-md border transition-colors border-base-300 text-base-content/70 hover:border-primary hover:text-primary aria-[current=true]:border-primary aria-[current=true]:text-primary aria-[current=true]:bg-primary/10"
+                        class="text-[11px] sm:text-xs font-bold px-1.5 sm:px-2 py-1 rounded-md border transition-colors border-base-300 text-base-content/70 hover:border-primary hover:text-primary aria-[current=true]:border-primary aria-[current=true]:text-primary aria-[current=true]:bg-primary/10"
                     >
                         {v.variantName || v.presentation}
                     </a>
@@ -159,13 +159,13 @@ const getTagStyle = (tag: string) => {
             {options.map(({ v, main, label }) => (
                 <div data-variant={v.id} hidden={v.id !== id}>
                     <span data-stock-label={v.id} class="badge badge-sm hidden self-start mt-2"></span>
-                    <div class="flex items-center gap-3 mb-4 mt-3">
-                        <span class="text-3xl font-black text-base-content">
+                    <div class="flex flex-wrap items-baseline gap-x-2 sm:gap-x-3 mb-2 sm:mb-4 mt-2 sm:mt-3">
+                        <span class="text-xl sm:text-3xl font-black text-base-content">
                             {currency} {v.price.toFixed(2)}
                         </span>
                         {
                             v.originalPrice && (
-                                <span class="text-sm text-base-content/40 line-through decoration-2 font-semibold">
+                                <span class="text-xs sm:text-sm text-base-content/40 line-through decoration-2 font-semibold">
                                     {currency} {v.originalPrice.toFixed(2)}
                                 </span>
                             )
@@ -173,7 +173,7 @@ const getTagStyle = (tag: string) => {
                     </div>
 
                     <button
-                        class="btn btn-primary btn-block rounded-xl font-bold text-lg hover:scale-[1.02] active:scale-95 transition-all add-to-cart shadow-lg shadow-primary/20"
+                        class="btn btn-primary btn-block btn-sm sm:btn-md rounded-xl font-bold text-sm sm:text-lg hover:scale-[1.02] active:scale-95 transition-all add-to-cart shadow-lg shadow-primary/20"
                         data-id={v.id}
                         data-name={label}
                         data-price={v.price}
@@ -182,7 +182,7 @@ const getTagStyle = (tag: string) => {
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            class="h-6 w-6 mr-1"
+                            class="h-5 w-5 sm:h-6 sm:w-6 sm:mr-1"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"

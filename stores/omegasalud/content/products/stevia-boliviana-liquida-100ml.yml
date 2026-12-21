@@ -24,7 +24,7 @@ productImages:
     alt: Stevia Líquida La Boliviana 100 ml
 origin:
   title: ¿De dónde viene el dulzor de la stevia?
-  text: Las hojas de la planta Stevia rebaudiana contienen compuestos dulces llamados glucósidos de esteviol. La Boliviana usa hojas de stevia en su endulzante líquido. El cuentagotas te permite ajustar el dulzor sin tener que disolver azúcar en la bebida.
+  text: Las hojas de la planta Stevia rebaudiana contienen compuestos dulces llamados glucósidos de esteviol. La Boliviana usa stevia en su endulzante líquido. El cuentagotas te permite ajustar el dulzor sin tener que disolver azúcar en la bebida.
   image:
     src: /images/uploads/stevia-rebaudiana-hojas.jpg
     alt: Hojas verdes de Stevia rebaudiana con pequeñas flores blancas
@@ -38,9 +38,24 @@ properties:
   - sin maltodextrina
   - con cuentagotas
   - contenido neto 100 ml
+about: |
+  Es un endulzante **sin azúcar** hecho con stevia, una planta de Paraguay y Brasil con hojas muy dulces. Allá la llaman «hierba dulce».
+
+  - **Endulza mucho:** es muchísimo más dulce que el azúcar. Por eso bastan unas gotas.
+  - **Si pones demasiado,** puede dejar un sabor amargo.
+benefits: |
+  Dulzor **sin azúcar** para cada vaso:
+
+  - **Sin azúcar:** endulza tu bebida sin sumarle azúcar.
+  - **Sin maltodextrina:** así lo indica la etiqueta.
+  - **Rinde:** con unas gotas por vaso, la botella de 100 ml alcanza para muchas bebidas.
 usage: |
+  ## Cómo usarla
+
   - **Bebidas:** la etiqueta sugiere de 7 a 10 gotas por 200 ml de bebida fría o caliente. Empieza con unas gotas, mezcla y prueba.
   - **Postres fríos:** gelatinas, yogurt y batidos.
+  - **Si notas un sabor amargo:** pon menos gotas. En exceso, la stevia deja un sabor amargo.
+  - **En repostería:** endulza, pero no dora ni da volumen como el azúcar.
 reference:
   source: Tottus
   type: tienda

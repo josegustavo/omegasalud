@@ -6,7 +6,7 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import { getCategories, getProducts, groupVariants } from "../../lib/catalog";
+import { getCategories, getLandings, getProducts, groupVariants } from "../../lib/catalog";
 import { store } from "../../lib/store";
 
 // Generar rutas estáticas para todas las categorías
@@ -25,6 +25,7 @@ const category = categories.find((c) => c.id === slug);
 if (!category) {
     return Astro.redirect("/404");
 }
+const landing = (await getLandings()).find(l => l.category === category.id);
 const categoryProducts = groupVariants(products.filter((p) => p.categories.includes(category.id)));
 ---
 
@@ -44,13 +45,15 @@ const categoryProducts = groupVariants(products.filter((p) => p.categories.inclu
                 {category.name}
             </h1>
             <p class="text-base-content/70 max-w-2xl mx-auto">
-                Explora nuestra selección de {category.name.toLowerCase()}.
+                {landing ? (
+                    <a class="link link-primary" href={`/${landing.id}`}>Compara {landing.name.toLowerCase()} por uso y precio</a>
+                ) : `Explora nuestra selección de ${category.name.toLowerCase()}.`}
             </p>
         </div>
 
         {
             categoryProducts.length > 0 ? (
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
                     {categoryProducts.map(({ product, variants }) => (
                         <ProductCard {...product} variants={variants} />
                     ))}

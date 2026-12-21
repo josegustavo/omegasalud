@@ -25,6 +25,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const phone = normalizeMobile(body?.phone, store.commerce.dialCode, store.commerce.mobilePattern);
   if (!phone) return json({ success: false, code: 'INVALID_NUMBER', error: 'Número de celular inválido' }, 400);
   const checkoutId = typeof body?.checkoutId === 'string' && /^[\w-]{8,64}$/.test(body.checkoutId) ? body.checkoutId : undefined;
+  const fulfillment = body?.fulfillment ?? 'delivery';
+  if (fulfillment !== 'delivery' && !(fulfillment === 'pickup' && store.localDelivery)) {
+    return json({ success: false, code: 'INVALID_INPUT', error: 'Modalidad de entrega inválida' }, 400);
+  }
   const ip = request.headers.get('CF-Connecting-IP');
 
   try {
@@ -35,6 +39,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const order = await createOrder(
       db,
       {
+        fulfillment,
         name: body?.name,
         phone,
         items: Array.isArray(body?.items) ? body.items.map((i: any) => ({ id: i?.id, quantity: i?.quantity })) : [],
@@ -54,7 +59,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     await setNotificationStatus(db, order.id, sent.ok ? 'sent' : 'failed');
 
     background(locals, (async () => {
-      if (sent.ok) await askDeliveryLocation(storeEnv, store, db, phone, body.name);
+      if (sent.ok && order.fulfillment === 'delivery') await askDeliveryLocation(storeEnv, store, db, phone, body.name);
       await notifyOwnerNewOrder(storeEnv, store, order, { name: body.name, phone }, sent.ok ? 'enviado' : 'FALLÓ');
       await notifyLowStock(storeEnv, store, db, products, order.touchedProducts);
     })());

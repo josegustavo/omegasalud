@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { storeSchema } from "../src/lib/schemas";
+import { customerMessage } from "../src/server/notify";
 import { describe, expect, it, beforeEach } from 'vitest';
 import { createTestDb } from './d1-shim';
 import type { Product } from '../src/lib/schemas';
@@ -175,5 +179,22 @@ describe('límite de pedidos', () => {
     await order([{ id: 'sal', quantity: 1 }], { checkoutId: 'chk-aaaaaaaa' });
     await expect(checkRateLimit(db, { ip: null, phone: '987654321' })).rejects.toMatchObject({ code: 'RATE_LIMIT_EXCEEDED' });
     await expect(checkRateLimit(db, { ip: null, phone: '987654321', checkoutId: 'chk-aaaaaaaa' })).resolves.toBeUndefined();
+  });
+});
+
+describe('modalidad de entrega', () => {
+  it.each(['pickup', 'delivery'] as const)('guarda %s y confirma la lista al cliente', async (fulfillment) => {
+    const created = await createOrder(db, {
+      name: 'Ana', phone: '987654321', fulfillment,
+      items: [{ id: 'miel', quantity: 2 }, { id: 'sal', quantity: 1 }],
+    }, byId, limits);
+    const row = await db.prepare('SELECT metadata FROM orders WHERE id = ?').bind(created.id).first<{ metadata: string }>();
+    expect(JSON.parse(row!.metadata).fulfillment).toBe(fulfillment);
+    const store = storeSchema.parse(parse(readFileSync('stores/omegasalud/store.yml', 'utf8')));
+    const message = customerMessage(store, 'Ana', created);
+    expect(message).toContain('2x Miel');
+    expect(message).toContain('1x Sal');
+    expect(message).toContain(fulfillment === 'pickup' ? 'Espera nuestro aviso' : 'costo de envío');
+    if (fulfillment === 'pickup') expect(message).not.toContain('dirección');
   });
 });

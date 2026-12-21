@@ -121,7 +121,10 @@ export async function checkRateLimit(db: DB, opts: { ip: string | null; phone: s
   }
 }
 
+export type Fulfillment = 'pickup' | 'delivery';
+
 export interface CreatedOrder {
+  fulfillment: Fulfillment;
   id: string;
   code: string;
   totalCents: number;
@@ -142,6 +145,7 @@ export async function createOrder(
     phone: string;
     items: CartInput[];
     checkoutId?: string;
+    fulfillment?: Fulfillment;
     metadata?: Record<string, unknown>;
   },
   products: Map<string, Product>,
@@ -203,7 +207,7 @@ export async function createOrder(
         priced.totalCents / 100,
         priced.totalCents,
         input.checkoutId ?? null,
-        JSON.stringify(input.metadata ?? {}),
+        JSON.stringify({ ...input.metadata, fulfillment: input.fulfillment ?? 'delivery' }),
         at,
         at,
       ),
@@ -234,6 +238,7 @@ export async function createOrder(
 
   return {
     id: orderId,
+    fulfillment: input.fulfillment ?? 'delivery',
     code,
     totalCents: priced.totalCents,
     lines: priced.lines,

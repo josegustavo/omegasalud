@@ -5,13 +5,7 @@ import { store, storeWhatsappUrl } from "../lib/store";
 import MenuIcon from "./MenuIcon.astro";
 import Logo from "./Logo.astro";
 
-interface Props {
-    isTransparent?: boolean;
-}
-
-const { isTransparent = true } = Astro.props;
 const banner = store.pickup?.banner;
-const whatsappNumber = store.contact.whatsapp;
 const whatsappLink = storeWhatsappUrl();
 ---
 
@@ -76,15 +70,10 @@ const whatsappLink = storeWhatsappUrl();
 </div>
 
 )}
-<!-- Navbar -->
+<!-- Navbar: vidrio translúcido del color del tema (claro u oscuro). Lo de abajo se ve difuminado. -->
 <div
   id="main-navbar"
-  class:list={[
-    "navbar z-40 font-outfit transition-all duration-300",
-    isTransparent
-      ? "sticky top-0 text-white bg-black/30 backdrop-blur-md border-b border-white/10"
-      : "sticky top-0 text-base-content bg-base-100 shadow-sm",
-  ]}
+  class="navbar sticky top-0 z-40 font-outfit text-base-content bg-base-100/70 backdrop-blur-md backdrop-saturate-150 border-b border-base-content/10"
 >
   <div class="navbar-start">
     <div class="dropdown">
@@ -142,7 +131,6 @@ const whatsappLink = storeWhatsappUrl();
     >
       <Logo 
         class="h-8 sm:h-10 w-auto max-w-[clamp(94px,calc(100vw_-_225px),140px)] sm:max-w-none"
-        invertOnTransparent={isTransparent}
       />
     </a>
   </div>
@@ -277,7 +265,6 @@ const whatsappLink = storeWhatsappUrl();
 
   // Banner hide on scroll
   const promoBanner = document.getElementById("promo-banner");
-  let lastScrollY = 0;
 
   const handleScroll = () => {
     const currentScrollY = window.scrollY;
@@ -290,7 +277,6 @@ const whatsappLink = storeWhatsappUrl();
       }
     }
 
-    lastScrollY = currentScrollY;
   };
 
   window.addEventListener("scroll", handleScroll, { passive: true });

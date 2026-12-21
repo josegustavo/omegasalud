@@ -35,3 +35,26 @@ const { product, label = 'Agregar', class: className } = Astro.props;
     .agregar:hover:enabled { background: color-mix(in srgb, var(--tinta) 82%, white); }
   }
 </style>
+
+<script>
+  import { addCartItem } from '../../store/cart';
+  import { playAddToCartSound } from '../../utils/sound';
+
+  // Compra
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.agregar.add-to-cart')) {
+    const label = btn.textContent!;
+    let timer: ReturnType<typeof setTimeout>;
+    btn.addEventListener('click', () => {
+      const { id, name, price, image } = btn.dataset;
+      playAddToCartSound();
+      addCartItem({ id: id!, name: name!, price: Number(price), image: image! });
+      btn.textContent = 'Agregado';
+      btn.classList.add('listo');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.textContent = label;
+        btn.classList.remove('listo');
+      }, 1400);
+    });
+  }
+</script>

@@ -34,6 +34,7 @@ const packItems = (product.pack ?? []).map((c) => ({ ...c, name: ((x) => (x ? fu
 // Relacionados: su categoría primero; si no alcanza, destacados y resto del catálogo.
 const relatedProducts = relatedGroups(product, products, store.featured);
 
+const aboutHtml = product.about ? await marked.parse(product.about) : '';
 const benefitsHtml = product.benefits ? await marked.parse(product.benefits) : '';
 const usageHtml = product.usage ? await marked.parse(product.usage) : '';
 // Reparto en dos columnas desde lg, según el texto: 1 parte → sus listas en dos columnas;
@@ -85,10 +86,10 @@ const jsonLd = {
         </div>
 
         <div
-            class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12 animate-on-scroll"
+            class="mt-6 grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-8 lg:gap-12 animate-on-scroll"
         >
-            <!-- Image Gallery -->
-            <div class="space-y-4">
+            <!-- Galería: la foto tiene tope según el ancho y el alto de la pantalla (ver .gallery). -->
+            <div class="gallery space-y-4">
                 <div
                     class="rounded-2xl overflow-hidden shadow-lg border border-base-200 bg-base-100 aspect-square"
                 >
@@ -96,8 +97,8 @@ const jsonLd = {
                         src={galleryImages[0].src}
                         alt={galleryImages[0].alt}
                         title={galleryImages[0].title}
-                        width={600}
-                        height={600}
+                        width={1000}
+                        height={1000}
                         loading="eager"
                         class="w-full h-full object-contain p-4"
                         id="main-image"
@@ -226,7 +227,7 @@ const jsonLd = {
 
                 {landing && (
                     <a href={`/${landing.id}`} class="link link-primary font-semibold inline-block">
-                        Compara todos: {landing.name.toLowerCase()} por uso y precio por 100 ml
+                        Compara {landing.name.toLowerCase()} por uso y precio
                     </a>
                 )}
 
@@ -308,10 +309,19 @@ const jsonLd = {
             </div>
         </div>
 
+        <!-- ¿Qué es?: explicación para quien no conoce el producto. Solo en productos poco conocidos. -->
+        {aboutHtml && (
+            <section class="mt-14 info-card p-6 lg:p-10" aria-labelledby="que-es">
+                <p class="info-label">Conócelo</p>
+                <h2 id="que-es" class="text-xl lg:text-2xl font-bold text-balance">¿Qué es?</h2>
+                <div class="mt-3 info-prose prose prose-sm lg:prose-base max-w-prose" set:html={aboutHtml} />
+            </section>
+        )}
+
         <!-- Origen: franja con la foto al costado; el texto define el alto, así no quedan huecos. -->
         {product.origin && (
             <section
-                class:list={["mt-14 info-card overflow-hidden grid", { "md:grid-cols-[2fr_3fr]": product.origin.image }]}
+                class:list={[aboutHtml ? "mt-6" : "mt-14", "info-card overflow-hidden grid", { "md:grid-cols-[2fr_3fr]": product.origin.image }]}
                 aria-labelledby="origen"
             >
                 {product.origin.image && (
@@ -356,7 +366,7 @@ const jsonLd = {
             <h2 class="text-3xl font-bold text-center mb-12">
                 También te podría interesar
             </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                 {
                     relatedProducts.map(({ product: related, variants }) => (
                         <div class="transform hover:-translate-y-1 transition-transform duration-300">
@@ -434,6 +444,14 @@ const jsonLd = {
 </script>
 
 <style>
+    /* Foto principal: nunca más alta que lo que entra en pantalla bajo el menú, ni más de 35rem. */
+    .gallery {
+        width: min(100%, clamp(16rem, calc(100svh - 12rem), 35rem));
+        margin-inline: auto;
+    }
+    @media (min-width: 768px) {
+        .gallery { width: min(44vw, clamp(16rem, calc(100svh - 12rem), 35rem)); margin-inline: 0; }
+    }
     .info-card {
         background: color-mix(in oklab, var(--color-base-200) 70%, transparent);
         border-radius: 1rem;
